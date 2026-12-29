@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGDS-EXE-070</title>
+<link rel="stylesheet" href="../flow.css">
+</head>
+<body>
+<div class="layout">
+<aside><div class="brand">CGDS</div><a href="../../index.html">Visão macro</a><a class="" href="../index.html">Passo a passo</a>
+<p class="g">Partida</p>
+<a class="" href="../passos/su-01.html">01 Reunião de partida do projeto</a>
+<a class="" href="../passos/pb-01.html">02 Primeiro Project Board: autorizar a Onda 1</a>
+<p class="g">Onda 1</p>
+<a class="" href="../passos/dia-02.html">03 Dia 2 — o PM publica o calendário</a>
+<a class="" href="../passos/hl-01.html">04 Primeira revisão semanal</a>
+<a class="" href="../passos/kn-01.html">05 Primeiro quadro da Onda 1</a>
+<a class="" href="../passos/cab-01.html">06 Primeiro CAB: as três classes de mudança</a>
+<a class="" href="../passos/rec-01.html">07 Primeira recertificação de privilegiados</a>
+<a class="" href="../passos/tm-00.html">08 Threat model piloto, para aprender o ritual</a>
+<a class="" href="../passos/gate-1.html">09 Gate da Onda 1</a>
+<p class="g">Onda 2</p>
+<a class="" href="../passos/sp-01.html">10 Primeiro planejamento. O Scrum começa aqui, e só aqui.</a>
+<a class="" href="../passos/tm-01.html">11 Primeiro threat model de demanda real</a>
+<a class="" href="../passos/sr-l3.html">12 Review que aceita L3, SBOM e o restore</a>
+<a class="" href="../passos/gate-2.html">13 Gate da Onda 2</a>
+<p class="g">Onda 3</p>
+<a class="" href="../passos/aud-open.html">14 Abertura da auditoria interna</a>
+<a class="" href="../passos/pb-kpi.html">15 Project Board que recebe a primeira página de KPI</a>
+<a class="" href="../passos/aud-close.html">16 Fechamento da auditoria</a>
+<a class="" href="../passos/gate-3.html">17 Gate final e entrega para a operação</a>
+<p class="g">Texto contínuo</p><a href="../leitor.html">Lista dos documentos</a></aside>
+<main>
+
+<p class="kicker">DOCUMENTO · CGDS-EXE-070</p>
+<h1>CGDS-EXE-070 — Team Execution Cards</h1>
+<p class="note">Campos de controle. Onde o documento não declara o campo, a página diz isso em vez de inventar.</p>
+<div class="grid"><div><b>Document ID</b>CGDS-EXE-070</div><div><b>International title</b>Team Execution Cards</div><div><b>Programme</b>CGDS — Core Governance &amp; Delivery System</div><div><b>Version</b>1.0 Draft for Approval</div><div><b>Status</b>— não declarado neste documento</div><div><b>Classification</b>— não declarado neste documento</div><div><b>Owner (Accountable)</b>Project Manager</div><div><b>Author (Responsible)</b>— não declarado neste documento</div><div><b>Approver</b>— não declarado neste documento</div><div><b>PRINCE2 product</b>— não declarado neste documento</div></div>
+<div class="actions"><a href="../passos/pb-01.html">← Voltar ao passo: Primeiro Project Board: autorizar a Onda 1</a> <a href="../passos/su-01.html">Passo anterior</a> <a class="primary" href="../passos/dia-02.html">Próximo passo</a></div>
+<div class="card"><b>Este documento é usado em</b><ul><li><a href="../passos/pb-01.html">Primeiro Project Board: autorizar a Onda 1</a></li><li><a href="../passos/hl-01.html">Primeira revisão semanal</a></li><li><a href="../passos/kn-01.html">Primeiro quadro da Onda 1</a></li><li><a href="../passos/rec-01.html">Primeira recertificação de privilegiados</a></li></ul></div>
+<article class="card"><h1 id="cgds-exe-070-team-execution-cards">CGDS-EXE-070 — Team Execution Cards</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document ID</td>
+<td>CGDS-EXE-070</td>
+</tr>
+<tr>
+<td>International title</td>
+<td>Team Execution Cards</td>
+</tr>
+<tr>
+<td>Programme</td>
+<td>CGDS — Core Governance &amp; Delivery System</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>1.0 Draft for Approval</td>
+</tr>
+<tr>
+<td>Owner (Accountable)</td>
+<td>Project Manager</td>
+</tr>
+<tr>
+<td>How to use</td>
+<td>Cada pessoa lê <strong>somente</strong> a sua seção. O detalhe técnico continua na work package e no runbook citados. Este cartão diz o que fazer na semana, o que entregar e o que não fazer.</td>
+</tr>
+</tbody>
+</table>
+<p>Se o cartão e a work package divergirem no critério de Gate, vale a work package e o CGDS-REV-008. Avisar o PM no mesmo dia; não escolher sozinho.</p>
+<hr />
+<h2 id="card-1-executive-project-board-chair">Card 1 — Executive (Project Board chair)</h2>
+<p><strong>Mission:</strong> decidir só o que rompe tolerância, aceitar risco alto e fechar ou parar o stage.</p>
+<p><strong>Do not:</strong> entrar em daily, aprovar deploy, conceder acesso, reescrever threat model.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Do this</th>
+<th>Hand over</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dia 1–5</td>
+<td>Assinar CHR-002, POL-001, REV-008, nomeações do ROL-003</td>
+<td>PM publica</td>
+</tr>
+<tr>
+<td>Dia 15</td>
+<td>Primeira sessão do comitê com a pauta do MIN-050. Sem quórum, sem decisão</td>
+<td>Ata DEC-nnn</td>
+</tr>
+<tr>
+<td>Fim de cada stage</td>
+<td>Ler exit criteria um a um. Go, Go with exception ou Stop. Must falho não vira exceção</td>
+<td>Form B</td>
+</tr>
+<tr>
+<td>Quando pedirem Form C</td>
+<td>Assinar só risco alto ou perda material. Exigir data de revisão</td>
+<td>CISO guarda</td>
+</tr>
+<tr>
+<td>Dia 150</td>
+<td>Dissolver o Board do programa. Manter o comitê. Assinar Form M</td>
+<td>Próxima data do comitê já na ata</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="card-2-project-manager">Card 2 — Project Manager</h2>
+<p><strong>Mission:</strong> evidência no caminho, RAID, Highlight, Exception antes do estouro.</p>
+<p><strong>Do not:</strong> priorizar backlog, facilitar Daily, presidir CAB, declarar task feita sem arquivo.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dia 2</td>
+<td>Criar <code>/evidence/CGDS/</code> como no IDX. Calendário: Board, Highlight, CAB</td>
+</tr>
+<tr>
+<td>Segundas</td>
+<td>20 min de RAID</td>
+</tr>
+<tr>
+<td>Meio da semana</td>
+<td>Highlight de uma página (texto no ROL-003)</td>
+</tr>
+<tr>
+<td>2x por semana no Stage 1</td>
+<td>Kanban 25 min. WIP 5 por equipe</td>
+</tr>
+<tr>
+<td>Dia 46</td>
+<td>Confirmar que o SM acordou e que o PM saiu da facilitação do squad</td>
+</tr>
+<tr>
+<td>Mesmo dia em que um must atrasar</td>
+<td>Exception Report, Form D. Não esperar a sexta</td>
+</tr>
+<tr>
+<td>Gate</td>
+<td>Montar o pacote com o caminho de cada exit criterion. Não com slide</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="card-3-product-owner">Card 3 — Product Owner</h2>
+<p><strong>Mission:</strong> ordenar o Governance Backlog e recusar demanda sem DoR a partir do dia 46.</p>
+<p><strong>Do not:</strong> mover data de Gate, mandar pular SAST, aprovar o próprio ajuste de saldo.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dia 1–5</td>
+<td>Com arquitetura, fechar a lista Tier 1 (máximo 15 nomes na primeira leva)</td>
+</tr>
+<tr>
+<td>Dia 6–45</td>
+<td>Não criar sprint. Ordenar o que a Onda 2 vai padronizar: RFC, DoR, threat model, NFR</td>
+</tr>
+<tr>
+<td>Planning (dia 46+)</td>
+<td>Trazer a ordem. Aceitar o Sprint Goal default do WP-020 ou mudar as palavras, não o resultado</td>
+</tr>
+<tr>
+<td>Review</td>
+<td>Frase de aceite do ROL-003, por escrito. Silêncio não aceita</td>
+</tr>
+<tr>
+<td>Demanda que toca saldo ou dado</td>
+<td>Comparecer aos 10 primeiros minutos do Threat Model Review. Confirmar o prejuízo de negócio</td>
+</tr>
+<tr>
+<td>Fora do DoR</td>
+<td>O card não entra. Se o negócio pressionar, o PO leva ao PM como issue, não fura o checklist</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="card-4-scrum-master-inactive-until-day-46">Card 4 — Scrum Master (inactive until day 46)</h2>
+<p><strong>Mission:</strong> os quatro eventos Scrum acontecem e não viram comitê.</p>
+<p><strong>Do not:</strong> na Onda 1, criar sprint. Nunca presidir Board, CAB ou PIR. Nunca negociar controle must para caber na sprint.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dia 1</td>
+<td>Assinar a nomeação ciente de que a efetivação é o dia 46</td>
+</tr>
+<tr>
+<td>Dia 46</td>
+<td>Marcar Planning (máx. 4 h), Daily (15 min), Review (máx. 2 h), Retro (máx. 90 min) pelas 3 sprints</td>
+</tr>
+<tr>
+<td>Planning</td>
+<td>Recusar item sem DoR. Anotar o id recusado na ata curta do MIN-050</td>
+</tr>
+<tr>
+<td>Daily</td>
+<td>PM não fala. Impedimento que dura mais de um dia vira issue, não ata</td>
+</tr>
+<tr>
+<td>Retro</td>
+<td>Uma melhoria com dono. Não reabrir incidente</td>
+</tr>
+<tr>
+<td>Impedimento que exige furar must</td>
+<td>Encaminhar ao PM. Parar.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="card-5-head-of-engineering-and-devops">Card 5 — Head of Engineering and DevOps</h2>
+<p><strong>Mission:</strong> o artefato de Tier 1 só nasce no CI, só promove por digest, só com assinatura que o deploy confere, e a dependência só resolve no proxy.</p>
+<p><strong>Do not:</strong> manter push direto “até o fim do mês”, rebuild em produção, Fulcio público sem Form C, segundo CI.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Do this</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dias 6–12</td>
+<td>Branch protection, 2 reviews, admin incluso, teste de push direto falho</td>
+<td>Log do erro arquivado, 100% Tier 1</td>
+</tr>
+<tr>
+<td>Dias 10–20</td>
+<td>Secret scanning com canary; SAST bloqueando crítico/alto (OSS serve)</td>
+<td>Check obrigatório no ruleset</td>
+</tr>
+<tr>
+<td>Dias 16–25</td>
+<td>Tirar write de produção do desenvolvedor. Pipeline com OIDC. Break-glass no cofre</td>
+<td>Teste negativo de deploy</td>
+</tr>
+<tr>
+<td>Dias 16–30</td>
+<td>Ajudar o CAB a classificar standard/normal/emergency e pilotar uma normal</td>
+<td>Ticket com commit, PR, SAST, executor</td>
+</tr>
+<tr>
+<td>Dias 26–40</td>
+<td>SLSA L2: pin por digest, proveniência, build fora do notebook</td>
+<td>STD-041 checklist L2</td>
+</tr>
+<tr>
+<td>Dias 60–74</td>
+<td>CGDS-RUN-044 partes A e B: admin do CI separado, CODEOWNERS do workflow, proxy, runner sem egresso ao registro público</td>
+<td>Logs do build bom e do build barrado</td>
+</tr>
+<tr>
+<td>Dias 75–88</td>
+<td>Parte C: chave no KMS, deploy que verifica, quatro testes negativos feitos pelo AppSec</td>
+<td>Checklist L3 ou L3-interim com data</td>
+</tr>
+<tr>
+<td>Dias 91–120</td>
+<td>Segredo que ainda estiver em arquivo sai do Git e é rotacionado. IaC no que for novo</td>
+<td>Busca vazia ou rotações listadas</td>
+</tr>
+</tbody>
+</table>
+<p>Entrega de cada linha: caminho em <code>/evidence/CGDS/...</code>, não print solto em chat.</p>
+<hr />
+<h2 id="card-6-ciso-iam-appsec">Card 6 — CISO, IAM, AppSec</h2>
+<p><strong>Mission:</strong> acesso mínimo com MFA, trilha que o admin não apaga, e risco de supply chain alto sem controle não passa do dia 74.</p>
+<p><strong>Do not:</strong> o titular recertificar a si mesmo. AppSec não assina sozinho o teste negativo que ele mesmo executou sem testemunha — quem escreveu o workflow não é quem dá o teste por encerrado. CISO não “aceita” Alto no slide sem Form C.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>IAM</th>
+<th>AppSec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dias 6–20</td>
+<td>Matriz papel × ação perigosa. Nomes <code>CORE_*</code>, <code>GIT_*</code>, <code>PROD_*</code>. Conta compartilhada com data de morte</td>
+<td>Escolher o SAST que já existe ou Semgrep. Publicar a regra de exceção com prazo</td>
+</tr>
+<tr>
+<td>Dias 6–18</td>
+<td>MFA em admin, VPN, Git, nuvem, banco. 100% ou conta desligada</td>
+<td>Canary de segredo no PR</td>
+</tr>
+<tr>
+<td>Dias 16–28</td>
+<td>JML único. Leaver em 4 horas úteis. Um caso com horário</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Dias 26–40</td>
+<td>Recertificação só de privilegiados e maintainers. Silêncio revoga</td>
+<td>Consultar o piloto de threat model</td>
+</tr>
+<tr>
+<td>Dia 46</td>
+<td>—</td>
+<td>Sessão de 2 h do RSK-043. Marcar cada risco in place ou não</td>
+</tr>
+<tr>
+<td>Dia 46+</td>
+<td>—</td>
+<td>Threat model com arquitetura, antes do código, STD-040</td>
+</tr>
+<tr>
+<td>Dias 75–88</td>
+<td>Incluir <code>CICD_PLATFORM_ADMIN</code> na campanha</td>
+<td>Executar N1–N10 do CGDS-TST-045 no piloto. Nos outros Tier 1, N1, N5 e N6</td>
+</tr>
+<tr>
+<td>Dia 74</td>
+<td>—</td>
+<td>Qualquer SC alto sem tratamento e sem Form C sobe ao PM como bloqueio de Gate</td>
+</tr>
+</tbody>
+</table>
+<p>CISO assina: política de exceção de vuln, Form C de SC-16 se concordar, break-glass, aceite de residual alto de threat model.</p>
+<hr />
+<h2 id="card-7-head-of-architecture">Card 7 — Head of Architecture</h2>
+<p><strong>Mission:</strong> nenhuma demanda no escopo começa sem RFC e, se tocar valor ou dado, sem TM accepted.</p>
+<p><strong>Do not:</strong> diagramar o core inteiro. Não fazer threat model depois do merge e chamar de “regularização”, salvo emergência de 48 h.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dia 1–5</td>
+<td>Lista Tier 1 com o PO</td>
+</tr>
+<tr>
+<td>Dias 36–45</td>
+<td>Um piloto do STD-040 em fluxo <strong>não</strong> crítico. Medir as 2 horas. Ajustar o template</td>
+</tr>
+<tr>
+<td>Dia 46</td>
+<td>STD-040 aprovado. Template de RFC e pasta de ADR no Git</td>
+</tr>
+<tr>
+<td>Sprint 1</td>
+<td>RFC-0001 de uma demanda real. ADR só se a decisão for estrutural (fila, idempotência, consistência, cripto, autorização)</td>
+</tr>
+<tr>
+<td>Cada demanda no escopo</td>
+<td>Conduzir os 90 min do MIN-050. Status accepted antes do commit de implementação</td>
+</tr>
+<tr>
+<td>Sprint 3</td>
+<td>NFR de duas páginas com número que o monitor consegue mostrar. “Rápido” não entra</td>
+</tr>
+<tr>
+<td>Stage 3</td>
+<td>Cada serviço novo ganha CI-ID. ADR aponta o CI</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="card-8-head-of-operations-and-sre">Card 8 — Head of Operations and SRE</h2>
+<p><strong>Mission:</strong> quando o core quebra, há severidade, playbook, PIR em 48 h, e o backup volta em ambiente isolado no tempo que o negócio assinou.</p>
+<p><strong>Do not:</strong> deixar o SM conduzir PIR. Não restaurar por cima da produção para “provar”. Não publicar RPO de 15 min se o backup é diário.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dias 1–15</td>
+<td>Lista de quem ainda acessa produção, para o IAM cortar</td>
+</tr>
+<tr>
+<td>Sprint 1 (46–59)</td>
+<td>Publicar P1–P4 com o relógio do WP-020. Plantão assina que leu</td>
+</tr>
+<tr>
+<td>Sprint 2</td>
+<td>Três playbooks (pagamento real da instituição, banco, lentidão) + um de vazamento com o CISO. Ensaio de mesa de 30 min</td>
+</tr>
+<tr>
+<td>Sempre que houver P1/P2</td>
+<td>PIR até 48 h depois do restabelecimento. Ação vira card com dono. Campo de dado pessoal preenchido</td>
+</tr>
+<tr>
+<td>Até o dia 70</td>
+<td>Levar RTO/RPO ao Senior User. Se o mecanismo não aguenta o número, mudar o número ou o mecanismo antes de assinar</td>
+</tr>
+<tr>
+<td>Sprint 3</td>
+<td>Backup criptografado e imutável, alarme testado, restore isolado com ata honesta (Form J)</td>
+</tr>
+<tr>
+<td>Dias 91–120</td>
+<td>CMDB: esquema, 100% Tier 1 com dono, uma conciliação automática, baseline CIS ou exceção assinada, alarme de certificado em 30 dias</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="card-9-cab-chair">Card 9 — CAB Chair</h2>
+<p><strong>Mission:</strong> três classes, e emergência regularizada em 48 h.</p>
+<p><strong>Do not:</strong> usar o Project Board como CAB. Não aprovar mudança de que é o autor.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dias 16–25</td>
+<td>Publicar a tabela standard/normal/emergency do WP-010. Pré-autorizar no máximo 5 standard changes</td>
+</tr>
+<tr>
+<td>Dia 35</td>
+<td>Uma mudança normal real completa no arquivo</td>
+</tr>
+<tr>
+<td>Semanal a partir daí</td>
+<td>Pauta do MIN-050: primeiro as emergências estourando 48 h, depois as normais</td>
+</tr>
+<tr>
+<td>Stage 3</td>
+<td>O CAB continua em BAU. Não acaba com o programa</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="card-10-compliance-lead">Card 10 — Compliance Lead</h2>
+<p><strong>Mission:</strong> achar a evidência em um caminho, e não escrever <code>compliant</code> antes do auditor testar.</p>
+<p><strong>Do not:</strong> operar o pipeline. Não ser o auditor e o dono do controle ao mesmo tempo.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dia 5</td>
+<td>Nota de aplicabilidade da CMN 4.893 no REG-042. Se não se aplica, escrever o fundamento. Não inventar relatório ao supervisor</td>
+</tr>
+<tr>
+<td>Dia 2–20</td>
+<td>Árvore de evidência. Crosswalk v0.1 com <code>not in place</code> onde não há arquivo</td>
+</tr>
+<tr>
+<td>Ao longo do Stage 2</td>
+<td>Trocar a linha para <code>partial</code> ou <code>in place</code> só com link</td>
+</tr>
+<tr>
+<td>Dias 126–135</td>
+<td>Congelar v1.0</td>
+</tr>
+<tr>
+<td>Dias 130–145</td>
+<td>Apoiar a auditoria com o índice. Não editar achado</td>
+</tr>
+<tr>
+<td>Se a 4.893 se aplica</td>
+<td>Capítulo do relatório anual com o que este programa de fato operou, no calendário legal, não “quando der”</td>
+</tr>
+<tr>
+<td>Dia 150</td>
+<td>Guardar retenção de 5 anos. Receber o RAID residual</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="card-11-internal-audit">Card 11 — Internal Audit</h2>
+<p><strong>Mission:</strong> amostrar controle, não assistir apresentação.</p>
+<p><strong>Do not:</strong> implementar a correção. Não auditar e corrigir o mesmo item. Não avisar o achado só no closing se ele não foi lido.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stage 1 e 2</td>
+<td>Pode observar. Não assina o controle como feito</td>
+</tr>
+<tr>
+<td>Dia 130</td>
+<td>Opening meeting, texto do MIN-050. Critério = work packages + STD-040 + STD-041 + RUN-044 + linhas do crosswalk</td>
+</tr>
+<tr>
+<td>Amostra mínima</td>
+<td>Um PR, um digest, uma conta de dev sem write, uma recertificação, uma mudança normal, um PIR, o restore, um CI, um TM com data anterior ao código, a folha N1–N10 do piloto</td>
+</tr>
+<tr>
+<td>Closing</td>
+<td>Major e minor lidos. Plano de ação em 10 dias úteis, Form K</td>
+</tr>
+</tbody>
+</table>
+<p>Se não houver auditoria interna com gente, o Executive nomeia dois avaliadores que não operam o controle e a limitação fica no relatório. Isso não autoriza o DevOps a se autoauditar.</p>
+<hr />
+<h2 id="card-12-senior-user-business-owner-of-the-core">Card 12 — Senior User (business owner of the core)</h2>
+<p><strong>Mission:</strong> o número de RTO e o prejuízo do fluxo são de negócio. Tecnologia não inventa os dois.</p>
+<p><strong>Do not:</strong> aceitar RTO que o restore acabou de desmentir.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dia 1–5</td>
+<td>Nomear business owner de cada Tier 1</td>
+</tr>
+<tr>
+<td>Threat model</td>
+<td>Validar a frase de perda</td>
+</tr>
+<tr>
+<td>Dia 70</td>
+<td>Assinar RTO/RPO ou devolver com outro número</td>
+</tr>
+<tr>
+<td>Form J</td>
+<td>Assinar ciência do número real do restore</td>
+</tr>
+<tr>
+<td>Maker-checker</td>
+<td>Ser o A de negócio do controle DSS06</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="self-check-before-saying-done">Self-check before saying “done”</h2>
+<p>A pessoa só move o card para Accepted quando consegue responder sim às três:</p>
+<ol>
+<li>O arquivo está no caminho do IDX, com ID e data?</li>
+<li>O teste negativo, quando a task pede, falhou do jeito certo e o log está guardado?</li>
+<li>Quem é A assinou o formulário do FRM-060, e quem executou não é o aprovador quando a task exige separação?</li>
+</ol>
+<p>Se uma resposta for não, a task continua aberta. Não se combina exceção no corredor.</p>
+<h2 id="approval-block">Approval block</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Decision</th>
+<th>Date</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project Manager (prepared)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Each Team Manager named above (concurred for their card)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Executive</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+<div class="actions"><a href="../passos/pb-01.html">← Voltar ao passo: Primeiro Project Board: autorizar a Onda 1</a> <a href="../passos/su-01.html">Passo anterior</a> <a class="primary" href="../passos/dia-02.html">Próximo passo</a></div>
+
+</main>
+</div>
+</body>
+</html>

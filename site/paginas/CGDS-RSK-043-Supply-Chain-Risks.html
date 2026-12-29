@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGDS-RSK-043</title>
+<link rel="stylesheet" href="../flow.css">
+</head>
+<body>
+<div class="layout">
+<aside><div class="brand">CGDS</div><a href="../../index.html">Visão macro</a><a class="" href="../index.html">Passo a passo</a>
+<p class="g">Partida</p>
+<a class="" href="../passos/su-01.html">01 Reunião de partida do projeto</a>
+<a class="" href="../passos/pb-01.html">02 Primeiro Project Board: autorizar a Onda 1</a>
+<p class="g">Onda 1</p>
+<a class="" href="../passos/dia-02.html">03 Dia 2 — o PM publica o calendário</a>
+<a class="" href="../passos/hl-01.html">04 Primeira revisão semanal</a>
+<a class="" href="../passos/kn-01.html">05 Primeiro quadro da Onda 1</a>
+<a class="" href="../passos/cab-01.html">06 Primeiro CAB: as três classes de mudança</a>
+<a class="" href="../passos/rec-01.html">07 Primeira recertificação de privilegiados</a>
+<a class="" href="../passos/tm-00.html">08 Threat model piloto, para aprender o ritual</a>
+<a class="" href="../passos/gate-1.html">09 Gate da Onda 1</a>
+<p class="g">Onda 2</p>
+<a class="" href="../passos/sp-01.html">10 Primeiro planejamento. O Scrum começa aqui, e só aqui.</a>
+<a class="" href="../passos/tm-01.html">11 Primeiro threat model de demanda real</a>
+<a class="" href="../passos/sr-l3.html">12 Review que aceita L3, SBOM e o restore</a>
+<a class="" href="../passos/gate-2.html">13 Gate da Onda 2</a>
+<p class="g">Onda 3</p>
+<a class="" href="../passos/aud-open.html">14 Abertura da auditoria interna</a>
+<a class="" href="../passos/pb-kpi.html">15 Project Board que recebe a primeira página de KPI</a>
+<a class="" href="../passos/aud-close.html">16 Fechamento da auditoria</a>
+<a class="" href="../passos/gate-3.html">17 Gate final e entrega para a operação</a>
+<p class="g">Texto contínuo</p><a href="../leitor.html">Lista dos documentos</a></aside>
+<main>
+
+<p class="kicker">DOCUMENTO · CGDS-RSK-043</p>
+<h1>CGDS-RSK-043 — Supply-Chain Risk Analysis</h1>
+<p class="note">Campos de controle. Onde o documento não declara o campo, a página diz isso em vez de inventar.</p>
+<div class="grid"><div><b>Document ID</b>CGDS-RSK-043</div><div><b>International title</b>Supply-Chain Risk Analysis — Core Build and Dependencies</div><div><b>Programme</b>CGDS — Core Governance &amp; Delivery System</div><div><b>Version</b>1.0 Draft for Approval</div><div><b>Status</b>— não declarado neste documento</div><div><b>Classification</b>— não declarado neste documento</div><div><b>Owner (Accountable)</b>CISO</div><div><b>Author (Responsible)</b>AppSec</div><div><b>Approver</b>— não declarado neste documento</div><div><b>PRINCE2 product</b>— não declarado neste documento</div></div>
+<div class="actions"><a href="../passos/sr-l3.html">← Voltar ao passo: Review que aceita L3, SBOM e o restore</a> <a href="../passos/tm-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-2.html">Próximo passo</a></div>
+<div class="card"><b>Este documento é usado em</b><ul><li><a href="../passos/sr-l3.html">Review que aceita L3, SBOM e o restore</a></li><li><a href="../passos/gate-2.html">Gate da Onda 2</a></li></ul></div>
+<article class="card"><h1 id="cgds-rsk-043-supply-chain-risk-analysis">CGDS-RSK-043 — Supply-Chain Risk Analysis</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document ID</td>
+<td>CGDS-RSK-043</td>
+</tr>
+<tr>
+<td>International title</td>
+<td>Supply-Chain Risk Analysis — Core Build and Dependencies</td>
+</tr>
+<tr>
+<td>Programme</td>
+<td>CGDS — Core Governance &amp; Delivery System</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>1.0 Draft for Approval</td>
+</tr>
+<tr>
+<td>Owner (Accountable)</td>
+<td>CISO</td>
+</tr>
+<tr>
+<td>Author (Responsible)</td>
+<td>AppSec</td>
+</tr>
+<tr>
+<td>Consulted</td>
+<td>Head of Engineering, CAB Chair</td>
+</tr>
+<tr>
+<td>Method</td>
+<td>Registro qualitativo. Não é ISO 27005 completo e não substitui o threat model de aplicação (CGDS-STD-040).</td>
+</tr>
+<tr>
+<td>When</td>
+<td>Abrir no dia 46. Todo risco Alto está tratado pelo controle citado ou aceito em Form C até o dia 74.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-scope-and-non-scope">1. Scope and non-scope</h2>
+<p><strong>In:</strong> o caminho pelo qual código de terceiro, imagem de base, action de CI e toolchain entram no artefato que vai a produção do core, e o caminho pelo qual esse artefato é assinado e promovido.</p>
+<p><strong>Out:</strong> risco de fraude de usuário final, risco de crédito, risco de fornecedor de facility, contrato macro de nuvem (APO10) salvo a identidade do builder. Esses têm dono fora deste registro. Se não tiverem, o CISO abre issue; não infla esta análise.</p>
+<p>Escala usada de propósito, para não fingir precisão numérica:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Meaning in this register</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alto</td>
+<td>Pode alterar artefato de Tier 1 ou roubar a identidade que assina, sem outro controle compensando</td>
+</tr>
+<tr>
+<td>Médio</td>
+<td>Exige condição a mais (acesso já privilegiado, ou janela curta) ou o dano é de disponibilidade do build, não de integridade do saldo</td>
+</tr>
+<tr>
+<td>Baixo</td>
+<td>Incômodo operacional com trilha</td>
+</tr>
+</tbody>
+</table>
+<p>Residual é o que sobra <strong>depois</strong> do controle da coluna Treatment, se o controle estiver em operação. Enquanto o controle não existe, o residual vigente é o inerente, e o Gate 2 não finge o contrário.</p>
+<h2 id="2-risk-register">2. Risk register</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+<th>Inherent</th>
+<th>Treatment (the control that must exist)</th>
+<th>Residual when treatment is in place</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SC-01</td>
+<td>Dependency confusion ou typosquat: o CI resolve pacote interno pelo registro público, ou um nome parecido</td>
+<td>Alto</td>
+<td>Proxy interno obrigatório; lockfile; CI sem rota de saída para o registro público (RUN-044 parte B)</td>
+<td>Baixo</td>
+<td>Head of Engineering</td>
+</tr>
+<tr>
+<td>SC-02</td>
+<td>Maintainer upstream comprometido publica versão nova maliciosa já no lockfile depois de um bump</td>
+<td>Alto</td>
+<td>SCA bloqueante; bump de lib em fluxo de valor declarado na RFC; proxy pode segurar promoção da versão até o SCA passar</td>
+<td>Médio</td>
+<td>AppSec</td>
+</tr>
+<tr>
+<td>SC-03</td>
+<td>Tag móvel (<code>latest</code>, <code>v1</code>) aponta para outro conteúdo entre HML e Prod</td>
+<td>Alto</td>
+<td>Digest pinado de imagem e de action; promoção do mesmo digest (WP-020)</td>
+<td>Baixo</td>
+<td>DevOps</td>
+</tr>
+<tr>
+<td>SC-04</td>
+<td>PR malicioso altera o workflow para roubar segredo e emitir artefato “válido”</td>
+<td>Alto</td>
+<td>CODEOWNERS de plataforma no workflow; feature team não é admin do CI; permissão mínima do token; L3 (RUN-044 parte A e C)</td>
+<td>Médio</td>
+<td>Head of Engineering</td>
+</tr>
+<tr>
+<td>SC-05</td>
+<td>Chave estática de nuvem ou token de CI vaza e publica artefato fora do builder</td>
+<td>Alto</td>
+<td>OIDC no lugar de chave estática; secret scanning já no Stage 1; chave de assinatura no KMS, não no repositório</td>
+<td>Médio</td>
+<td>CISO + DevOps</td>
+</tr>
+<tr>
+<td>SC-06</td>
+<td>Build feito no notebook é o que sobe</td>
+<td>Alto</td>
+<td>Deploy só aceita digest com attestation da identidade do CI (RUN-044 parte C). Teste negativo</td>
+<td>Baixo</td>
+<td>DevOps</td>
+</tr>
+<tr>
+<td>SC-07</td>
+<td>Imagem de base com backdoor ou CVE crítica</td>
+<td>Alto</td>
+<td>Base pinada por digest, mínima, no proxy; scan da imagem no mesmo pipeline, crítico bloqueia</td>
+<td>Médio</td>
+<td>DevOps</td>
+</tr>
+<tr>
+<td>SC-08</td>
+<td>SBOM de um build é exibido como se fosse o do digest que está em produção</td>
+<td>Alto</td>
+<td>CycloneDX assinado pela chave do builder, <code>serialNumber</code> dentro da proveniência, hash do componente igual ao digest, recusa testada em N5, N6 e N9 (CGDS-TST-045)</td>
+<td>Baixo</td>
+<td>AppSec</td>
+</tr>
+<tr>
+<td>SC-09</td>
+<td>Equipe declara L3 porque assinou no laptop com cosign</td>
+<td>Alto</td>
+<td>Verificação confia só na identidade do KMS/CI. Assinatura de desenvolvedor não satisfaz a policy</td>
+<td>Baixo</td>
+<td>AppSec</td>
+</tr>
+<tr>
+<td>SC-10</td>
+<td>CA pública (Fulcio) ou issuer OIDC frouxo faz o deploy aceitar attestation de outro repositório</td>
+<td>Alto</td>
+<td>Fulcio não é padrão. Se um dia houver Form C, o subject tem de ser repositório+workflow+ref, não “qualquer job da org”</td>
+<td>Baixo, se o padrão KMS for mantido</td>
+<td>CISO</td>
+</tr>
+<tr>
+<td>SC-11</td>
+<td>Build resolve “a versão mais nova” na hora, sem lockfile</td>
+<td>Alto</td>
+<td>Lockfile obrigatório; comando de CI falha se a resolução flutuar (STD-041 seção 5)</td>
+<td>Baixo</td>
+<td>DevOps</td>
+</tr>
+<tr>
+<td>SC-12</td>
+<td>Log de build imprime token porque o comando foi verbose</td>
+<td>Médio</td>
+<td><code>permissions</code> mínimas; máscara de segredo da plataforma; proibido <code>set -x</code> em volta de segredo. Amostra de log revista uma vez no piloto</td>
+<td>Baixo</td>
+<td>DevOps</td>
+</tr>
+<tr>
+<td>SC-13</td>
+<td>Gradle wrapper, action ou instalador baixa binário não pinado durante o job</td>
+<td>Alto</td>
+<td>Pin por digest; wrapper commitado e verificado; proxy para esses downloads também, ou o download é proibido</td>
+<td>Médio</td>
+<td>DevOps</td>
+</tr>
+<tr>
+<td>SC-14</td>
+<td>Protestware ou sabotagem em transitiva (código que apaga ambiente se achar certo hostname)</td>
+<td>Médio</td>
+<td>SCA não pega tudo. Proxy + revisão humana no bump que toca cálculo de valor. Não há controle técnico completo; o residual médio é honesto</td>
+<td>Médio</td>
+<td>AppSec</td>
+</tr>
+<tr>
+<td>SC-15</td>
+<td>Registro público fora do ar impede deploy de correção P1</td>
+<td>Médio</td>
+<td>Proxy com cache do que já foi aprovado. Emergência usa o que está em cache, não “libera a internet”</td>
+<td>Baixo</td>
+<td>DevOps</td>
+</tr>
+<tr>
+<td>SC-16</td>
+<td>A própria plataforma de CI (SaaS) é o atacante ou sofre admin takeover</td>
+<td>Médio</td>
+<td>Aceite de plataforma, não eliminação. Admin do tenant no grupo recertificado; log de admin exportado; sem isso o risco fica Alto e não pode ser dado como aceito</td>
+<td>Médio apenas com o aceite abaixo</td>
+<td>CISO</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-platform-risk-acceptance-default-text-form-c-still-required">3. Platform risk acceptance (default text — Form C still required)</h2>
+<p>SC-16 não se mitiga com SLSA. SLSA assume que a plataforma de build é distinta do desenvolvedor, não que ela é incorruptível. Texto padrão, o CISO cola no Form C se concordar com o residual médio:</p>
+<blockquote>
+<p>Aceito que o CI SaaS nomeado <code>{plataforma}</code> pode, em tese, emitir um build que o controle L3 considera legítimo, porque a identidade do builder vive nessa plataforma. Compensação: administradores do tenant são nominais, com MFA, recertificados com os demais privilegiados, e a trilha de admin é retida fora do alcance deles. Revisão deste aceite: a cada 12 meses, ou na semana seguinte a um incidente público dessa plataforma que envolva roubo de identidade de build. Não aceito, por este texto, build em notebook nem Fulcio público.</p>
+</blockquote>
+<p>Se o CISO não assinar, SC-16 permanece Alto e o Stage Gate 2 registra isso em aberto. Não se rebaixa no slide.</p>
+<h2 id="4-how-appsec-runs-this-analysis-so-it-is-not-a-workshop-without-end">4. How AppSec runs this analysis (so it is not a workshop without end)</h2>
+<p>Dia 46, 2 horas, não mais:</p>
+<ol>
+<li>Confirmar a plataforma de CI real e escrever o nome na linha SC-16.</li>
+<li>Para cada risco, marcar <code>treatment not in place</code> ou <code>in place</code> com link de evidência. Proibido deixar em branco.</li>
+<li>Alto + <code>not in place</code> vira card no sprint 2, dono da coluna Owner. Não vira “observação”.</li>
+<li>Médio que o time queira adiar (SC-14 é o candidato) precisa de uma linha: o que não será feito e por quê. SC-14 <strong>não</strong> sobe para Form C de “aceito para sempre”; o tratamento parcial (proxy + revisão de bump) é o controle, e o residual médio fica explícito.</li>
+<li>Revisão no dia 74: qualquer Alto ainda <code>not in place</code> e sem Form C impede o item de supply chain do Gate 2, mesmo que o restante da sprint esteja verde.</li>
+</ol>
+<h2 id="5-vex-should-not-must">5. VEX (should, not must)</h2>
+<p>Se o SCA bloquear mais de dez exceções vivas, AppSec pode adotar VEX (Vulnerability Exploitability eXchange) para marcar “não explorável neste binário”. Enquanto isso não existe, vale a regra do WP-020: crítica bloqueia; alta bloqueia se a correção existe há mais de 7 dias; o resto é débito com dono. Não criar VEX no meio do incêndio do primeiro bloqueio.</p>
+<h2 id="6-link-to-application-threat-modelling">6. Link to application threat modelling</h2>
+<p>Supply chain comprometida é, no STRIDE do serviço, tampering do artefato e elevation via pipeline. O TM de cada demanda <strong>não</strong> repete este registro. A RFC aponta <code>CGDS-RSK-043</code> e segue. Repetir SC-01 dentro de todo TM é desperdício e faz o time copiar texto em vez de olhar o fluxo de saldo.</p>
+<h2 id="7-approval-block">7. Approval block</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Decision</th>
+<th>Date</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AppSec (prepared)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Head of Engineering (treatments SC-01, 03, 04, 06, 07, 11, 13, 15)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CISO (owner; SC-16 acceptance if signed)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Executive (informed; signs only if a Form C asks the Board)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+<div class="actions"><a href="../passos/sr-l3.html">← Voltar ao passo: Review que aceita L3, SBOM e o restore</a> <a href="../passos/tm-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-2.html">Próximo passo</a></div>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGDS-ROL-003</title>
+<link rel="stylesheet" href="../flow.css">
+</head>
+<body>
+<div class="layout">
+<aside><div class="brand">CGDS</div><a href="../../index.html">Visão macro</a><a class="" href="../index.html">Passo a passo</a>
+<p class="g">Partida</p>
+<a class="" href="../passos/su-01.html">01 Reunião de partida do projeto</a>
+<a class="" href="../passos/pb-01.html">02 Primeiro Project Board: autorizar a Onda 1</a>
+<p class="g">Onda 1</p>
+<a class="" href="../passos/dia-02.html">03 Dia 2 — o PM publica o calendário</a>
+<a class="" href="../passos/hl-01.html">04 Primeira revisão semanal</a>
+<a class="" href="../passos/kn-01.html">05 Primeiro quadro da Onda 1</a>
+<a class="" href="../passos/cab-01.html">06 Primeiro CAB: as três classes de mudança</a>
+<a class="" href="../passos/rec-01.html">07 Primeira recertificação de privilegiados</a>
+<a class="" href="../passos/tm-00.html">08 Threat model piloto, para aprender o ritual</a>
+<a class="" href="../passos/gate-1.html">09 Gate da Onda 1</a>
+<p class="g">Onda 2</p>
+<a class="" href="../passos/sp-01.html">10 Primeiro planejamento. O Scrum começa aqui, e só aqui.</a>
+<a class="" href="../passos/tm-01.html">11 Primeiro threat model de demanda real</a>
+<a class="" href="../passos/sr-l3.html">12 Review que aceita L3, SBOM e o restore</a>
+<a class="" href="../passos/gate-2.html">13 Gate da Onda 2</a>
+<p class="g">Onda 3</p>
+<a class="" href="../passos/aud-open.html">14 Abertura da auditoria interna</a>
+<a class="" href="../passos/pb-kpi.html">15 Project Board que recebe a primeira página de KPI</a>
+<a class="" href="../passos/aud-close.html">16 Fechamento da auditoria</a>
+<a class="" href="../passos/gate-3.html">17 Gate final e entrega para a operação</a>
+<p class="g">Texto contínuo</p><a href="../leitor.html">Lista dos documentos</a></aside>
+<main>
+
+<p class="kicker">DOCUMENTO · CGDS-ROL-003</p>
+<h1>CGDS-ROL-003 — Role Charters: Project Manager, Product Owner, Scrum Master</h1>
+<p class="note">Campos de controle. Onde o documento não declara o campo, a página diz isso em vez de inventar.</p>
+<div class="grid"><div><b>Document ID</b>CGDS-ROL-003</div><div><b>International title</b>Role Charters — Project Manager, Product Owner, Scrum Master</div><div><b>Programme</b>CGDS — Core Governance &amp; Delivery System</div><div><b>Version</b>0.9 Draft for Approval</div><div><b>Status</b>Draft for Approval</div><div><b>Classification</b>— não declarado neste documento</div><div><b>Owner (Accountable)</b>Executive</div><div><b>Author (Responsible)</b>Project Manager</div><div><b>Approver</b>— não declarado neste documento</div><div><b>PRINCE2 product</b>— não declarado neste documento</div></div>
+<div class="actions"><a href="../passos/su-01.html">← Voltar ao passo: Reunião de partida do projeto</a> <a class="primary" href="../passos/pb-01.html">Próximo passo</a></div>
+<div class="card"><b>Este documento é usado em</b><ul><li><a href="../passos/su-01.html">Reunião de partida do projeto</a></li><li><a href="../passos/sp-01.html">Primeiro planejamento. O Scrum começa aqui, e só aqui.</a></li></ul></div>
+<article class="card"><h1 id="cgds-rol-003-role-charters-project-manager-product-owner-scrum-master">CGDS-ROL-003 — Role Charters: Project Manager, Product Owner, Scrum Master</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document ID</td>
+<td>CGDS-ROL-003</td>
+</tr>
+<tr>
+<td>International title</td>
+<td>Role Charters — Project Manager, Product Owner, Scrum Master</td>
+</tr>
+<tr>
+<td>Programme</td>
+<td>CGDS — Core Governance &amp; Delivery System</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>0.9 Draft for Approval</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Draft for Approval</td>
+</tr>
+<tr>
+<td>Owner (Accountable)</td>
+<td>Executive</td>
+</tr>
+<tr>
+<td>Author (Responsible)</td>
+<td>Project Manager</td>
+</tr>
+<tr>
+<td>Standards named</td>
+<td>PRINCE2 7 Project Manager; Scrum Guide 2020 Product Owner and Scrum Master; PMBOK 7 Project Manager performance domains (measurement and stakeholders only)</td>
+</tr>
+</tbody>
+</table>
+<p>Três sedes. Três pessoas, salvo autorização escrita do Executive na seção 5. A separação é controle, não organograma decorativo (ISO/IEC 27001:2022 A.5.2 e A.5.3; COBIT APO01 e EDM01).</p>
+<h2 id="1-project-manager">1. Project Manager</h2>
+<p><strong>International name:</strong> Project Manager (PRINCE2). Não usar “GP/PO/SM” na mesma assinatura.</p>
+<p><strong>Accountable for:</strong> Stage Plan vigente, RAID, tolerâncias, Highlight Report, Exception Report, integração entre Team Managers, arquivo de evidências completo no Stage Gate.</p>
+<p><strong>Does every week (Stage 1 em diante):</strong></p>
+<ol>
+<li>Segunda, 20 min: atualizar RAID (risco, issue, dependência, exceção).</li>
+<li>Verificar, por amostragem de 3 tasks em progresso, se a evidência existe no caminho — não se o card está “doing”.</li>
+<li>Quarta ou quinta: emitir Highlight Report de uma página (modelo na seção 4) e conduzir a Highlight Review (CGDS-MIN-050).</li>
+<li>Se uma tolerância for romper em até 5 dias, escrever Exception Report <strong>antes</strong> do estouro, não depois.</li>
+</ol>
+<p><strong>Decide sozinho:</strong> sequência de tasks dentro do stage, desde que não afroxe controle <em>must</em> nem mova task de stage.</p>
+<p><strong>Must escalate:</strong> qualquer pedido para push direto em produção, pular MFA, adiar PIR de P1, ou declarer task feita sem arquivo.</p>
+<p><strong>Does not:</strong> priorizar demanda de negócio; facilitar Daily Scrum; presidir CAB; aprovar acesso; editar o threat model no lugar do arquiteto; fechar não conformidade de auditoria sem plano do Compliance Lead.</p>
+<p><strong>PMBOK 7 usage (limitado):</strong> no Highlight, o PM informa incerteza (o que pode falhar na semana) e medição (quantas tasks <em>must</em> têm evidência). Não produz <em>WBS dictionary</em> paralelo.</p>
+<p><strong>Cadência de agenda do PM (já separada):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Reunião que o PM conduz</th>
+<th>Reunião em que o PM só informa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Highlight Review (semanal)</td>
+<td>Project Board (mensal) — Executive conduz</td>
+</tr>
+<tr>
+<td>Stage Gate (fim de stage) — PM apresenta, Board decide</td>
+<td>CAB — CAB Chair conduz</td>
+</tr>
+<tr>
+<td>Exception Review (ad hoc)</td>
+<td>PIR — Incident Manager conduz</td>
+</tr>
+<tr>
+<td></td>
+<td>Sprint events — Scrum Master facilita</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-product-owner-governance-backlog">2. Product Owner (Governance Backlog)</h2>
+<p><strong>International name:</strong> Product Owner. Se a instituição já tem Product Manager do core, o título completo neste programa é <strong>Product Owner, Governance Backlog</strong>, e o Product Manager de negócio é o Senior User ou o chefe do PO. Não criar um terceiro backlog.</p>
+<p><strong>Accountable for:</strong> ordem de valor do que o squad padroniza; aceite formal dos produtos de governança (template de RFC, política de NFR, DoR, checklist de threat model); recusa de demanda que não cumpre DoR a partir do dia 46.</p>
+<p><strong>Does:</strong></p>
+<ol>
+<li>Manter o Governance Backlog ordenado: primeiro o que desbloqueia controle <em>must</em>, depois o que reduz defeito em produção, por último cosmética de template.</li>
+<li>Escrever, em linguagem de negócio, o critério de aceite de cada produto (não o cronograma).</li>
+<li>Na Sprint Review (só Stage 2+), aceitar ou devolver o incremento de padrão. Silêncio não é aceite.</li>
+<li>Participar do Threat Model Review quando o fluxo mexe em cliente, saldo ou obrigação regulatória. O PO confirma o impacto de negócio; não “aprova o desenho técnico” sozinho.</li>
+</ol>
+<p><strong>Does not:</strong> alterar data de Stage Gate; mandar o time pular SAST; ser o Scrum Master da própria review; assinar GMUD de emergência no lugar do CAB, salvo se também for o aprovador nomeado <strong>e</strong> não for o autor da mudança.</p>
+<p><strong>Definition of acceptance (texto padrão, usar na Sprint Review):</strong></p>
+<blockquote>
+<p>Aceito o produto <code>{nome}</code> versão <code>{x.y}</code> porque os critérios <code>{lista}</code> foram demonstrados com a evidência <code>{caminho}</code>. Pendências <code>{nenhuma / lista}</code> não bloqueiam o uso / bloqueiam o uso até <code>{data}</code>.</p>
+</blockquote>
+<h2 id="3-scrum-master">3. Scrum Master</h2>
+<p><strong>International name:</strong> Scrum Master (Scrum Guide 2020).</p>
+<p><strong>Effective date:</strong> dia 46, ou a data do Stage Gate 1 se o Gate escorregar. Antes disso a sede está nomeada e <strong>inativa</strong>. A pessoa pode apoiar o PM como facilitador de workshop, sem criar Sprint.</p>
+<p><strong>Accountable for:</strong> que os quatro eventos Scrum ocorram, durem o que o Guide permite, e produzam o resultado do Guide — não um status report para diretoria.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Time-box</th>
+<th>Resultado obrigatório</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sprint</td>
+<td>2 semanas. Não 1, não 3, neste programa</td>
+<td>Incremento de padrão utilizável</td>
+</tr>
+<tr>
+<td>Sprint Planning</td>
+<td>máximo 4 h para sprint de 2 semanas</td>
+<td>Sprint Goal + itens selecionados com DoD compreendido</td>
+</tr>
+<tr>
+<td>Daily Scrum</td>
+<td>15 min, mesmo horário</td>
+<td>Plano das próximas 24 h do squad. PM não fala, salvo se for membro do squad (não deve ser)</td>
+</tr>
+<tr>
+<td>Sprint Review</td>
+<td>máximo 2 h</td>
+<td>PO aceita ou devolve</td>
+</tr>
+<tr>
+<td>Sprint Retrospective</td>
+<td>máximo 90 min</td>
+<td>Uma melhoria acionável no processo do squad, com dono</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Does not:</strong> remover controle de segurança “para caber na sprint”; escrever a ata do Project Board; transformar impedimento regulatório em débito técnico silencioso. Impedimento que exige furar controle <em>must</em> vai ao PM como issue, e o PM escala.</p>
+<p><strong>First sprint goal (default, Stage 2, dias 46–59):</strong></p>
+<blockquote>
+<p>Deixar uma demanda real de baixa complexidade passar pelo DoR novo (RFC + ADR se houver decisão estrutural + threat model se tocar dado ou saldo) sem furar o pipeline do Stage 1.</p>
+</blockquote>
+<h2 id="4-highlight-report-default-text-pm-preenche-toda-semana">4. Highlight Report — default text (PM preenche toda semana)</h2>
+<pre><code>CGDS Highlight Report — Week of ____
+Stage: 1 | 2 | 3
+RAG this week: Green / Amber / Red
+Must-controls with evidence / Must-controls due: __ / __
+Completed products this week:
+1.
+Blocked (issue id):
+Tolerance watch (what may breach in 5 days):
+Decisions needed from the Board: none / the following
+Next week:
+</code></pre>
+<p>Verde: todos os <em>must</em> da semana com evidência. Âmbar: atraso recuperável dentro de +5 dias. Vermelho: controle <em>must</em> violado ou tolerância rompida — o Highlight acompanha Exception Report, não o substitui.</p>
+<h2 id="5-appointment-letter-assinar-uma-via-por-pessoa">5. Appointment letter (assinar uma via por pessoa)</h2>
+<p>Texto padrão:</p>
+<blockquote>
+<p>Eu, <code>{Executive}</code>, nomeio <code>{Nome}</code> como <code>{Project Manager | Product Owner | Scrum Master}</code> do programa CGDS, a partir de <code>{data}</code>, com os limites do CGDS-ROL-003 versão <code>{0.9}</code> e do Programme Brief CGDS-CHR-002. A nomeação não confere poder de afrouxar controle <em>must</em> nem de acumular outra sede deste programa, salvo o registrado abaixo.</p>
+<p>Acúmulo autorizado: nenhum / <code>{qual}</code> , porque <code>{motivo}</code>. Compensação de segregação: <code>{quem aprova no lugar}</code>.</p>
+<p>Nomeado ciente: <strong><em>_</em></strong><strong><em>_</em></strong><strong> Data: <strong><em>_</em></strong><em>
+Executive: <strong><em>_</em></strong>______</em></strong> Data: <strong><em>_</em></strong>_</p>
+</blockquote>
+<p>Acúmulo tolerável sem compensação extra: nenhum entre PM, PO e SM. Acúmulo proibido mesmo com compensação: autor da mudança e aprovador do deploy dessa mudança; concedente e beneficiário do mesmo acesso privilegiado.</p>
+<h2 id="6-approval-block">6. Approval block</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Decision</th>
+<th>Date</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project Manager</td>
+<td></td>
+<td>Prepared / Accepted</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Product Owner</td>
+<td></td>
+<td>Accepted</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Scrum Master (ciente, efetivo no dia 46)</td>
+<td></td>
+<td>Accepted</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Executive</td>
+<td></td>
+<td>Approved</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+<div class="actions"><a href="../passos/su-01.html">← Voltar ao passo: Reunião de partida do projeto</a> <a class="primary" href="../passos/pb-01.html">Próximo passo</a></div>
+
+</main>
+</div>
+</body>
+</html>

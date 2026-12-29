@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGDS-PLN-005</title>
+<link rel="stylesheet" href="../flow.css">
+</head>
+<body>
+<div class="layout">
+<aside><div class="brand">CGDS</div><a href="../../index.html">Visão macro</a><a class="" href="../index.html">Passo a passo</a>
+<p class="g">Partida</p>
+<a class="" href="../passos/su-01.html">01 Reunião de partida do projeto</a>
+<a class="" href="../passos/pb-01.html">02 Primeiro Project Board: autorizar a Onda 1</a>
+<p class="g">Onda 1</p>
+<a class="" href="../passos/dia-02.html">03 Dia 2 — o PM publica o calendário</a>
+<a class="" href="../passos/hl-01.html">04 Primeira revisão semanal</a>
+<a class="" href="../passos/kn-01.html">05 Primeiro quadro da Onda 1</a>
+<a class="" href="../passos/cab-01.html">06 Primeiro CAB: as três classes de mudança</a>
+<a class="" href="../passos/rec-01.html">07 Primeira recertificação de privilegiados</a>
+<a class="" href="../passos/tm-00.html">08 Threat model piloto, para aprender o ritual</a>
+<a class="" href="../passos/gate-1.html">09 Gate da Onda 1</a>
+<p class="g">Onda 2</p>
+<a class="" href="../passos/sp-01.html">10 Primeiro planejamento. O Scrum começa aqui, e só aqui.</a>
+<a class="" href="../passos/tm-01.html">11 Primeiro threat model de demanda real</a>
+<a class="" href="../passos/sr-l3.html">12 Review que aceita L3, SBOM e o restore</a>
+<a class="" href="../passos/gate-2.html">13 Gate da Onda 2</a>
+<p class="g">Onda 3</p>
+<a class="" href="../passos/aud-open.html">14 Abertura da auditoria interna</a>
+<a class="" href="../passos/pb-kpi.html">15 Project Board que recebe a primeira página de KPI</a>
+<a class="" href="../passos/aud-close.html">16 Fechamento da auditoria</a>
+<a class="" href="../passos/gate-3.html">17 Gate final e entrega para a operação</a>
+<p class="g">Texto contínuo</p><a href="../leitor.html">Lista dos documentos</a></aside>
+<main>
+
+<p class="kicker">DOCUMENTO · CGDS-PLN-005</p>
+<h1>CGDS-PLN-005 — Stage Roadmap, Tolerances and Team Swimlanes</h1>
+<p class="note">Campos de controle. Onde o documento não declara o campo, a página diz isso em vez de inventar.</p>
+<div class="grid"><div><b>Document ID</b>CGDS-PLN-005</div><div><b>International title</b>Stage Roadmap, Tolerances and Team Swimlanes</div><div><b>Programme</b>CGDS — Core Governance &amp; Delivery System</div><div><b>Version</b>0.9 Draft for Approval</div><div><b>Status</b>Draft for Approval</div><div><b>Classification</b>— não declarado neste documento</div><div><b>Owner (Accountable)</b>Project Manager</div><div><b>Author (Responsible)</b>— não declarado neste documento</div><div><b>Approver</b>Executive</div><div><b>PRINCE2 product</b>Stage Plans (three) summarized; detail of how is in the Work Packages</div></div>
+<div class="actions"><a href="../passos/pb-01.html">← Voltar ao passo: Primeiro Project Board: autorizar a Onda 1</a> <a href="../passos/su-01.html">Passo anterior</a> <a class="primary" href="../passos/dia-02.html">Próximo passo</a></div>
+<div class="card"><b>Este documento é usado em</b><ul><li><a href="../passos/pb-01.html">Primeiro Project Board: autorizar a Onda 1</a></li><li><a href="../passos/dia-02.html">Dia 2 — o PM publica o calendário</a></li><li><a href="../passos/hl-01.html">Primeira revisão semanal</a></li><li><a href="../passos/kn-01.html">Primeiro quadro da Onda 1</a></li><li><a href="../passos/pb-kpi.html">Project Board que recebe a primeira página de KPI</a></li></ul></div>
+<article class="card"><h1 id="cgds-pln-005-stage-roadmap-tolerances-and-team-swimlanes">CGDS-PLN-005 — Stage Roadmap, Tolerances and Team Swimlanes</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document ID</td>
+<td>CGDS-PLN-005</td>
+</tr>
+<tr>
+<td>International title</td>
+<td>Stage Roadmap, Tolerances and Team Swimlanes</td>
+</tr>
+<tr>
+<td>Programme</td>
+<td>CGDS — Core Governance &amp; Delivery System</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>0.9 Draft for Approval</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Draft for Approval</td>
+</tr>
+<tr>
+<td>Owner (Accountable)</td>
+<td>Project Manager</td>
+</tr>
+<tr>
+<td>Approver</td>
+<td>Executive</td>
+</tr>
+<tr>
+<td>PRINCE2 product</td>
+<td>Stage Plans (three) summarized; detail of how is in the Work Packages</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-new-roadmap-substitui-o-de-90-dias-e-o-de-150-dias-anterior">1. New roadmap (substitui o de 90 dias e o de 150 dias anterior)</h2>
+<p>O plano anterior estava certo na duração de 150 dias e errado na alocação: deixava crosswalk, evidência e supply chain para o fim, e não dizia <strong>quem faz o quê em qual semana</strong>. Este plano antecipa o que a auditoria pergunta no primeiro dia e só deixa para a Onda 3 o que precisa de controle já operando (conciliação de CMDB, KPI com histórico, auditoria interna).</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Dias</th>
+<th>Método</th>
+<th>Resultado que o Board vê no Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SU Starting up</td>
+<td>−5 a 0</td>
+<td>PRINCE2</td>
+<td>Brief e nomeações prontos para assinar no dia 1</td>
+</tr>
+<tr>
+<td>1 Regulatory Foundation</td>
+<td>1–45</td>
+<td>PRINCE2 + Kanban</td>
+<td>Produção do core sem push direto, sem deploy manual de dev, com MFA admin e GMUD em três classes</td>
+</tr>
+<tr>
+<td>2 Controlled Build and Resilience</td>
+<td>46–90</td>
+<td>PRINCE2 + Scrum + ITIL</td>
+<td>Demanda nova do core não entra sem RFC/DoR/threat model; incidente P1 tem playbook; restore testado; Tier 1 em SLSA L3</td>
+</tr>
+<tr>
+<td>3 Assurance and Handover</td>
+<td>91–150</td>
+<td>PRINCE2 + internal audit</td>
+<td>CMDB conciliado, KPI no comitê, crosswalk v1.0, plano de ação de auditoria, BAU assume</td>
+</tr>
+<tr>
+<td>BAU</td>
+<td>151+</td>
+<td>ITIL + COBIT + ISO</td>
+<td>Comitê mensal permanece. Project Board dissolve</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Must</strong> que, se falhar, o Gate não é “Go”:</p>
+<ul>
+<li>Gate 1: CGDS-WP-010 seção “Exit criteria”.</li>
+<li>Gate 2: CGDS-WP-020 seção “Exit criteria”.</li>
+<li>Gate 3: CGDS-WP-030 seção “Exit criteria” + End Project Report.</li>
+</ul>
+<p>Gate pode sair <strong>Go with exception</strong> somente para item que não seja controle <em>must</em>, com data e dono no Exception Report. Controle <em>must</em> reprovado = <strong>Stop</strong> daquele pedaço: o stage não fecha e o seguinte não começa na parte dependente.</p>
+<h2 id="2-swimlanes-quem-nao-espera-o-outro">2. Swimlanes — quem não espera o outro</h2>
+<p>Trabalho paralelo é obrigatório. A dependência real está só onde diz <strong>bloqueia</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Equipe</th>
+<th>Stage 1 (o que faz)</th>
+<th>Stage 2</th>
+<th>Stage 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Executive / Project Board</td>
+<td>Assina brief, RACI, tolerações. Comitê 1.</td>
+<td>Stage Gate 2. Não entra em sprint.</td>
+<td>Gate 3, dissolve o Board do programa, mantém o comitê.</td>
+</tr>
+<tr>
+<td>Project Manager</td>
+<td>Kanban, RAID, Highlight, pasta de evidência, Gate.</td>
+<td>Igual + não sequestra a sprint.</td>
+<td>Auditoria: fornece evidência, não influencia achado.</td>
+</tr>
+<tr>
+<td>Product Owner</td>
+<td>Aceita o recorte do que é Tier 1. Ordena o backlog de padrões para a Onda 2.</td>
+<td>Dono do DoR. Aceita RFC na review.</td>
+<td>Aceita que demanda sem dado de CMDB não é “pronta” se criar serviço novo.</td>
+</tr>
+<tr>
+<td>Scrum Master</td>
+<td>Nomeado, inativo. Pode facilitar workshop de 90 min se o PM pedir.</td>
+<td>Quatro eventos Scrum.</td>
+<td>Só nas sprints de correção de achado, se houver.</td>
+</tr>
+<tr>
+<td>CISO + IAM</td>
+<td>RBAC, MFA, JML, recertificação, log de privilegiado.</td>
+<td>Threat model junto com arquitetura. Exceção de vuln.</td>
+<td>Amostra de acesso na auditoria.</td>
+</tr>
+<tr>
+<td>Head of Engineering / DevOps</td>
+<td>Branch protection, SAST, secret scan, SoD, SLSA L2, GMUD técnica.</td>
+<td>SCA, SBOM, DAST em HML, promoção imutável, SLSA L3 Tier 1, cobertura.</td>
+<td>Pipeline como fonte de KPI.</td>
+</tr>
+<tr>
+<td>Head of Architecture</td>
+<td>Lista Tier 1 (com PO). Piloto de 1 threat model no dia 40.</td>
+<td>RFC, ADR, STRIDE, NFR, DoR no board.</td>
+<td>ADR de item de CMDB que for serviço.</td>
+</tr>
+<tr>
+<td>Head of Operations / SRE</td>
+<td>Inventário de quem acessa prod. Consumidor de JML.</td>
+<td>Severidade, playbooks, PIR, RTO/RPO, backup, restore.</td>
+<td>Conciliação CMDB, drift, runbooks ligados ao CI.</td>
+</tr>
+<tr>
+<td>Compliance</td>
+<td>Pasta, crosswalk v0.1, mapa <em>must</em> × CMN.</td>
+<td>Atualiza crosswalk quando controle liga.</td>
+<td>Crosswalk v1.0, auditoria interna, pacote do relatório anual.</td>
+</tr>
+<tr>
+<td>Auditoria interna</td>
+<td>Consultada no desenho. Não executa o controle.</td>
+<td>Observa um PIR.</td>
+<td>Executa a auditoria do escopo (MEA04). Não implementa a correção.</td>
+</tr>
+<tr>
+<td>CAB Chair</td>
+<td>Publica as três classes de mudança.</td>
+<td>Opera o CAB semanal.</td>
+<td>CAB segue em BAU.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-calendario-que-a-equipe-aplica-sem-reinterpretar">3. Calendário que a equipe aplica (sem reinterpretar)</h2>
+<h3 id="stage-1">Stage 1</h3>
+<table>
+<thead>
+<tr>
+<th>Dias</th>
+<th>Engineering</th>
+<th>IAM / CISO</th>
+<th>PM + Compliance</th>
+<th>Architecture / PO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–5</td>
+<td>Freeze de Tier 1 fora de emergência enquanto o Git não protege</td>
+<td>Lista de administradores de produção, nuvem, banco, Git</td>
+<td>Assinatura do brief, RACI, pasta <code>/evidence</code></td>
+<td>Confirmar lista Tier 1 (máx. 15 serviços na primeira lista)</td>
+</tr>
+<tr>
+<td>6–15</td>
+<td>Branch protection, 2 reviews, secret scanning no CI e pre-commit</td>
+<td>MFA condicional: Git, VPN, nuvem, banco admin</td>
+<td>Crosswalk v0.1 só com linhas dos controles desta onda</td>
+<td>—</td>
+</tr>
+<tr>
+<td>16–25</td>
+<td>SAST bloqueante crítico/alto. Tirar acesso de deploy humano em prod</td>
+<td>Procedimento JML publicado e 1 offboarding real ensaiado</td>
+<td>GMUD padrão/normal/emergencial escrita e CAB nomeado</td>
+<td>—</td>
+</tr>
+<tr>
+<td>26–35</td>
+<td>SLSA L2: build só no CI, proveniência gerada, actions pinadas por digest</td>
+<td>Primeira recertificação dos privilegiados de produção</td>
+<td>Evidência anexada em 1 mudança normal piloto</td>
+<td>Rascunho do template de threat model (não o padrão final)</td>
+</tr>
+<tr>
+<td>36–45</td>
+<td>Provar com 1 mudança real que dev não promove</td>
+<td>Log de privilegiado indo para trilha (mesmo que ainda sem anomalia fina)</td>
+<td>Highlight de fechamento + Stage Gate 1</td>
+<td>1 threat model piloto em fluxo não crítico, para aprender o ritual</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stage-2">Stage 2</h3>
+<table>
+<thead>
+<tr>
+<th>Dias</th>
+<th>Foco</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>46–59</td>
+<td>Sprint 1: DoR no board, template RFC, ADR no Git, STD-040 vigente, primeira demanda real no trilho</td>
+</tr>
+<tr>
+<td>60–74</td>
+<td>Sprint 2: SCA+SBOM, proxy interno de dependência no CI, DAST em HML do piloto, playbooks P1, promoção pelo mesmo digest. Riscos SC-01 a SC-06 do CGDS-RSK-043 tratados ou com Form C.</td>
+</tr>
+<tr>
+<td>75–90</td>
+<td>Sprint 3: SLSA L3 nos Tier 1 conforme CGDS-RUN-044 (verificação no deploy + teste negativo), RTO/RPO, backup imutável, restore com ata, NFR.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stage-3">Stage 3</h3>
+<table>
+<thead>
+<tr>
+<th>Dias</th>
+<th>Foco</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>91–110</td>
+<td>CMDB: esquema, carga inicial do Tier 1, dono, dependência, runbook. IaC e cofre de segredo onde ainda houver senha em arquivo</td>
+</tr>
+<tr>
+<td>111–125</td>
+<td>Conciliação automatizada (ao menos 1 ciclo). Baseline CIS nos Tier 1 e relatório de drift. KPI definidos e primeira extração</td>
+</tr>
+<tr>
+<td>126–140</td>
+<td>Crosswalk v1.0. Auditoria interna (abertura, testes, relatório). Dashboard no comitê</td>
+</tr>
+<tr>
+<td>141–150</td>
+<td>Plano de ação dos achados no backlog. Handover BAU. End Project Report. Encerramento</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-kanban-rules-stage-1-only">4. Kanban rules (Stage 1 only)</h2>
+<ul>
+<li>Quadro único. Colunas: <code>Ready</code> / <code>Doing</code> / <code>Evidence attached</code> / <code>Accepted by A</code>.</li>
+<li>WIP do <code>Doing</code>: 5 itens por equipe.</li>
+<li>Card sem evidência não entra em <code>Accepted</code>.</li>
+<li>Não há <em>story point</em>. Há data do calendário acima.</li>
+<li>Reunião do quadro: 25 min, 2 vezes por semana, PM facilita. Não é Daily Scrum e não se chama assim.</li>
+</ul>
+<h2 id="5-scrum-rules-stage-23-engineering-squad-only">5. Scrum rules (Stage 2–3, engineering squad only)</h2>
+<ul>
+<li>Um squad. Se houver mais de um time de core, o SM e o PO deste programa atendem o time plataforma/esteira, não todos os times de feature. Os outros times <strong>consomem</strong> o DoR; não têm outro Scrum Master de governança.</li>
+<li>DoD mínimo do incremento de engenharia, além do DoD da task: pipeline verde, evidência no ticket, sem exceção crítica aberta.</li>
+<li>Sprint não cancela GMUD. Mudança normal continua no CAB.</li>
+</ul>
+<h2 id="6-tolerances-operational">6. Tolerances (operational)</h2>
+<p>Herdadas do Brief. Complemento:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Dentro da tolerância do PM</th>
+<th>Exception</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task <em>should</em> atrasada ≤ 5 dias</td>
+<td>PM replaneja na semana</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Task <em>must</em> atrasada qualquer dia</td>
+<td>—</td>
+<td>Exception no mesmo dia</td>
+</tr>
+<tr>
+<td>Ferramenta de SAST ainda não contratada no dia 10</td>
+<td>PM aceita ferramenta já disponível ou OSS (ex.: Semgrep + secret scanner)</td>
+<td>Trocar o controle por “vamos comprar depois” é Exception e o Board tende a negar</td>
+</tr>
+<tr>
+<td>Pedido de pular threat model “porque é urgente”</td>
+<td>—</td>
+<td>Só cabe como mudança emergencial, e o threat model entra na regularização de 48 h</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-approval-block">7. Approval block</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Decision</th>
+<th>Date</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project Manager (prepared)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Product Owner</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Senior Supplier</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CISO</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Head of Operations</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Compliance Lead</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Executive (approved)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+<div class="actions"><a href="../passos/pb-01.html">← Voltar ao passo: Primeiro Project Board: autorizar a Onda 1</a> <a href="../passos/su-01.html">Passo anterior</a> <a class="primary" href="../passos/dia-02.html">Próximo passo</a></div>
+
+</main>
+</div>
+</body>
+</html>

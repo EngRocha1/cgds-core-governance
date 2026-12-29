@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGDS-REV-008</title>
+<link rel="stylesheet" href="../flow.css">
+</head>
+<body>
+<div class="layout">
+<aside><div class="brand">CGDS</div><a href="../../index.html">Visão macro</a><a class="" href="../index.html">Passo a passo</a>
+<p class="g">Partida</p>
+<a class="" href="../passos/su-01.html">01 Reunião de partida do projeto</a>
+<a class="" href="../passos/pb-01.html">02 Primeiro Project Board: autorizar a Onda 1</a>
+<p class="g">Onda 1</p>
+<a class="" href="../passos/dia-02.html">03 Dia 2 — o PM publica o calendário</a>
+<a class="" href="../passos/hl-01.html">04 Primeira revisão semanal</a>
+<a class="" href="../passos/kn-01.html">05 Primeiro quadro da Onda 1</a>
+<a class="" href="../passos/cab-01.html">06 Primeiro CAB: as três classes de mudança</a>
+<a class="" href="../passos/rec-01.html">07 Primeira recertificação de privilegiados</a>
+<a class="" href="../passos/tm-00.html">08 Threat model piloto, para aprender o ritual</a>
+<a class="" href="../passos/gate-1.html">09 Gate da Onda 1</a>
+<p class="g">Onda 2</p>
+<a class="" href="../passos/sp-01.html">10 Primeiro planejamento. O Scrum começa aqui, e só aqui.</a>
+<a class="" href="../passos/tm-01.html">11 Primeiro threat model de demanda real</a>
+<a class="" href="../passos/sr-l3.html">12 Review que aceita L3, SBOM e o restore</a>
+<a class="" href="../passos/gate-2.html">13 Gate da Onda 2</a>
+<p class="g">Onda 3</p>
+<a class="" href="../passos/aud-open.html">14 Abertura da auditoria interna</a>
+<a class="" href="../passos/pb-kpi.html">15 Project Board que recebe a primeira página de KPI</a>
+<a class="" href="../passos/aud-close.html">16 Fechamento da auditoria</a>
+<a class="" href="../passos/gate-3.html">17 Gate final e entrega para a operação</a>
+<p class="g">Texto contínuo</p><a href="../leitor.html">Lista dos documentos</a></aside>
+<main>
+
+<p class="kicker">DOCUMENTO · CGDS-REV-008</p>
+<h1>CGDS-REV-008 — Critical Revision: What Entered, What Left, What Is Next</h1>
+<p class="note">Campos de controle. Onde o documento não declara o campo, a página diz isso em vez de inventar.</p>
+<div class="grid"><div><b>Document ID</b>CGDS-REV-008</div><div><b>International title</b>Critical Revision of Scope</div><div><b>Programme</b>CGDS — Core Governance &amp; Delivery System</div><div><b>Version</b>1.0 Draft for Approval</div><div><b>Status</b>Draft for Approval</div><div><b>Classification</b>— não declarado neste documento</div><div><b>Owner (Accountable)</b>Executive</div><div><b>Author (Responsible)</b>Project Manager</div><div><b>Approver</b>— não declarado neste documento</div><div><b>PRINCE2 product</b>— não declarado neste documento</div></div>
+<div class="actions"><a href="../passos/su-01.html">← Voltar ao passo: Reunião de partida do projeto</a> <a class="primary" href="../passos/pb-01.html">Próximo passo</a></div>
+<div class="card"><b>Este documento é usado em</b><ul><li><a href="../passos/su-01.html">Reunião de partida do projeto</a></li></ul></div>
+<article class="card"><h1 id="cgds-rev-008-critical-revision-what-entered-what-left-what-is-next">CGDS-REV-008 — Critical Revision: What Entered, What Left, What Is Next</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document ID</td>
+<td>CGDS-REV-008</td>
+</tr>
+<tr>
+<td>International title</td>
+<td>Critical Revision of Scope</td>
+</tr>
+<tr>
+<td>Programme</td>
+<td>CGDS — Core Governance &amp; Delivery System</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>1.0 Draft for Approval</td>
+</tr>
+<tr>
+<td>Owner (Accountable)</td>
+<td>Executive</td>
+</tr>
+<tr>
+<td>Author (Responsible)</td>
+<td>Project Manager</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Draft for Approval</td>
+</tr>
+<tr>
+<td>Reads with</td>
+<td>CGDS-POL-001 and CGDS-CHR-002. If this revision conflicts with an older paragraph, this revision wins until the older file is edited.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-judgement">1. Judgement</h2>
+<p>O pacote anterior estava certo no método (PRINCE2 por fora, Scrum só na Onda 2, SLSA sem L4, threat model antes do código) e incompleto no ponto que o anexo pediu: <strong>dava a regra de SLSA L3 e não o comando que o DevOps executa</strong>, tratava supply chain como checklist e não como risco, e dizia “cada equipe aplica” sem o cartão da semana.</p>
+<p>Três buracos faziam o L3 de mentira se ninguém corrigisse:</p>
+<ol>
+<li><strong>Assinatura via Fulcio público como opção de primeira linha.</strong> Para core, a identidade do builder não deve nascer numa CA externa sem aceitação formal. O padrão passa a ser chave no KMS/HSM com OIDC do job. Fulcio só com Form C.</li>
+<li><strong>SLSA sem proxy de dependência.</strong> O build pode ser isolado e ainda assim baixar um pacote trocado do registro público (dependency confusion, typosquat, maintainer comprometido). Isso entra como controle <em>must</em> do Stage 2, não como ideia de BAU.</li>
+<li><strong>Verificação que ninguém liga no deploy.</strong> Proveniência guardada e não checada é arquivo morto. O runbook exige que o passo de deploy recuse digest sem attestation válida.</li>
+</ol>
+<h2 id="2-what-entered-already-edited-into-the-pack">2. What entered (already edited into the pack)</h2>
+<table>
+<thead>
+<tr>
+<th>Addition</th>
+<th>Where</th>
+<th>Why it earns a place</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SLSA L3 runbook with reference workflows, negative test, KMS signing</td>
+<td>CGDS-RUN-044</td>
+<td>Sem isso a Onda 2 não é aplicável</td>
+</tr>
+<tr>
+<td>Internal dependency proxy as a must</td>
+<td>RUN-044 parte B, PLN sprint 2, exit do WP-020, linha no REG-042</td>
+<td>Fecha SC-01, que o SLSA sozinho não fecha</td>
+</tr>
+<tr>
+<td>Supply-chain risk register with owner and treatment</td>
+<td>CGDS-RSK-043</td>
+<td>Riscos altos ou têm controle ou têm Form C até o dia 74</td>
+</tr>
+<tr>
+<td>Team execution cards</td>
+<td>CGDS-EXE-070</td>
+<td>A pessoa lê só a sua seção</td>
+</tr>
+<tr>
+<td>Signing default changed</td>
+<td>CGDS-STD-041 seções 2 e 4</td>
+<td>Tira a CA pública do caminho padrão</td>
+</tr>
+<tr>
+<td>Crosswalk row for the proxy</td>
+<td>CGDS-REG-042</td>
+<td>Auditor acha o controle</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-what-was-rejected-do-not-add-even-if-a-slide-suggests-it">3. What was rejected (do not add, even if a slide suggests it)</h2>
+<table>
+<thead>
+<tr>
+<th>Proposal</th>
+<th>Verdict</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SLSA Build L4 / hermetic rebuild</td>
+<td>Fora</td>
+<td>Não cabe em 150 dias e vira meta falsa</td>
+</tr>
+<tr>
+<td>Trocar de plataforma de CI neste programa</td>
+<td>Fora</td>
+<td>O runbook tem dois esqueletos (GitHub Actions e GitLab CI). Jenkins ou Azure DevOps seguem a mesma regra, sem projeto de migração</td>
+</tr>
+<tr>
+<td>Fulcio público como padrão</td>
+<td>Fora</td>
+<td>Risco SC-10. Exceção só com Form C</td>
+</tr>
+<tr>
+<td>Segundo Scrum por time de feature</td>
+<td>Fora</td>
+<td>Um SM de governança. Os outros times consomem o DoR</td>
+</tr>
+<tr>
+<td>Certificação ISO 27001 dentro dos 150 dias</td>
+<td>Fora</td>
+<td>O crosswalk prepara evidência. Certificar é outro projeto, outro orçamento</td>
+</tr>
+<tr>
+<td>Bug bounty</td>
+<td>Fora</td>
+<td>Exige regra jurídica e canal. Não reduz o risco de build desta janela</td>
+</tr>
+<tr>
+<td>Blockchain para proveniência</td>
+<td>Fora</td>
+<td>Não adiciona controle além de assinatura e digest</td>
+</tr>
+<tr>
+<td>Commit assinado como <em>must</em></td>
+<td>Fora do <em>must</em></td>
+<td>Autor com chave válida ainda publica código ruim. Útil depois, não segura o Gate</td>
+</tr>
+<tr>
+<td>Pentest no lugar de threat model</td>
+<td>Fora</td>
+<td>Pentest olha o que já foi construído. O STD-040 continua obrigatório antes do código</td>
+</tr>
+<tr>
+<td>Chaos engineering amplo</td>
+<td>Fora</td>
+<td>O restore isolado é o teste que o Gate exige. Game day fica no backlog de BAU</td>
+</tr>
+<tr>
+<td>Portal interno do desenvolvedor</td>
+<td>Fora</td>
+<td>Não é controle. É conforto</td>
+</tr>
+<tr>
+<td>CMDB enterprise novo</td>
+<td>Fora</td>
+<td>WP-030 já proíbe esperar ferramenta. Tabela na ITSM existente</td>
+</tr>
+<tr>
+<td>PCI-DSS, DORA, SOX como eixo</td>
+<td>Fora, salvo aplicabilidade</td>
+<td>Compliance registra numa linha se algum desses regimes pega a instituição. Não se copia controle estrangeiro “por via das dúvidas”</td>
+</tr>
+<tr>
+<td>NBR 14724 no documento operacional</td>
+<td>Fora</td>
+<td>Já decidido no IDX. Documento de gestão não é tese</td>
+</tr>
+<tr>
+<td>Quatro ferramentas de SAST ao mesmo tempo</td>
+<td>Fora</td>
+<td>Uma que bloqueia crítico/alto. A segunda é projeto de ruído</td>
+</tr>
+<tr>
+<td>VEX obrigatório no dia 60</td>
+<td>Fora do <em>must</em></td>
+<td>Entra como <em>should</em> no RSK-043 para não parar o core em CVE não explorável. Sem processo de VEX, a exceção de 7 dias do WP-020 continua valendo</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-what-is-proposed-next-and-deliberately-not-started">4. What is proposed next — and deliberately not started</h2>
+<p>Isto não é trabalho escondido. É o backlog que o End Project Report deve transferir ao comitê, só se o Stage 3 fechar. Ninguém abre esses itens antes do dia 150 sem Exception.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Next implementation</th>
+<th>Why it waits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1</td>
+<td>Admission policy no cluster (Ratify, Kyverno ou Gatekeeper) repetindo a mesma verificação do deploy</td>
+<td>Só vale se o runtime for Kubernetes e o RUN-044 já recusar digest no pipeline. Fazer os dois agora duplica</td>
+</tr>
+<tr>
+<td>N2</td>
+<td>Rebuild reproduzível e diff do binário (caminho para um L4 futuro, sem chamar de L4)</td>
+<td>Exige base pinada e proxy estável. Medir depois de 90 dias de L3, não antes</td>
+</tr>
+<tr>
+<td>N3</td>
+<td>Revisão anual do SaaS de CI (herança de admin, logs, subprocessadores)</td>
+<td>Risco aceito de plataforma está no RSK-043 como SC-16. Revisão é BAU do CISO</td>
+</tr>
+<tr>
+<td>N4</td>
+<td>Assinatura de commit no grupo de plataforma, não no feature team inteiro</td>
+<td>Pequeno ganho depois que CODEOWNERS do workflow existe</td>
+</tr>
+<tr>
+<td>N5</td>
+<td>VEX formal ligado ao SCA</td>
+<td>Quando o volume de exceção de CVE passar de dez por mês</td>
+</tr>
+<tr>
+<td>N6</td>
+<td>Projeto próprio de certificação ISO/IEC 27001, se o Board quiser selo</td>
+<td>O CGDS entrega evidência, não certificado</td>
+</tr>
+<tr>
+<td>N7</td>
+<td>Teste de failover de site, se o Stage 2 saiu só com restore</td>
+<td>O WP-020 já deixa isso datado. Não reabrir como épico novo sem essa data estourar</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-what-changed-in-the-exit-criteria-so-nobody-follows-the-old-gate">5. What changed in the exit criteria (so nobody follows the old Gate)</h2>
+<p>Stage Gate 2, item de supply chain, passa a exigir os três juntos: L3 verificado no deploy, teste negativo arquivado, proxy interno no CI dos Tier 1. Um dos três sozinho não é Go.</p>
+<h2 id="6-approval-block">6. Approval block</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Decision</th>
+<th>Date</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project Manager (prepared)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Head of Engineering</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CISO</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Compliance Lead</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Executive (approved)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+<div class="actions"><a href="../passos/su-01.html">← Voltar ao passo: Reunião de partida do projeto</a> <a class="primary" href="../passos/pb-01.html">Próximo passo</a></div>
+
+</main>
+</div>
+</body>
+</html>

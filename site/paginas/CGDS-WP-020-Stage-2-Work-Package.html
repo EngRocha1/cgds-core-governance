@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGDS-WP-020</title>
+<link rel="stylesheet" href="../flow.css">
+</head>
+<body>
+<div class="layout">
+<aside><div class="brand">CGDS</div><a href="../../index.html">Visão macro</a><a class="" href="../index.html">Passo a passo</a>
+<p class="g">Partida</p>
+<a class="" href="../passos/su-01.html">01 Reunião de partida do projeto</a>
+<a class="" href="../passos/pb-01.html">02 Primeiro Project Board: autorizar a Onda 1</a>
+<p class="g">Onda 1</p>
+<a class="" href="../passos/dia-02.html">03 Dia 2 — o PM publica o calendário</a>
+<a class="" href="../passos/hl-01.html">04 Primeira revisão semanal</a>
+<a class="" href="../passos/kn-01.html">05 Primeiro quadro da Onda 1</a>
+<a class="" href="../passos/cab-01.html">06 Primeiro CAB: as três classes de mudança</a>
+<a class="" href="../passos/rec-01.html">07 Primeira recertificação de privilegiados</a>
+<a class="" href="../passos/tm-00.html">08 Threat model piloto, para aprender o ritual</a>
+<a class="" href="../passos/gate-1.html">09 Gate da Onda 1</a>
+<p class="g">Onda 2</p>
+<a class="" href="../passos/sp-01.html">10 Primeiro planejamento. O Scrum começa aqui, e só aqui.</a>
+<a class="" href="../passos/tm-01.html">11 Primeiro threat model de demanda real</a>
+<a class="" href="../passos/sr-l3.html">12 Review que aceita L3, SBOM e o restore</a>
+<a class="" href="../passos/gate-2.html">13 Gate da Onda 2</a>
+<p class="g">Onda 3</p>
+<a class="" href="../passos/aud-open.html">14 Abertura da auditoria interna</a>
+<a class="" href="../passos/pb-kpi.html">15 Project Board que recebe a primeira página de KPI</a>
+<a class="" href="../passos/aud-close.html">16 Fechamento da auditoria</a>
+<a class="" href="../passos/gate-3.html">17 Gate final e entrega para a operação</a>
+<p class="g">Texto contínuo</p><a href="../leitor.html">Lista dos documentos</a></aside>
+<main>
+
+<p class="kicker">DOCUMENTO · CGDS-WP-020</p>
+<h1>CGDS-WP-020 — Stage 2 Work Package: Controlled Build and Resilience</h1>
+<p class="note">Campos de controle. Onde o documento não declara o campo, a página diz isso em vez de inventar.</p>
+<div class="grid"><div><b>Document ID</b>CGDS-WP-020</div><div><b>International title</b>Stage 2 Work Package — Controlled Build and Resilience</div><div><b>Programme</b>— não declarado neste documento</div><div><b>Version</b>— não declarado neste documento</div><div><b>Status</b>— não declarado neste documento</div><div><b>Classification</b>— não declarado neste documento</div><div><b>Owner (Accountable)</b>— não declarado neste documento</div><div><b>Author (Responsible)</b>— não declarado neste documento</div><div><b>Approver</b>— não declarado neste documento</div><div><b>PRINCE2 product</b>— não declarado neste documento</div></div>
+<div class="actions"><a href="../passos/sp-01.html">← Voltar ao passo: Primeiro planejamento. O Scrum começa aqui, e só aqui.</a> <a href="../passos/gate-1.html">Passo anterior</a> <a class="primary" href="../passos/tm-01.html">Próximo passo</a></div>
+<div class="card"><b>Este documento é usado em</b><ul><li><a href="../passos/sp-01.html">Primeiro planejamento. O Scrum começa aqui, e só aqui.</a></li><li><a href="../passos/tm-01.html">Primeiro threat model de demanda real</a></li><li><a href="../passos/sr-l3.html">Review que aceita L3, SBOM e o restore</a></li><li><a href="../passos/gate-2.html">Gate da Onda 2</a></li></ul></div>
+<article class="card"><h1 id="cgds-wp-020-stage-2-work-package-controlled-build-and-resilience">CGDS-WP-020 — Stage 2 Work Package: Controlled Build and Resilience</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document ID</td>
+<td>CGDS-WP-020</td>
+</tr>
+<tr>
+<td>International title</td>
+<td>Stage 2 Work Package — Controlled Build and Resilience</td>
+</tr>
+<tr>
+<td>Days</td>
+<td>46–90</td>
+</tr>
+<tr>
+<td>Method</td>
+<td>PRINCE2 stage + Scrum (squad de plataforma) + ITIL (incidente, continuidade, CAB)</td>
+</tr>
+<tr>
+<td>Entry condition</td>
+<td>Stage Gate 1 = Go, ou Go with exception sem controle <em>must</em> aberto</td>
+</tr>
+<tr>
+<td>Scrum Master</td>
+<td>Ativo no dia 46</td>
+</tr>
+</tbody>
+</table>
+<p>Três sprints de duas semanas. O PO não enfia task de política no meio da sprint sem tirar outra. O que é <em>must</em> de Gate já está no Sprint Goal abaixo; o PO só ordena o que cabe dentro dele.</p>
+<table>
+<thead>
+<tr>
+<th>Sprint</th>
+<th>Dias</th>
+<th>Sprint Goal (default — PO pode ajustar palavras, não o resultado)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>46–59</td>
+<td>Uma demanda real de baixa complexidade só entra e só sai pelo DoR novo, com RFC e, se aplicável, ADR e threat model.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>60–74</td>
+<td>Tier 1 não promove sem SCA, SBOM e digest imutável; playbooks P1 publicados; DAST em HML no serviço piloto.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>75–90</td>
+<td>RTO/RPO assinados, backup imutável alarmado, um restore com ata, SLSA L3 nos Tier 1, NFR publicadas.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="wp-21-requirements-and-architecture-cobit-bai02-apo03-apo14-iso-a825-a826-a827-owasp-asvs-l3-nist-ssdf-po-ps">WP-2.1 Requirements and architecture — COBIT BAI02, APO03, APO14; ISO A.8.25, A.8.26, A.8.27; OWASP ASVS L3; NIST SSDF PO, PS</h2>
+<p><strong>A:</strong> Head of Architecture nos artefatos técnicos. <strong>A:</strong> Product Owner no aceite do DoR. <strong>R:</strong> arquitetos e AppSec. <strong>C:</strong> PO, Compliance, Senior User. <strong>I:</strong> Scrum Master (só facilita).</p>
+<h3 id="task-2111-rfc-technical-specification-template-sprint-1-must">Task 2.1.1.1 — RFC / Technical Specification template (Sprint 1, MUST)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Criar um único template no repositório de arquitetura: <code>docs/rfc/RFC-TEMPLATE.md</code> e o índice <code>RFC-0001</code> em diante. Fora desse repositório não é RFC.</li>
+<li>Campos obrigatórios, nesta ordem, todos preenchidos ou com <code>N/A</code> justificado:
+   - Identificador, autor, data, serviço, Tier.
+   - Objetivo de negócio em uma frase (o PO escreve ou corrige).
+   - Diagrama C4 nível de contêineres do que muda (não o universo inteiro).
+   - Contratos de API alterados (request, response, erro, idempotency-key).
+   - Impacto em banco: tabelas, colunas, migração, compatibilidade para trás, plano de volta da migração.
+   - Classificação de dado: pessoal / sensível / financeiro / autenticador / nenhum. Base legal LGPD se pessoal (pode ser referência ao registro de tratamento, não um parecer novo a cada RFC).
+   - Impacto em saldo ou em mensagem de pagamento: sim/não. Se sim, apontar a chave de idempotência e o ponto de reconciliação.
+   - Rollback de aplicação e de dados, separados.
+   - Controles DSS06 tocados (maker-checker, trilha, conciliação) — ver task 2.1.1.6.
+   - Aprovadores: negócio (PO ou Senior User), arquitetura, segurança.</li>
+<li>RFC de mudança pequena que não altera contrato, dado nem saldo pode usar a seção curta “delta only”, mas os campos existem e estão <code>N/A</code>.</li>
+<li>A primeira demanda real do Sprint 1 preenche o template de verdade. Template só de exemplo não conta.</li>
+</ol>
+<p><strong>Evidence:</strong> <code>/evidence/CGDS/02-stage-2/rfc/RFC-0001.md</code> (cópia aprovada; o original vive no Git).
+<strong>DoD:</strong> template no Git com versão; RFC-0001 aprovada pelos três papéis; PR ligado a ela.</p>
+<h3 id="task-2112-adr-in-git-sprint-1-must-quando-houver-decisao-estrutural">Task 2.1.1.2 — ADR in Git (Sprint 1, MUST quando houver decisão estrutural)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Adotar o formato de ADR (título, contexto, decisão, consequências, status <code>proposed/accepted/superseded</code>). Pasta <code>docs/adr/</code>.</li>
+<li>Decisão estrutural, neste programa, é qualquer uma destas: mecanismo de fila, cache de saldo, padrão de idempotência, tecnologia de mensageria, estratégia de consistência entre serviços, escolha de biblioteca criptográfica, modelo de autorização. As demais decisões ficam na RFC.</li>
+<li>ADR <code>accepted</code> referencia o PR que a torna verdade. ADR sem implementação vira <code>proposed</code> vencido em 30 dias e é reaberta ou retirada.</li>
+<li>Não duplicar a RFC. A RFC aponta o número do ADR.</li>
+</ol>
+<p><strong>DoD:</strong> pelo menos um ADR real no Sprint 1 ou registro do PO de que a demanda piloto não tinha decisão estrutural (aí o DoD é o registro, e a pasta com o template existe).</p>
+<h3 id="task-2113-threat-modelling-before-coding-sprint-1-must-para-o-escopo">Task 2.1.1.3 — Threat modelling before coding (Sprint 1, MUST para o escopo)</h3>
+<p>Aplicar <strong>inteiro</strong> o CGDS-STD-040. Esta task não resume o método; ela liga o método ao board.</p>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>No dia 46 o STD-040 passa a <code>Approved</code> (Stage Gate 1 já viu o piloto).</li>
+<li>Regra no DoR: se a demanda toca saldo, PIX, TED, boleto, cadastro ou outro dado pessoal, o card não sai de <code>Ready</code> sem o ID <code>TM-YYYY-NNN</code> aceito por arquitetura e AppSec.</li>
+<li>A demanda piloto, se estiver nesse escopo, faz o threat model <strong>antes</strong> do primeiro commit de produção de código. Commit de spike em branch descartável é permitido e não promove.</li>
+<li>Ameaças altas sem tratamento não entram em desenvolvimento. Tratamento = mitigar, ou aceitar risco com nome do Executive e prazo. “Ver depois” não é tratamento.</li>
+</ol>
+<p><strong>A:</strong> Head of Architecture. <strong>R:</strong> arquiteto da demanda + AppSec. <strong>C:</strong> PO. <strong>I:</strong> engenharia.
+<strong>DoD:</strong> TM da demanda piloto <code>accepted</code>, ou demanda piloto fora do escopo e uma demanda seguinte já agendada dentro do sprint 2 que esteja no escopo. Sair do Stage 2 sem nenhum TM real de fluxo financeiro é falha de <em>must</em>, não detalhe.</p>
+<h3 id="task-2114-definition-of-ready-on-the-board-sprint-1-must">Task 2.1.1.4 — Definition of Ready on the board (Sprint 1, MUST)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>No ferramenta de board (a que o time já usa: Jira, Azure Boards, Linear, Redmine — não migrar de ferramenta nesta onda), criar o estado ou a regra <code>Ready</code>.</li>
+<li>Checklist obrigatório, copiar assim:
+   - Objetivo de negócio escrito pelo PO.
+   - RFC no índice, aprovada, se a mudança não for standard pré-autorizada.
+   - ADR referenciado ou <code>N/A</code> justificado.
+   - Threat model referenciado ou <code>N/A</code> porque não toca o escopo do STD-040.
+   - Tier do serviço.
+   - Dependência externa nomeada.</li>
+<li>O SM configura o board para que o sprint <strong>não</strong> inclua item sem checklist. Se a ferramenta não bloquear, o SM recusa o item na Planning e isso fica na ata da Planning. Disciplina sem trava de ferramenta é frágil: preferir a trava.</li>
+<li>Standard change pré-autorizada não passa por este DoR completo; passa pelo checklist curto da própria standard change.</li>
+</ol>
+<p><strong>DoD:</strong> print da regra + uma demanda barrada de propósito (não entrou no sprint) + a piloto que entrou completa.</p>
+<h3 id="task-2115-non-functional-requirements-for-the-core-sprint-3-must">Task 2.1.1.5 — Non-functional requirements for the core (Sprint 3, MUST)</h3>
+<p>Política de duas páginas, assinada por arquitetura, engenharia e operações. Números default, o time <strong>substitui</strong> se já houver meta contratada mais rígida, nunca mais frouxa sem o Board:</p>
+<table>
+<thead>
+<tr>
+<th>NFR</th>
+<th>Default para Tier 1</th>
+<th>Como verificar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Disponibilidade</td>
+<td>99,95% no mês, excluída janela aprovada</td>
+<td>Monitor já usado em produção. Se não houver monitor, a task inclui ligar um check externo simples. Sem número medido, a meta é frase vazia.</td>
+</tr>
+<tr>
+<td>Latência</td>
+<td>p95 da API de comando crítica definido pelo serviço na RFC (não um número mágico único para o core inteiro)</td>
+<td>Teste ou APM. A RFC não pode dizer “rápido”.</td>
+</tr>
+<tr>
+<td>Idempotência</td>
+<td>Comando que move dinheiro é idempotente por chave do cliente ou do sistema, armazenada pelo menos pelo tempo do retry</td>
+<td>Teste que envia o mesmo pedido duas vezes e observa um único efeito</td>
+</tr>
+<tr>
+<td>Tolerância a falha</td>
+<td>Dependência fora do ar não duplica lançamento nem perde o pedido sem trilha</td>
+<td>Teste de falha ou análise explícita na RFC</td>
+</tr>
+<tr>
+<td>Log de auditoria</td>
+<td>Evento de negócio (autorizou, liquidou, estornou, ajustou) com quem, quando, correlação, sem senha e sem dado pessoal além do identificador necessário</td>
+<td>Amostra de log</td>
+</tr>
+<tr>
+<td>Reconciliação</td>
+<td>Diferença de saldo ou de mensagem vira item rastreável no mesmo dia útil</td>
+<td>Regra escrita + dono operacional</td>
+</tr>
+</tbody>
+</table>
+<p><strong>DoD:</strong> política <code>Approved</code>; a RFC piloto aponta quais linhas se aplicam.</p>
+<h3 id="task-2116-dss06-and-data-classification-inside-the-rfc-sprint-1-must-o-campo-sprint-2-must-um-controle-demonstrado">Task 2.1.1.6 — DSS06 and data classification inside the RFC (Sprint 1, MUST o campo; Sprint 2, MUST um controle demonstrado)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>O campo já está na RFC. Para a demanda piloto que mexa em lançamento, demonstrar um controle de processo, não só descrever:
+   - <strong>Maker-checker</strong> para ajuste manual de saldo ou de tarifa: quem lança não aprova.
+   - <strong>Trilha imutável</strong> do ajuste: o aprovador não consegue apagar o registro.
+   - <strong>Reconciliação:</strong> se a mudança altera como o lançamento é gerado, a RFC diz qual conciliação pega o erro e quem olha a quebra de manhã.</li>
+<li>Se a piloto não mexe em lançamento, escolher um controle já existente no core e documentar quem é maker, quem é checker e onde está a trilha. O programa não finge que criou o controle se ele já existe; registra o dono. Se não existe nenhum, abrir a menor mudança possível: ajuste manual passa a exigir segundo usuário. Isso é trabalho de engenharia e entra na sprint 2.</li>
+</ol>
+<p><strong>A do controle de negócio:</strong> Senior User. <strong>R:</strong> PO + engenharia. <strong>C:</strong> CISO, Compliance.
+<strong>DoD:</strong> uma demonstração (vídeo curto, script de teste ou print de trilha) de maker ≠ checker, arquivada.</p>
+<hr />
+<h2 id="wp-22-pipeline-completion-cobit-bai03-bai06-bai07-iso-a88-a828-a829-a831-a832-slsa-l3-nist-ssdf-ps-pw">WP-2.2 Pipeline completion — COBIT BAI03, BAI06, BAI07; ISO A.8.8, A.8.28, A.8.29, A.8.31, A.8.32; SLSA L3; NIST SSDF PS, PW</h2>
+<p><strong>A:</strong> Head of Engineering. <strong>R:</strong> DevOps + AppSec. <strong>C:</strong> Arquitetura, CAB Chair, SM.</p>
+<h3 id="task-2213-sca-and-sbom-sprint-2-must">Task 2.2.1.3 — SCA and SBOM (Sprint 2, MUST)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>SCA no PR, bloqueando CVE crítica com exploit conhecido ou CVSS conforme a política que o CISO assinar nesta sprint. Default se o CISO não apertar a tempo: <strong>crítica bloqueia; alta bloqueia se houver correção disponível há mais de 7 dias; o resto vira débito com dono</strong>.</li>
+<li>Gerar SBOM <strong>CycloneDX</strong> no mesmo job que promove. O digest entra em <code>metadata.component.hashes</code>. O <code>serialNumber</code> entra na proveniência SLSA como <code>sbomSerial</code>. Assinar os dois com a chave do builder. O deploy chama <code>scripts/verify-release.sh</code>. Arquivo ao lado da imagem, sem assinatura, não cumpre o passo. Detalhe e testes: CGDS-TST-045.</li>
+<li>SBOM sem nome de pessoa física desnecessário. Licença de componente incompatível com o uso (copyleft em distribuição, se for o caso) é achado, não nota de rodapé. No core interno, o foco é vulnerabilidade e proveniência, não teatro de licença.</li>
+<li>Exceção de CVE: AppSec + prazo + compensação. Igual ao SAST.</li>
+</ol>
+<p><strong>Evidence:</strong> um PR bloqueado por CVE de teste ou real, e um SBOM real do piloto.
+<strong>Reference:</strong> ISO A.8.8; NIST SSDF PS.3; SLSA dependencies.</p>
+<h3 id="task-2215-automated-tests-and-coverage-sprint-2-should-must-na-regra-de-negocio-financeira-que-a-sprint-tocar">Task 2.2.1.5 — Automated tests and coverage (Sprint 2 SHOULD, MUST na regra de negócio financeira que a sprint tocar)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Não impor 80% cego no monorepo inteiro no dia 60. Isso gera teste inútil.</li>
+<li>MUST: o módulo de regra que calcula, autoriza ou liquida valor, <strong>no código que a sprint alterar</strong>, tem teste de unidade da regra e um teste de idempotência se houver comando. Meta de cobertura desse módulo: 80% de linha, medida no CI, falhando se cair.</li>
+<li>SHOULD: teste de contrato da API alterada (o que a RFC prometeu).</li>
+<li>Publicar no README do serviço a frase exata do que é bloqueante. Sem frase, cada um inventa a meta.</li>
+</ol>
+<p><strong>DoD:</strong> CI do serviço piloto falha se o teste novo for removido (provar apagando em branch e mostrando o vermelho; não mergear o apagamento).</p>
+<h3 id="task-2216-dast-in-homologation-sprint-2-should-must-um-servico-tier-1-exposto">Task 2.2.1.6 — DAST in homologation (Sprint 2, SHOULD; MUST um serviço Tier 1 exposto)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Escolher um serviço Tier 1 com API acessível em HML. Rodar varredura autenticada se o fluxo exigir login; varredura anônima sozinha em API fechada não prova nada.</li>
+<li>Ferramenta que já existir. Se não existir, OWASP ZAP baseline no CI de HML, não na estação de alguém.</li>
+<li>Achado alto: não promove aquele serviço até corrigir ou exceção do CISO com prazo.</li>
+<li>DAST não substitui SAST nem threat model.</li>
+</ol>
+<p><strong>DoD:</strong> relatório arquivado + decisão por achado (corrigido ou exceção).</p>
+<h3 id="task-2219-immutable-promotion-sprint-2-must">Task 2.2.1.9 — Immutable promotion (Sprint 2, MUST)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>O artefato que passou em HML é o que sobe. Proibido recompilar na promoção com “só um ajuste”.</li>
+<li>Identidade do artefato = digest (imagem OCI ou hash do pacote), não a tag <code>latest</code> nem <code>1.2.3</code> móvel.</li>
+<li>Pipeline de produção recebe o digest como entrada e recusa tag sem digest pinado.</li>
+<li>Assinatura: cosign ou equivalente (STD-041). Verificar a assinatura antes do deploy.</li>
+<li>Demonstrar: mesmo digest em HML e em produção no piloto.</li>
+</ol>
+<p><strong>DoD:</strong> log de deploy mostrando o digest; política de “rebuild na promoção” removida ou bloqueada.</p>
+<h3 id="task-22111-audit-log-and-reconciliation-on-transactional-changes-sprint-23-must-se-a-mudanca-piloto-for-transacional">Task 2.2.1.11 — Audit log and reconciliation on transactional changes (Sprint 2–3, MUST se a mudança piloto for transacional)</h3>
+<p>Na RFC e no teste: depois da mudança, existe correlação entre o pedido, o lançamento e o log; um reenvio não duplica; uma quebra de conciliação de teste (valor forçado em HML) aparece para o dono operacional. Se a piloto não for transacional, fazer isso na primeira demanda do período que for. Stage 2 não fecha sem <strong>um</strong> caso.</p>
+<h3 id="task-slsa-l3-tier-1-only-sprint-3-must">Task SLSA-L3 — Tier 1 only (Sprint 3, MUST)</h3>
+<p>Aplicar CGDS-STD-041 seção Level 3: build isolado, proveniência não falsificável pelo desenvolvedor que tem write no repositório, identidade do builder separada. Serviços Tier 2 podem permanecer em L2 neste stage, com registro.</p>
+<hr />
+<h2 id="wp-23-incident-and-problem-cobit-dss02-dss03-iso-a524a528-cmn-4893-plano-de-acao-e-resposta">WP-2.3 Incident and problem — COBIT DSS02, DSS03; ISO A.5.24–A.5.28; CMN 4.893 plano de ação e resposta</h2>
+<p><strong>A:</strong> Head of Operations. <strong>R:</strong> coordenação de plantão / SRE. <strong>C:</strong> CISO, Compliance, Senior User, PM. <strong>I:</strong> SM (não conduz PIR).</p>
+<h3 id="task-3211-severity-matrix-sprint-1-must-e-curta-e-destrava-o-resto">Task 3.2.1.1 — Severity matrix (Sprint 1, MUST, é curta e destrava o resto)</h3>
+<p>Publicar esta matriz. Ajustar o relógio de comunicação se a instituição já tiver número mais curto. Não alongar.</p>
+<table>
+<thead>
+<tr>
+<th>Sev</th>
+<th>International name</th>
+<th>Default definition for this core</th>
+<th>Response starts</th>
+<th>Update cadence</th>
+<th>External / regulatory comms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Critical</td>
+<td>Core de pagamento ou saldo indisponível, ou liquidação incorreta em massa, ou incidente de segurança com dado ou valor em curso</td>
+<td>15 min, 24x7</td>
+<td>30 min</td>
+<td>Compliance avalia em 30 min se há gatilho de crise / Bacen / ANPD. PM informado.</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>High</td>
+<td>Degradação grave com fila crescendo, um canal crítico fora, ou suspeita de fraude operacional sistêmica</td>
+<td>30 min</td>
+<td>60 min</td>
+<td>Compliance avalia em 2 h</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Medium</td>
+<td>Falha com contorno, um serviço não crítico, sem perda de integridade</td>
+<td>horário comercial, 4 h</td>
+<td>diário</td>
+<td>não</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Low</td>
+<td>Defeito sem impacto operacional relevante</td>
+<td>próximo dia útil</td>
+<td>no ticket</td>
+<td>não</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Crise (default):</strong> P1 com impacto a cliente ou a liquidação por mais de 60 minutos, ou qualquer confirmação de acesso não autorizado a base de saldo ou a chave de assinatura. Aí o plano de comunicação da instituição prevalece; esta linha só impede que ninguém chame Compliance.</p>
+<p><strong>DoD:</strong> matriz no runbook; plantão confirmou leitura (lista de nomes). CAB não usa esta matriz para priorizar mudança; só incidente.</p>
+<h3 id="task-3212-playbooks-sprint-2-must-tres">Task 3.2.1.2 — Playbooks (Sprint 2, MUST três)</h3>
+<p>Um playbook = uma página operacional, não um ensaio. Estrutura fixa: sinais, o que checar nos primeiros 15 min, quem comanda, ação de contenção, o que não fazer, como declarar recuperado, qual evidência guardar.</p>
+<p>Escrever e ensaiar em mesa (30 min, sem precisar quebrar produção) estes três:</p>
+<ol>
+<li>Indisponibilidade de pagamentos / PIX (ou o arranjo que a instituição realmente opera; se não opera PIX, o playbook é o do meio de pagamento que opera — não escrever PIX fictício).</li>
+<li>Banco do core indisponível ou primário perdido.</li>
+<li>Lentidão severa com fila de transação crescendo.</li>
+</ol>
+<p>Vazamento ou suspeita de intrusão: playbook curto adicional, dono CISO, mesmo sprint, porque o de lentidão não serve. Passos: conter credencial, preservar log, não desligar evidência sem o CISO, chamar Compliance para LGPD.</p>
+<p><strong>DoD:</strong> 3 playbooks + o de segurança, com dono e data; ata do ensaio de mesa.</p>
+<h3 id="task-3213-post-incident-review-must-regra-no-sprint-1-execucao-sempre-que-houver-p1p2">Task 3.2.1.3 — Post-incident review (MUST, regra no Sprint 1; execução sempre que houver P1/P2)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Todo P1 e P2 gera PIR em até 48 horas do restabelecimento. Não do começo: do fim da crise, para não fazer análise no meio do incêndio. Se passar de 48 h, o PM abre issue de controle, não “reagenda sem registro”.</li>
+<li>Facilitador: Head of Operations ou pessoa que <strong>não</strong> precise se defender sozinha. SM pode facilitar a conversa se as duas partes pedirem; a ata não é retrospectiva de sprint.</li>
+<li>Perguntas obrigatórias: o que aconteceu na linha do tempo; o que o controle deveria ter pego; causa; o que foi sorte; ações com dono e data.</li>
+<li>Proibido: PIR sem ação, ou ação “ter mais cuidado”.</li>
+<li>Se no stage não houver P1/P2 real, fazer um PIR de exercício sobre o ensaio de mesa e marcar <code>exercise</code>. O Gate exige ao menos um PIR <code>real</code> ou <code>exercise</code>.</li>
+</ol>
+<p><strong>Evidence:</strong> <code>/evidence/CGDS/02-stage-2/pir/</code>
+Modelo de ata: CGDS-MIN-050.</p>
+<h3 id="task-3214-corrective-actions-into-the-backlog-must">Task 3.2.1.4 — Corrective actions into the backlog (MUST)</h3>
+<p>Cada ação do PIR vira item no board de engenharia ou de operações, com dono e data, linkado ao PIR. O PO ordena as que forem código. O PM vigia as que forem processo. Item sem dono é recusado na ata.</p>
+<h3 id="task-3215-personal-data-in-the-incident-record-must-o-campo">Task 3.2.1.5 — Personal data in the incident record (MUST o campo)</h3>
+<p>Ticket de incidente ganha campos: houve dado pessoal? qual categoria? houve necessidade de avaliar comunicação ao titular ou à ANPD? quem decidiu (Compliance). Decisão “não se aplica” também é registrada. LGPD não é um parágrafo no fim do PIR; é campo no abertura quando o sintoma for vazamento, acesso indevido ou exposição.</p>
+<hr />
+<h2 id="wp-24-continuity-and-backup-cobit-dss04-iso-a529-a530-a813">WP-2.4 Continuity and backup — COBIT DSS04; ISO A.5.29, A.5.30, A.8.13</h2>
+<p><strong>A:</strong> Head of Operations. <strong>R:</strong> SRE. <strong>C:</strong> Senior User (aceita o RTO de negócio), CISO (criptografia e imutabilidade), Compliance.</p>
+<h3 id="task-3311-rto-and-rpo-sprint-2-must-assinar-numeros-default-abaixo">Task 3.3.1.1 — RTO and RPO (Sprint 2, MUST assinar; números default abaixo)</h3>
+<p>O Senior User assina o número. Operações não inventa o RTO de negócio sozinha. Default se o negócio não trouxer número até o dia 70 — e esse atraso é issue do PM:</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>RPO default</th>
+<th>RTO default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tier 1 transacional</td>
+<td>≤ 15 min</td>
+<td>≤ 1 h para voltar a autorizar/liquidar em modo degradado seguro; ≤ 4 h para modo pleno</td>
+</tr>
+<tr>
+<td>Tier 2</td>
+<td>≤ 4 h</td>
+<td>≤ 8 h</td>
+</tr>
+<tr>
+<td>Tier 3</td>
+<td>≤ 24 h</td>
+<td>≤ 24 h</td>
+</tr>
+</tbody>
+</table>
+<p>Número mais agressivo que o backup realmente suporta é mentira. Se o backup é horário, o RPO não é 15 min até que exista réplica ou log contínuo. A task inclui alinhar o número ao mecanismo, ou mudar o mecanismo. Registrar a escolha.</p>
+<h3 id="task-3312-immutable-encrypted-backup-sprint-3-must">Task 3.3.1.2 — Immutable encrypted backup (Sprint 3, MUST)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Backup do banco Tier 1 criptografado em trânsito e em repouso.</li>
+<li>Cópia imutável (object lock / WORM) pelo prazo que Compliance definir. Quem opera o banco não consegue apagar a cópia do dia.</li>
+<li>Alarme diário se o job falhar ou se o tamanho cair de forma anômala. Alarme para um canal que alguém vê em feriado se o serviço é 24x7. Testar o alarme derrubando um job de HML ou um job de teste.</li>
+<li>Chave de criptografia do backup não fica só no mesmo cofre que o invasor de produção já teria. Separar papel.</li>
+</ol>
+<p><strong>DoD:</strong> política de 1 página + print da retenção imutável + 1 alarme de teste.</p>
+<h3 id="task-3313-restore-exercise-sprint-3-must">Task 3.3.1.3 — Restore exercise (Sprint 3, MUST)</h3>
+<p>Restaurar backup do Tier 1 em ambiente isolado (não “restaurar por cima da produção”). Medir tempo real e integridade (checagem de consistência do banco, aplicação sobe e lê). Ata: início, fim, RPO efetivo, problemas, se o RTO prometido teria sido cumprido. Se não teria, o número da task 3.3.1.1 é revisado ou a ação de engenharia entra no backlog antes do Gate. <strong>Ata bonita com restore falho e número mantido é não conformidade.</strong></p>
+<h3 id="task-3314-drp-linked-to-business-continuity-should-no-gate-must-o-cenario-escrito">Task 3.3.1.4 — DRP linked to business continuity (SHOULD no Gate, MUST o cenário escrito)</h3>
+<p>Um cenário: perda do site ou da conta de nuvem primária. O que sobe, em que ordem, quem decide, como o RTO se aplica. Teste de failover completo pode ser <em>Go with exception</em> se o restore isolado passou e o failover estiver datado para no máximo 90 dias depois, com dono. Não deixar sem data.</p>
+<hr />
+<h2 id="exit-criteria-stage-gate-2">Exit criteria — Stage Gate 2</h2>
+<ol>
+<li>Scrum ocorreu três vezes com review e ata; PO aceitou ou devolveu por escrito.</li>
+<li>RFC, DoR e (quando devido) ADR e threat model usados em demanda real.</li>
+<li>NFR assinadas.</li>
+<li>Um controle DSS06 demonstrado.</li>
+<li>SCA bloqueante + SBOM CycloneDX no que promove.</li>
+<li>Promoção por digest, sem rebuild.</li>
+<li>SLSA L3 nos Tier 1 conforme CGDS-RUN-044, incluindo verificação no deploy, teste negativo arquivado e dependências resolvidas só pelo proxy interno.</li>
+<li>Matriz P1–P4, playbooks, um PIR.</li>
+<li>RTO/RPO assinados e compatíveis com o mecanismo.</li>
+<li>Backup imutável com alarme testado e restore com ata honesta.</li>
+<li>Crosswalk: linhas desta onda atualizadas para <code>in place</code> ou <code>partial</code>, com link da evidência. <code>compliant</code> continua proibido até a auditoria da Onda 3 dizer o que testou.</li>
+</ol>
+<h2 id="approval-block">Approval block</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Decision</th>
+<th>Date</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project Manager</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Product Owner</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Scrum Master (confirma que os eventos ocorreram)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Head of Architecture</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Head of Engineering</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Head of Operations</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CISO</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Senior User</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Executive</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+<div class="actions"><a href="../passos/sp-01.html">← Voltar ao passo: Primeiro planejamento. O Scrum começa aqui, e só aqui.</a> <a href="../passos/gate-1.html">Passo anterior</a> <a class="primary" href="../passos/tm-01.html">Próximo passo</a></div>
+
+</main>
+</div>
+</body>
+</html>

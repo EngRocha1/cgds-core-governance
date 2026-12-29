@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGDS-POL-001</title>
+<link rel="stylesheet" href="../flow.css">
+</head>
+<body>
+<div class="layout">
+<aside><div class="brand">CGDS</div><a href="../../index.html">Visão macro</a><a class="" href="../index.html">Passo a passo</a>
+<p class="g">Partida</p>
+<a class="" href="../passos/su-01.html">01 Reunião de partida do projeto</a>
+<a class="" href="../passos/pb-01.html">02 Primeiro Project Board: autorizar a Onda 1</a>
+<p class="g">Onda 1</p>
+<a class="" href="../passos/dia-02.html">03 Dia 2 — o PM publica o calendário</a>
+<a class="" href="../passos/hl-01.html">04 Primeira revisão semanal</a>
+<a class="" href="../passos/kn-01.html">05 Primeiro quadro da Onda 1</a>
+<a class="" href="../passos/cab-01.html">06 Primeiro CAB: as três classes de mudança</a>
+<a class="" href="../passos/rec-01.html">07 Primeira recertificação de privilegiados</a>
+<a class="" href="../passos/tm-00.html">08 Threat model piloto, para aprender o ritual</a>
+<a class="" href="../passos/gate-1.html">09 Gate da Onda 1</a>
+<p class="g">Onda 2</p>
+<a class="" href="../passos/sp-01.html">10 Primeiro planejamento. O Scrum começa aqui, e só aqui.</a>
+<a class="" href="../passos/tm-01.html">11 Primeiro threat model de demanda real</a>
+<a class="" href="../passos/sr-l3.html">12 Review que aceita L3, SBOM e o restore</a>
+<a class="" href="../passos/gate-2.html">13 Gate da Onda 2</a>
+<p class="g">Onda 3</p>
+<a class="" href="../passos/aud-open.html">14 Abertura da auditoria interna</a>
+<a class="" href="../passos/pb-kpi.html">15 Project Board que recebe a primeira página de KPI</a>
+<a class="" href="../passos/aud-close.html">16 Fechamento da auditoria</a>
+<a class="" href="../passos/gate-3.html">17 Gate final e entrega para a operação</a>
+<p class="g">Texto contínuo</p><a href="../leitor.html">Lista dos documentos</a></aside>
+<main>
+
+<p class="kicker">DOCUMENTO · CGDS-POL-001</p>
+<h1>CGDS-POL-001 — Delivery System and Tailoring Decision</h1>
+<p class="note">Campos de controle. Onde o documento não declara o campo, a página diz isso em vez de inventar.</p>
+<div class="grid"><div><b>Document ID</b>CGDS-POL-001</div><div><b>International title</b>Delivery System and Tailoring Decision</div><div><b>Programme</b>CGDS — Core Governance &amp; Delivery System</div><div><b>Version</b>0.9 Draft for Approval</div><div><b>Status</b>Draft for Approval</div><div><b>Classification</b>Internal — Controlled</div><div><b>Owner (Accountable)</b>Executive (Project Board)</div><div><b>Author (Responsible)</b>Project Manager</div><div><b>Approver</b>— não declarado neste documento</div><div><b>PRINCE2 product</b>— não declarado neste documento</div></div>
+<div class="actions"><a href="../passos/su-01.html">← Voltar ao passo: Reunião de partida do projeto</a> <a class="primary" href="../passos/pb-01.html">Próximo passo</a></div>
+<div class="card"><b>Este documento é usado em</b><ul><li><a href="../passos/su-01.html">Reunião de partida do projeto</a></li></ul></div>
+<article class="card"><h1 id="cgds-pol-001-delivery-system-and-tailoring-decision">CGDS-POL-001 — Delivery System and Tailoring Decision</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document ID</td>
+<td>CGDS-POL-001</td>
+</tr>
+<tr>
+<td>International title</td>
+<td>Delivery System and Tailoring Decision</td>
+</tr>
+<tr>
+<td>Programme</td>
+<td>CGDS — Core Governance &amp; Delivery System</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>0.9 Draft for Approval</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Draft for Approval</td>
+</tr>
+<tr>
+<td>Classification</td>
+<td>Internal — Controlled</td>
+</tr>
+<tr>
+<td>Owner (Accountable)</td>
+<td>Executive (Project Board)</td>
+</tr>
+<tr>
+<td>Author (Responsible)</td>
+<td>Project Manager</td>
+</tr>
+<tr>
+<td>Effective date</td>
+<td><strong><em>_ / </em></strong><em> / <strong><em>_</em></strong></em></td>
+</tr>
+<tr>
+<td>Related</td>
+<td>PRINCE2 7, PMBOK 7, Scrum Guide 2020, ITIL 4, COBIT 2019, ISO/IEC 27001:2022</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-decision-ler-isto-e-parar-de-debater-metodo">1. Decision (ler isto e parar de debater método)</h2>
+<p>O programa <strong>não</strong> adota PRINCE2 puro, PMBOK puro nem Scrum puro.</p>
+<p>Adota um sistema com <strong>um método governante</strong> e <strong>práticas encaixadas por tipo de trabalho</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>Padrão internacional</th>
+<th>O que governa</th>
+<th>O que não governa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programa e ondas</td>
+<td><strong>PRINCE2 7</strong> (princípios, <em>stages</em>, <em>tolerances</em>, <em>exception</em>, <em>management products</em>)</td>
+<td>Brief, estágios, RAID, Stage Gate, papéis de Board, exceção</td>
+<td>Backlog de código, daily, severidade de incidente</td>
+</tr>
+<tr>
+<td>Medição e tailoring</td>
+<td><strong>PMBOK 7</strong> (<em>performance domains</em>: Stakeholders, Uncertainty, Measurement, Tailoring)</td>
+<td>Como o PM mede e adapta. Não gera um segundo plano.</td>
+<td>Não cria PMO paralelo nem duplica o Stage Plan</td>
+</tr>
+<tr>
+<td>Incremento de engenharia</td>
+<td><strong>Scrum Guide 2020</strong></td>
+<td>Somente a partir da Onda 2, e só no squad que implementa padrões no core</td>
+<td>Não governa CAB, comitê, incidente, auditoria, nem a Onda 1</td>
+</tr>
+<tr>
+<td>Fluxo de controle na Onda 1</td>
+<td><strong>Kanban</strong> (WIP limitado)</td>
+<td>Instalação de política, IAM, branch protection, SoD</td>
+<td>Não estima <em>story points</em> de política</td>
+</tr>
+<tr>
+<td>Operação</td>
+<td><strong>ITIL 4</strong>: Change Enablement, Incident Management, Problem Management, Service Continuity, Information Security Management</td>
+<td>GMUD, P1–P4, PIR, backup/DR, segurança operacional</td>
+<td>Não prioriza o <em>Product Backlog</em></td>
+</tr>
+<tr>
+<td>Objetivo de governança de I&amp;T</td>
+<td><strong>COBIT 2019</strong> (40 objetivos)</td>
+<td>“O que tem de ser verdade” (EDM, APO, BAI, DSS, MEA)</td>
+<td>Não é cronograma</td>
+</tr>
+<tr>
+<td>Sistema de gestão e controle</td>
+<td><strong>ISO/IEC 27001:2022</strong> + orientação <strong>ISO/IEC 27002:2022</strong></td>
+<td>Controles e evidência certificável</td>
+<td>Não substitui a Resolução CMN</td>
+</tr>
+<tr>
+<td>Engenharia segura</td>
+<td><strong>NIST SP 800-218 (SSDF)</strong>, <strong>OWASP ASVS Level 3</strong>, <strong>OWASP SAMM</strong>, <strong>SLSA</strong></td>
+<td>Como o pipeline e o threat model são feitos</td>
+<td>Não substituem o CAB</td>
+</tr>
+</tbody>
+</table>
+<p>Nome internacional do sistema: <strong>CGDS — Core Governance &amp; Delivery System</strong>.</p>
+<p>Qualquer pessoa ou modelo que leia um documento CGDS deve reconhecer: <em>PRINCE2 stage</em>, <em>Scrum Product Owner</em>, <em>ITIL Change Enablement</em>, <em>COBIT management objective</em>, <em>ISO/IEC 27001 Annex A control</em>.</p>
+<h2 id="2-why-this-tailoring-critica-ao-material-anterior">2. Why this tailoring (crítica ao material anterior)</h2>
+<p>O roadmap anterior tratava COBIT como lista de tasks e empurrava arquitetura, incidentes e CMDB em ondas “temáticas”. Isso falha em core bancário por três motivos:</p>
+<ol>
+<li><strong>Evidência regulatória não pode esperar o dia 91.</strong> A matriz de-para e a pasta de evidências nascem na Onda 1 (v0.1). A v1.0, já preenchida com controle operando, congela na Onda 3. COBIT MEA03 não é um episódio final; é o fio que atravessa os três <em>stages</em>.</li>
+<li><strong>Scrum na Onda 1 é teatro.</strong> Branch protection, MFA e RACI não são incrementos de produto. Kanban com DoD binário (feito / não feito, com evidência) é o método honesto. Scrum entra quando o squad passa a consumir RFC, ADR e threat model em demandas reais do core (Onda 2).</li>
+<li><strong>PMBOK inteiro em cima de PRINCE2 duplica papel.</strong> O Project Manager não mantém <em>project management plan</em> PMBOK <strong>e</strong> <em>PID</em> PRINCE2. O Brief (CGDS-CHR-002) + este tailoring + o Stage Plan (CGDS-PLN-005) <strong>são</strong> o plano. PMBOK 7 só empresta os domínios de incerteza e medição.</li>
+</ol>
+<h2 id="3-method-by-stage-hibrido-distinto-por-onda-isto-e-regra">3. Method by stage (híbrido distinto por onda — isto é regra)</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Dias</th>
+<th>Método dominante dentro do stage</th>
+<th>Cerimônias que existem</th>
+<th>Cerimônias proibidas neste stage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starting up (SU)</td>
+<td>−5 a 0</td>
+<td>PRINCE2 apenas</td>
+<td>Brief, nomeação de papéis</td>
+<td>Sprint, daily, CAB extraordinário sem mudança</td>
+</tr>
+<tr>
+<td>Stage 1 — Regulatory Foundation</td>
+<td>1–45</td>
+<td>PRINCE2 + Kanban</td>
+<td>Project Board, Highlight semanal, Stage Gate 1</td>
+<td>Sprint Planning, Retro, Daily Scrum</td>
+</tr>
+<tr>
+<td>Stage 2 — Controlled Build and Resilience</td>
+<td>46–90</td>
+<td>PRINCE2 (stage) + Scrum (squad) + ITIL (run)</td>
+<td>As de projeto <strong>e</strong> os 4 eventos Scrum <strong>e</strong> CAB, PIR, teste de restore</td>
+<td>Misturar Retro com PIR. Misturar Sprint Review com Project Board</td>
+</tr>
+<tr>
+<td>Stage 3 — Assurance and Handover</td>
+<td>91–150</td>
+<td>PRINCE2 + auditoria interna (estilo ISO 19011)</td>
+<td>Board, Stage Gate 3, abertura/encerramento de auditoria, <em>Closing a Project</em></td>
+<td>Abrir Scrum para “fazer CMDB em story points” sem DoD de dado</td>
+</tr>
+<tr>
+<td>BAU (após dia 150)</td>
+<td>contínuo</td>
+<td>ITIL 4 + COBIT + ISO (ISMS)</td>
+<td>CAB, recertificação, PIR, comitê mensal</td>
+<td>O Project Board do programa encerra. O comitê de governança de TI permanece</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-prince2-principles-how-they-bind-this-programme">4. PRINCE2 principles — how they bind this programme</h2>
+<table>
+<thead>
+<tr>
+<th>Princípio PRINCE2</th>
+<th>Aplicação aqui</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Continued business justification</td>
+<td>Justificativa = reduzir exposição regulatória e risco de mudança no core, não “entregar features”. Se um stage não reduz risco residual nomeado, para.</td>
+</tr>
+<tr>
+<td>Learn from experience</td>
+<td>Cada Stage Gate começa pelo que a onda anterior quebrou.</td>
+</tr>
+<tr>
+<td>Defined roles and responsibilities</td>
+<td>CGDS-ROL-003 e CGDS-RACI dentro de cada WP. Uma pessoa não é ao mesmo tempo autor do código e aprovador do deploy em produção (ISO A.5.3).</td>
+</tr>
+<tr>
+<td>Manage by stages</td>
+<td>Três stages. Não se inicia Stage 2 com Stage Gate 1 reprovado nos controles <em>must</em>.</td>
+</tr>
+<tr>
+<td>Manage by exception</td>
+<td>Tolerâncias em CGDS-PLN-005. Dentro da tolerância o PM decide. Fora, <em>Exception Report</em> ao Board.</td>
+</tr>
+<tr>
+<td>Focus on products</td>
+<td>Cada task tem <strong>um</strong> artefato e um DoD. Atividade sem produto não entra no plano.</td>
+</tr>
+<tr>
+<td>Tailor to suit the project</td>
+<td>Este documento é o registro de tailoring. Mudança de método = nova versão deste POL, aprovada pelo Board.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-what-the-project-manager-product-owner-and-scrum-master-are-not-allowed-to-merge">5. What the Project Manager, Product Owner and Scrum Master are not allowed to merge</h2>
+<table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>É</th>
+<th>Não é</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Project Manager</strong></td>
+<td>Dono do Stage Plan, RAID, Highlight Report, Exception Report, integração entre equipes, tolerâncias</td>
+<td>Não prioriza backlog de produto. Não facilita Daily. Não aprova mudança de produção no lugar do CAB. Não é o CISO.</td>
+</tr>
+<tr>
+<td><strong>Product Owner</strong> (sede única; se existir Product Manager de negócio do core, o PO deste programa <strong>reporta</strong> a ele e aceita os produtos de governança)</td>
+<td>Dono do <em>Governance Backlog</em>: ordem das tasks de padrão (RFC, DoR, NFR, threat model). Aceita ou rejeita o artefato</td>
+<td>Não gerencia cronograma do stage. Não é Scrum Master. Não concede acesso privilegiado.</td>
+</tr>
+<tr>
+<td><strong>Scrum Master</strong></td>
+<td>A partir do dia 46. Facilita os eventos Scrum do squad de engenharia, remove impedimento <strong>do squad</strong>, protege o DoD técnico</td>
+<td>Não existe na Onda 1. Não preside Board, CAB, PIR nem comitê de acesso. Não assina GMUD.</td>
+</tr>
+</tbody>
+</table>
+<p>Detalhe operacional, agendas e o texto de nomeação: CGDS-ROL-003 e CGDS-MIN-050.</p>
+<h2 id="6-control-objectives-in-scope-cobit-2019-nao-sao-todos-os-40">6. Control objectives in scope (COBIT 2019 — não são todos os 40)</h2>
+<p>Prioridade de capacidade neste programa (alvo, não fantasia de nível 5):</p>
+<table>
+<thead>
+<tr>
+<th>Objetivo</th>
+<th>Alvo no dia 150</th>
+<th>Fora de escopo deste programa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EDM01, APO01</td>
+<td>Comitê e papéis operando</td>
+<td>Redesenho societário</td>
+</tr>
+<tr>
+<td>APO03, APO14, BAI02</td>
+<td>Arquitetura e requisitos do core, incluindo dados</td>
+<td>EA de toda a empresa</td>
+</tr>
+<tr>
+<td>BAI03, BAI06, BAI07</td>
+<td>Esteira, mudança, transição</td>
+<td>Reescrita do core</td>
+</tr>
+<tr>
+<td>BAI09, BAI10</td>
+<td>CMDB dos componentes do core</td>
+<td>Inventário de estações de trabalho</td>
+</tr>
+<tr>
+<td>APO13, DSS05</td>
+<td>Política de segurança aplicada a acesso, pipeline e operação do core</td>
+<td>SOC 24x7 completo, se não existir (fica como risco aceito ou demanda separada)</td>
+</tr>
+<tr>
+<td>DSS02, DSS03, DSS04</td>
+<td>Incidente, problema, continuidade do core</td>
+<td>BCP de agências físicas</td>
+</tr>
+<tr>
+<td>DSS06</td>
+<td>Controles de lançamento, reconciliação e trilha no fluxo transacional tocado por mudança</td>
+<td>Todos os processos manuais de backoffice</td>
+</tr>
+<tr>
+<td>MEA01, MEA02, MEA03, MEA04</td>
+<td>KPI, controle interno, de-para regulatório, auditoria interna do escopo</td>
+<td>Certificação ISO formal (só se o Board abrir projeto próprio)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-mandatory-engineering-standards-decisao-nao-sugestao">7. Mandatory engineering standards (decisão, não sugestão)</h2>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Decisão</th>
+<th>Onde está o como</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Threat modelling</td>
+<td>STRIDE sobre data-flow, mais abuse cases financeiros, <strong>antes de codar</strong>, para fluxo que move saldo, PIX, TED, boleto ou dado cadastral/pessoal. Ferramenta inicial: template em repositório (não comprar suíte no dia 1). OWASP Threat Dragon é opcional.</td>
+<td>CGDS-STD-040</td>
+</tr>
+<tr>
+<td>Supply chain</td>
+<td><strong>SLSA Build Level 2</strong> até o fim do Stage 1 (build hospedado + proveniência). <strong>SLSA Build Level 3</strong> até o fim do Stage 2 para serviços Tier 1 (build isolado, proveniência não falsificável pelo desenvolvedor). Não prometer L4.</td>
+<td>CGDS-STD-041</td>
+</tr>
+<tr>
+<td>ASVS</td>
+<td>Nível 3 nos serviços Tier 1. Nível 2 nos demais do core.</td>
+<td>WP-020</td>
+</tr>
+<tr>
+<td>SBOM</td>
+<td>CycloneDX em toda promoção a produção, a partir do momento em que SCA entrar (Stage 2, no máximo dia 60).</td>
+<td>STD-041 e WP-020</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-document-control-rule-isoiec-27001-75">8. Document control rule (ISO/IEC 27001, 7.5)</h2>
+<p>Documento controlado tem ID, versão, dono, aprovador e estado. Cópia em chat, wiki pessoal ou slide <strong>não</strong> é a versão vigente. A vigente é a que está em <code>/evidence/CGDS/</code> com estado <code>Approved</code>.</p>
+<h2 id="9-approval-block">9. Approval block</h2>
+<table>
+<thead>
+<tr>
+<th>Role (international)</th>
+<th>Name</th>
+<th>Decision</th>
+<th>Date</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project Manager (prepared)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Product Owner (accepted)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CISO (concurred)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Head of Engineering — Senior Supplier (concurred)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Compliance Lead (concurred)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Executive (approved)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+<div class="actions"><a href="../passos/su-01.html">← Voltar ao passo: Reunião de partida do projeto</a> <a class="primary" href="../passos/pb-01.html">Próximo passo</a></div>
+
+</main>
+</div>
+</body>
+</html>

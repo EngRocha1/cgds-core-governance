@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGDS-REG-042</title>
+<link rel="stylesheet" href="../flow.css">
+</head>
+<body>
+<div class="layout">
+<aside><div class="brand">CGDS</div><a href="../../index.html">Visão macro</a><a class="" href="../index.html">Passo a passo</a>
+<p class="g">Partida</p>
+<a class="" href="../passos/su-01.html">01 Reunião de partida do projeto</a>
+<a class="" href="../passos/pb-01.html">02 Primeiro Project Board: autorizar a Onda 1</a>
+<p class="g">Onda 1</p>
+<a class="" href="../passos/dia-02.html">03 Dia 2 — o PM publica o calendário</a>
+<a class="" href="../passos/hl-01.html">04 Primeira revisão semanal</a>
+<a class="" href="../passos/kn-01.html">05 Primeiro quadro da Onda 1</a>
+<a class="" href="../passos/cab-01.html">06 Primeiro CAB: as três classes de mudança</a>
+<a class="" href="../passos/rec-01.html">07 Primeira recertificação de privilegiados</a>
+<a class="" href="../passos/tm-00.html">08 Threat model piloto, para aprender o ritual</a>
+<a class="" href="../passos/gate-1.html">09 Gate da Onda 1</a>
+<p class="g">Onda 2</p>
+<a class="" href="../passos/sp-01.html">10 Primeiro planejamento. O Scrum começa aqui, e só aqui.</a>
+<a class="" href="../passos/tm-01.html">11 Primeiro threat model de demanda real</a>
+<a class="" href="../passos/sr-l3.html">12 Review que aceita L3, SBOM e o restore</a>
+<a class="" href="../passos/gate-2.html">13 Gate da Onda 2</a>
+<p class="g">Onda 3</p>
+<a class="" href="../passos/aud-open.html">14 Abertura da auditoria interna</a>
+<a class="" href="../passos/pb-kpi.html">15 Project Board que recebe a primeira página de KPI</a>
+<a class="" href="../passos/aud-close.html">16 Fechamento da auditoria</a>
+<a class="" href="../passos/gate-3.html">17 Gate final e entrega para a operação</a>
+<p class="g">Texto contínuo</p><a href="../leitor.html">Lista dos documentos</a></aside>
+<main>
+
+<p class="kicker">DOCUMENTO · CGDS-REG-042</p>
+<h1>CGDS-REG-042 — Crosswalk: COBIT 2019 × ISO/IEC 27001:2022 × CMN 4.893</h1>
+<p class="note">Campos de controle. Onde o documento não declara o campo, a página diz isso em vez de inventar.</p>
+<div class="grid"><div><b>Document ID</b>CGDS-REG-042</div><div><b>International title</b>Control Crosswalk — COBIT 2019, ISO/IEC 27001:2022 Annex A, CMN Resolution 4.893</div><div><b>Programme</b>CGDS — Core Governance &amp; Delivery System</div><div><b>Version</b>0.1 Draft (seed in Stage 1); freeze as 1.0 in Stage 3</div><div><b>Status</b>— não declarado neste documento</div><div><b>Classification</b>— não declarado neste documento</div><div><b>Owner (Accountable)</b>Compliance Lead</div><div><b>Author (Responsible)</b>— não declarado neste documento</div><div><b>Approver</b>— não declarado neste documento</div><div><b>PRINCE2 product</b>— não declarado neste documento</div></div>
+<div class="actions"><a href="../passos/gate-1.html">← Voltar ao passo: Gate da Onda 1</a> <a href="../passos/tm-00.html">Passo anterior</a> <a class="primary" href="../passos/sp-01.html">Próximo passo</a></div>
+<div class="card"><b>Este documento é usado em</b><ul><li><a href="../passos/gate-1.html">Gate da Onda 1</a></li><li><a href="../passos/aud-open.html">Abertura da auditoria interna</a></li><li><a href="../passos/aud-close.html">Fechamento da auditoria</a></li><li><a href="../passos/gate-3.html">Gate final e entrega para a operação</a></li></ul></div>
+<article class="card"><h1 id="cgds-reg-042-crosswalk-cobit-2019-isoiec-270012022-cmn-4893">CGDS-REG-042 — Crosswalk: COBIT 2019 × ISO/IEC 27001:2022 × CMN 4.893</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document ID</td>
+<td>CGDS-REG-042</td>
+</tr>
+<tr>
+<td>International title</td>
+<td>Control Crosswalk — COBIT 2019, ISO/IEC 27001:2022 Annex A, CMN Resolution 4.893</td>
+</tr>
+<tr>
+<td>Programme</td>
+<td>CGDS — Core Governance &amp; Delivery System</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>0.1 Draft (seed in Stage 1); freeze as 1.0 in Stage 3</td>
+</tr>
+<tr>
+<td>Owner (Accountable)</td>
+<td>Compliance Lead</td>
+</tr>
+<tr>
+<td>Author</td>
+<td>Compliance</td>
+</tr>
+<tr>
+<td>Rule</td>
+<td>Status is written only as <code>not in place</code>, <code>partial</code>, <code>in place</code>. The word <code>compliant</code> is reserved for the internal audit report, and only for what was tested.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-how-to-use-this-register">1. How to use this register</h2>
+<p>Uma linha = um controle que o programa pretende conseguir mostrar. A coluna CMN é o <strong>tema</strong> da política de segurança cibernética da Resolução CMN nº 4.893/2021, com a redação decorrente das alterações vigentes (incluindo CMN nº 5.274/2025), <strong>se</strong> essa resolução se aplicar à instituição. Se Compliance tiver registrado que não se aplica, a coluna fica <code>n/a — see applicability note</code> e o resto do crosswalk continua, porque ISO e COBIT não dependem do Bacen.</p>
+<p>LGPD entra apenas onde há dado pessoal. Não marcar toda linha como LGPD.</p>
+<p>Este registro não copia texto normativo pago. Aponta o identificador. O detalhe de implementação da ISO/IEC 27002:2022 fica na licença da instituição, se for comprada; até lá, o identificador e o artefato CGDS bastam para operar.</p>
+<h2 id="2-applicability-note-compliance-fills-on-day-5">2. Applicability note (Compliance fills on day 5)</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does CMN 4.893 apply to this institution?</td>
+<td>yes / no</td>
+</tr>
+<tr>
+<td>Basis (one paragraph)</td>
+<td></td>
+</tr>
+<tr>
+<td>Named director for the cybersecurity policy (art. 7 when applicable)</td>
+<td></td>
+</tr>
+<tr>
+<td>LGPD controller for core customer data</td>
+<td></td>
+</tr>
+<tr>
+<td>Signed</td>
+<td>Compliance Lead, date</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-crosswalk">3. Crosswalk</h2>
+<p>Status de partida sugerido no dia 20: <code>not in place</code>, exceto onde a evidência do Stage 1 já existir. Não pré-marcar <code>in place</code>.</p>
+<table>
+<thead>
+<tr>
+<th>CGDS ref</th>
+<th>COBIT 2019</th>
+<th>ISO/IEC 27001:2022</th>
+<th>CMN 4.893 theme (if applicable)</th>
+<th>Evidence the auditor asks for</th>
+<th>Stage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TOR + Board</td>
+<td>EDM01, APO01</td>
+<td>A.5.1, A.5.2, 7.5 documented information</td>
+<td>Policy approved by board or executive (art. 9 when applicable); named director</td>
+<td>Signed ToR, minutes DEC-nnn</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RACI</td>
+<td>APO01, EDM01</td>
+<td>A.5.2, A.5.3</td>
+<td>Roles inside the cybersecurity policy</td>
+<td>RACI with names</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Branch protection</td>
+<td>BAI03, BAI06</td>
+<td>A.8.4, A.8.28, A.8.32</td>
+<td>Secure development and change, when the policy covers system development</td>
+<td>Rule export + negative push test</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SAST blocking</td>
+<td>BAI03</td>
+<td>A.8.28, A.8.29, A.8.8</td>
+<td>Vulnerability handling</td>
+<td>CI check + exception rule</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Secret scanning</td>
+<td>BAI03, DSS05</td>
+<td>A.8.4, A.8.28</td>
+<td>Credential control</td>
+<td>Canary blocked + rotations</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SoD production</td>
+<td>BAI06, DSS05</td>
+<td>A.5.3, A.8.31, A.8.2</td>
+<td>Access control; segregation</td>
+<td>Negative deploy test, break-glass procedure</td>
+<td>1</td>
+</tr>
+<tr>
+<td>GMUD 3 classes</td>
+<td>BAI06, BAI07</td>
+<td>A.8.32</td>
+<td>Change and traceability</td>
+<td>Policy + one normal change file</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SLSA L2</td>
+<td>BAI03</td>
+<td>A.8.4, A.8.31, A.8.32</td>
+<td>Secure development</td>
+<td>Provenance file matching commit</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RBAC</td>
+<td>APO13, DSS05, DSS06</td>
+<td>A.5.15, A.5.18, A.8.2, A.8.3</td>
+<td>Access control</td>
+<td>Role × action matrix</td>
+<td>1</td>
+</tr>
+<tr>
+<td>MFA</td>
+<td>DSS05</td>
+<td>A.8.5</td>
+<td>Authentication; MFA for external admin access where the rule requires it</td>
+<td>IdP policy numbers</td>
+<td>1</td>
+</tr>
+<tr>
+<td>JML</td>
+<td>DSS05, APO07</td>
+<td>A.5.16, A.5.18, A.6.5</td>
+<td>Access grant and revocation, including third parties</td>
+<td>One leaver with timestamps</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Recertification</td>
+<td>DSS05</td>
+<td>A.5.18, A.8.2</td>
+<td>Periodic review of permissions</td>
+<td>Campaign file, silence = revoke</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Privileged log</td>
+<td>DSS05, MEA01</td>
+<td>A.8.15, A.8.16</td>
+<td>Traceability, retention, tamper resistance</td>
+<td>Query showing the SoD test</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Evidence tree + this register v0.1</td>
+<td>MEA03</td>
+<td>7.5, 9.1</td>
+<td>Records available to the supervisor</td>
+<td>Folder + this file</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RFC + data class</td>
+<td>BAI02, APO14</td>
+<td>A.8.26, A.5.12, A.5.13</td>
+<td>Data classification in the cybersecurity policy</td>
+<td>RFC-0001</td>
+<td>2</td>
+</tr>
+<tr>
+<td>ADR</td>
+<td>APO03, BAI02</td>
+<td>A.8.27</td>
+<td>Secure architecture</td>
+<td>ADR accepted in Git</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Threat model</td>
+<td>BAI02, APO13</td>
+<td>A.8.26, A.8.27</td>
+<td>Security requirements before build</td>
+<td>TM accepted before commit</td>
+<td>2</td>
+</tr>
+<tr>
+<td>DoR</td>
+<td>BAI02</td>
+<td>A.8.25, A.8.26</td>
+<td>Secure lifecycle</td>
+<td>Board rule + blocked card</td>
+<td>2</td>
+</tr>
+<tr>
+<td>NFR</td>
+<td>BAI04, BAI02</td>
+<td>A.8.6, A.8.26</td>
+<td>Capacity and availability expectations</td>
+<td>Signed NFR + one measurement</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Maker-checker</td>
+<td>DSS06</td>
+<td>A.5.3, A.8.3</td>
+<td>Traceability of material operations</td>
+<td>Demonstration, two users</td>
+<td>2</td>
+</tr>
+<tr>
+<td>SCA + SBOM bound to SLSA</td>
+<td>BAI03</td>
+<td>A.8.8, A.8.28, A.5.21</td>
+<td>Vulnerability management and build integrity</td>
+<td>Blocked PR plus N5/N6/N9 in CGDS-TST-045</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Tests on financial rule</td>
+<td>BAI03, BAI07</td>
+<td>A.8.29</td>
+<td>Security testing</td>
+<td>CI red/green proof</td>
+<td>2</td>
+</tr>
+<tr>
+<td>DAST in HML</td>
+<td>BAI07</td>
+<td>A.8.29</td>
+<td>Vulnerability assessment</td>
+<td>Report + decisions</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Immutable promotion</td>
+<td>BAI07, BAI06</td>
+<td>A.8.32, A.8.31</td>
+<td>Change control</td>
+<td>Same digest in HML and prod</td>
+<td>2</td>
+</tr>
+<tr>
+<td>SLSA L3 Tier 1</td>
+<td>BAI03</td>
+<td>A.8.4, A.8.31, A.5.21</td>
+<td>Supply chain of the build</td>
+<td>Negative forged-attestation test (CGDS-RUN-044)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Dependency proxy</td>
+<td>BAI03, APO10</td>
+<td>A.8.8, A.5.21, A.5.22</td>
+<td>ICT supply chain; third-party components</td>
+<td>CI cannot resolve the public registry; lockfile only</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Severity matrix</td>
+<td>DSS02</td>
+<td>A.5.24, A.5.25</td>
+<td>Incident response plan</td>
+<td>Published matrix, roster read it</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Playbooks</td>
+<td>DSS02</td>
+<td>A.5.26</td>
+<td>Incident response</td>
+<td>Three playbooks + tabletop minutes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>PIR ≤ 48 h</td>
+<td>DSS02, DSS03</td>
+<td>A.5.27, A.5.28</td>
+<td>Cause and impact analysis</td>
+<td>One PIR</td>
+<td>2</td>
+</tr>
+<tr>
+<td>LGPD field on incident</td>
+<td>MEA03, APO14</td>
+<td>A.5.24, A.5.34</td>
+<td>Personal data incident handling</td>
+<td>Ticket field + decision</td>
+<td>2</td>
+</tr>
+<tr>
+<td>RTO / RPO</td>
+<td>DSS04</td>
+<td>A.5.29, A.5.30</td>
+<td>Continuity scenarios</td>
+<td>Signed targets consistent with backup design</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Immutable backup + alarm</td>
+<td>DSS04</td>
+<td>A.8.13</td>
+<td>Backups</td>
+<td>Lock configuration + alarm test</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Restore exercise</td>
+<td>DSS04, MEA04</td>
+<td>A.8.13, A.5.30</td>
+<td>Test of recovery</td>
+<td>Honest minutes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>CMDB Tier 1</td>
+<td>BAI09, BAI10</td>
+<td>A.5.9, A.8.9</td>
+<td>Asset and configuration awareness</td>
+<td>CI list with owners</td>
+<td>3</td>
+</tr>
+<tr>
+<td>CMDB reconciliation</td>
+<td>BAI10</td>
+<td>A.8.9, A.5.9</td>
+<td>—</td>
+<td>Before/after report</td>
+<td>3</td>
+</tr>
+<tr>
+<td>CIS baseline / drift</td>
+<td>BAI10, DSS05</td>
+<td>A.8.9</td>
+<td>Secure configuration</td>
+<td>Profile + exceptions</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Secrets in vault</td>
+<td>DSS05, BAI03</td>
+<td>A.8.4, A.5.17</td>
+<td>Credential protection</td>
+<td>Scan result empty or rotated</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Certificate expiry alarm</td>
+<td>BAI09, DSS05</td>
+<td>A.8.24</td>
+<td>Digital certificates</td>
+<td>Alarm 30 days</td>
+<td>3</td>
+</tr>
+<tr>
+<td>KPI set</td>
+<td>MEA01, MEA02</td>
+<td>9.1</td>
+<td>Monitoring of the policy</td>
+<td>Extraction + committee minutes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Crosswalk v1.0</td>
+<td>MEA03</td>
+<td>4.1, 6.1.3 d) Statement of Applicability inputs</td>
+<td>Annual information set</td>
+<td>This register frozen</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Internal audit</td>
+<td>MEA04, MEA02</td>
+<td>9.2</td>
+<td>Independent view of controls</td>
+<td>Audit report + action plan</td>
+<td>3</td>
+</tr>
+<tr>
+<td>BAU handover</td>
+<td>EDM01, APO01</td>
+<td>7.5, 10 improvement</td>
+<td>Policy remains operated, not only projected</td>
+<td>Handover letters + next committee date</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>Controles ISO vizinhos que o programa <strong>não</strong> fecha sozinho e o CISO deve marcar no SoA da instituição, se existir: A.5.7 threat intelligence, A.8.7 malware, A.8.16 monitoring amplo, A.8.20–A.8.22 rede, A.7 físico. Não marcar <code>in place</code> aqui por osmose. Se o core usa nuvem, A.5.23 entra na linha de SCA/SLSA apenas quanto ao <strong>build e ao artefato</strong>; o contrato de nuvem em si é trabalho de APO10, fora do centro deste programa, e vira issue do CISO se não houver dono.</p>
+<h2 id="4-gap-row-copy-for-each-item-that-is-not-in-place">4. Gap row (copy for each item that is not <code>in place</code>)</h2>
+<pre><code>CGDS ref:
+Status: partial | not in place
+Gap in one sentence:
+Owner:
+Date to close:
+Exception approved by: none | name
+</code></pre>
+<h2 id="5-approval-block-v01-at-stage-gate-1-v10-at-stage-gate-3">5. Approval block (v0.1 at Stage Gate 1, v1.0 at Stage Gate 3)</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Decision</th>
+<th>Date</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compliance Lead (owner)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CISO</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Internal Audit (concurred that the register is testable; not a compliance opinion)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Executive</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+<div class="actions"><a href="../passos/gate-1.html">← Voltar ao passo: Gate da Onda 1</a> <a href="../passos/tm-00.html">Passo anterior</a> <a class="primary" href="../passos/sp-01.html">Próximo passo</a></div>
+
+</main>
+</div>
+</body>
+</html>

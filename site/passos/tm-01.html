@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threat Model Review 1</title>
+<link rel="stylesheet" href="../flow.css">
+</head>
+<body>
+<div class="layout">
+<aside><div class="brand">CGDS</div><a href="../../index.html">Visão macro</a><a class="" href="../index.html">Passo a passo</a>
+<p class="g">Partida</p>
+<a class="" href="../passos/su-01.html">01 Reunião de partida do projeto</a>
+<a class="" href="../passos/pb-01.html">02 Primeiro Project Board: autorizar a Onda 1</a>
+<p class="g">Onda 1</p>
+<a class="" href="../passos/dia-02.html">03 Dia 2 — o PM publica o calendário</a>
+<a class="" href="../passos/hl-01.html">04 Primeira revisão semanal</a>
+<a class="" href="../passos/kn-01.html">05 Primeiro quadro da Onda 1</a>
+<a class="" href="../passos/cab-01.html">06 Primeiro CAB: as três classes de mudança</a>
+<a class="" href="../passos/rec-01.html">07 Primeira recertificação de privilegiados</a>
+<a class="" href="../passos/tm-00.html">08 Threat model piloto, para aprender o ritual</a>
+<a class="" href="../passos/gate-1.html">09 Gate da Onda 1</a>
+<p class="g">Onda 2</p>
+<a class="" href="../passos/sp-01.html">10 Primeiro planejamento. O Scrum começa aqui, e só aqui.</a>
+<a class="on" href="../passos/tm-01.html">11 Primeiro threat model de demanda real</a>
+<a class="" href="../passos/sr-l3.html">12 Review que aceita L3, SBOM e o restore</a>
+<a class="" href="../passos/gate-2.html">13 Gate da Onda 2</a>
+<p class="g">Onda 3</p>
+<a class="" href="../passos/aud-open.html">14 Abertura da auditoria interna</a>
+<a class="" href="../passos/pb-kpi.html">15 Project Board que recebe a primeira página de KPI</a>
+<a class="" href="../passos/aud-close.html">16 Fechamento da auditoria</a>
+<a class="" href="../passos/gate-3.html">17 Gate final e entrega para a operação</a>
+<p class="g">Texto contínuo</p><a href="../leitor.html">Lista dos documentos</a></aside>
+<main>
+
+<p class="kicker">PASSO 11 DE 17 · Onda 2 · Reunião</p>
+<h1>Threat Model Review 1</h1>
+<p class="lead" style="font-size:20px;margin-top:0">Primeiro threat model de demanda real</p>
+<p class="note">A partir do dia 46 o piloto acabou. Fluxo que move valor ou dado passa por esta reunião ou não entra.</p>
+<div class="grid">
+  <div><b>Quando</b>Na primeira demanda do escopo, 90 min, antes de qualquer commit de implementação.</div>
+  <div><b>Registro</b>CGDS-TM-{serviço}-{YYYYMMDD}</div>
+  <div><b>Conduz</b>Head of Architecture</div>
+  <div><b>Lavra a ata</b>AppSec</div>
+  <div><b>Tem de estar</b>Arquitetura, AppSec, Product Owner nos primeiros 10 minutos</div>
+  <div><b>Consulta</b>Engenharia, para dizer se o controle cabe no desenho. Não para aprovar o próprio desenho.</div>
+  <div><b>Se faltar</b>Sem status accepted, o código dessa demanda não começa.</div>
+  <div><b>Não conduz</b>Não se faz depois do merge, salvo emergência, e a regularização é em 48 horas.</div>
+</div>
+<div class="card"><h2>Pauta</h2><ol><li>A frase do prejuízo, dita pelo PO.</li><li>STRIDE no fluxo, não no produto inteiro.</li><li>Accepted, ou devolve com o que falta.</li></ol></div>
+<div class="card"><h2>Decisões que esta reunião pode tomar</h2><ul><li>Accepted. Qualquer outra palavra significa que o desenvolvimento não começou.</li></ul>
+<p class="note">Não pode: Copiar o registro de supply chain para dentro do threat model.</p></div>
+<div class="card"><h2>Próximos passos, já com o documento</h2><ol><li>O procedimento, agora obrigatório — <a href="../paginas/CGDS-STD-040-Threat-Modelling.html">CGDS-STD-040</a></li><li>A RFC que esta reunião precisa ver pronta — <a href="../paginas/CGDS-WP-020-Stage-2-Work-Package.html">CGDS-WP-020</a></li></ol>
+<p class="note">Próxima parada do fluxo: Sprint Review — supply chain and restore</p></div>
+<div class="card"><h2>Documentos deste passo</h2><a class="doclink" href="../paginas/CGDS-STD-040-Threat-Modelling.html"><b>CGDS-STD-040</b> · versão 0.9 Draft for Approval<br><span class="meta">CGDS-STD-040 — Threat Modelling Procedure (STRIDE for the Core)</span></a><a class="doclink" href="../paginas/CGDS-WP-020-Stage-2-Work-Package.html"><b>CGDS-WP-020</b> · versão —<br><span class="meta">CGDS-WP-020 — Stage 2 Work Package: Controlled Build and Resilience</span></a><a class="doclink" href="../paginas/CGDS-MIN-050-Meeting-System.html"><b>CGDS-MIN-050</b> · versão 0.9 Draft for Approval<br><span class="meta">CGDS-MIN-050 — Meeting System: Agendas and Minutes</span></a></div>
+<div class="actions">
+  <a href="sp-01.html">← Primeiro planejamento. O Scrum começa aqui, e só aqui.</a>
+  <button type="button" id="done" onclick="mark()">Marcar passo como feito</button>
+  <a class="primary" href="../paginas/CGDS-MIN-050-Meeting-System.html#8-threat-model-review-agenda-90-min">Abrir a ata padrão</a>
+  <a class="primary" href="sr-l3.html">Review que aceita L3, SBOM e o restore →</a>
+</div>
+<p class="done" id="state"></p>
+<script>
+const ID = 'tm-01';
+function load() { try { return JSON.parse(localStorage.getItem("cgds-done") || "{}"); } catch (e) { return {}; } }
+function mark() {
+  const s = load(); s[ID] = !s[ID]; localStorage.setItem("cgds-done", JSON.stringify(s)); paint();
+}
+function paint() {
+  const on = !!load()[ID];
+  document.getElementById("done").textContent = on ? "Feito — desmarcar" : "Marcar passo como feito";
+  document.getElementById("state").textContent = on ? "Guardado neste navegador. Não substitui a ata assinada." : "";
+}
+paint();
+</script>
+
+</main>
+</div>
+</body>
+</html>

@@ -13,7 +13,8 @@
 
 | Meeting (international name) | Chair | When | Who must be there | Who must not run it |
 |---|---|---|---|---|
-| Project Board | Executive | Monthly, 60 min, and at each Stage Gate (90 min) | Executive, PM, Senior User, Senior Supplier. CISO and Compliance when a decision touches them | Scrum Master, squad |
+| Starting Up Meeting | Executive | Once, days −5 to 0, 90 min. This is the meeting that births the project. | Executive, Project Manager, Senior User, Senior Supplier. CISO and Compliance attend if they will sign the brief. | Scrum Master, engineering squad |
+| Project Board | Executive | Monthly, 60 min, and at each Stage Gate (90 min). First sitting is day 1 and only authorises Stage 1. | Executive, PM, Senior User, Senior Supplier. CISO and Compliance when a decision touches them | Scrum Master, squad |
 | Highlight Review | Project Manager | Weekly, 30 min | PM + Team Managers who have a red or amber item | The whole company |
 | Kanban standup (Stage 1 only) | Project Manager | Twice a week, 25 min | Teams with cards in Doing | Do not call it Daily Scrum |
 | Sprint Planning | Scrum Master facilitates; Product Owner brings the order | Day 46, then every 2 weeks, max 4 h | Squad + PO | PM does not select the sprint items |
@@ -43,7 +44,34 @@ Classification: Internal — Controlled
 
 Se o quórum não fechou: a ata diz `no decision`, e qualquer conversa foi informativa.
 
-## 3. Project Board — agenda and default minute
+## 3. Starting Up Meeting — the project is born here
+
+**Record name:** `CGDS-MIN-SU-{YYYYMMDD}`
+**International name:** Starting Up Meeting
+**Chair:** Executive. **Scribe:** Project Manager.
+
+This meeting happens before day 1. It is not a stage gate and it does not authorise a deploy. It authorises people to spend the Stage 1 and it names who is Accountable.
+
+**Agenda (90 min):**
+
+1. 10 min — quorum. The four required roles are present, or the meeting stops.
+2. 15 min — why the programme exists. Read CHR-002 section 2. Do not rewrite it in the room.
+3. 10 min — what was refused. REV-008, read the rejected list so it does not return as a slide later.
+4. 15 min — how the work will be run. POL-001. PRINCE2 outside, Kanban in Stage 1, Scrum only from day 46.
+5. 20 min — appointments. ROL-003. Blank names are not an approval.
+6. 15 min — tolerances. Which failures are Stop, not an exception.
+7. 5 min — decision numbers read back.
+
+**Decisions this meeting may take:**
+
+- DEC-001: the Executive authorises Starting up and Stage 1 inside the tolerances of the brief.
+- DEC-002: the named appointments are accepted. A missing name blocks DEC-002, not the conversation.
+
+**Decisions this meeting may not take:** a production deploy, an access grant, a waiver of a must-control, a Stage Gate.
+
+**Next meeting:** Project Board 1 — Authorize Stage 1, on day 1, same four people. The Project Manager brings the signed copies, the stage plan (PLN-005) and the document register (IDX-000).
+
+## 4. Project Board — agenda and default minute
 
 **Agenda (60 min):**
 
@@ -68,7 +96,7 @@ Se o quórum não fechou: a ata diz `no decision`, e qualquer conversa foi infor
 
 Signatures on the minute: Chair (Executive), PM (scribe accuracy), any member who dissented (dissent is written, not silent).
 
-## 4. Highlight Review — agenda (30 min)
+## 5. Highlight Review — agenda (30 min)
 
 1. RAID changes since last week.
 2. Products finished, with evidence path.
@@ -78,7 +106,7 @@ Signatures on the minute: Chair (Executive), PM (scribe accuracy), any member wh
 
 Ata de cinco linhas basta. Sem DEC, salvo se o PM registrar uma decisão que está dentro da tolerância e precisa de rastro: `PM-DEC-{nnn}`.
 
-## 5. Scrum events — what the minute must contain
+## 6. Scrum events — what the minute must contain
 
 O Scrum Guide não exige ata longa. Este programa exige o mínimo para auditoria, sem transformar o evento em comitê.
 
@@ -96,7 +124,7 @@ O Scrum Guide não exige ata longa. Este programa exige o mínimo para auditoria
 
 > One improvement: {action}. Owner: {name}. Due: {date}. The retrospective did not reopen a post-incident review and did not waive a control.
 
-## 6. Change Advisory Board — agenda and default minute
+## 7. Change Advisory Board — agenda and default minute
 
 **Agenda (45 min):**
 
@@ -117,7 +145,7 @@ O Scrum Guide não exige ata longa. Este programa exige o mínimo para auditoria
 
 Assinam: CAB Chair e o aprovador de cada normal. O autor não assina como aprovador.
 
-## 7. Threat Model Review — agenda (90 min)
+## 8. Threat Model Review — agenda (90 min)
 
 1. 10 — PO states the business outcome and the loss scenario.
 2. 20 — architect walks the data-flow and trust boundaries.
@@ -127,7 +155,7 @@ Assinam: CAB Chair e o aprovador de cada normal. O autor não assina como aprova
 
 Ata = o próprio arquivo `TM-YYYY-NNN` mudando para `accepted` ou a lista de retorno. Não criar uma segunda ata que discorde do TM.
 
-## 8. Post-Incident Review — agenda and default minute
+## 9. Post-Incident Review — agenda and default minute
 
 **Agenda (60 min, inside 48 h of restoration):**
 
@@ -151,13 +179,13 @@ Ata = o próprio arquivo `TM-YYYY-NNN` mudando para `accepted` ou a lista de ret
 
 Signatures: Head of Operations, person who led the response, Compliance if personal data was involved, PM informed.
 
-## 9. Access Recertification Panel — default minute
+## 10. Access Recertification Panel — default minute
 
 > Campaign {year-Qn}. Population: privileged production and Git maintainers, count {n}. Managers responded for {n}. Silence revocations: {n}. Revocations executed by {date}. The account holder did not certify their own access. Next campaign date: {date}.
 
 Signatures: CISO, IAM lead.
 
-## 10. Internal audit opening and closing
+## 11. Internal audit opening and closing
 
 **Opening default:**
 
@@ -169,7 +197,7 @@ Signatures: CISO, IAM lead.
 
 Signatures: Internal Audit lead, PM (receipt of findings, not agreement dressed as veto), Executive informed.
 
-## 11. Approval block of this meeting system
+## 12. Approval block of this meeting system
 
 | Role | Name | Decision | Date | Signature |
 |---|---|---|---|---|

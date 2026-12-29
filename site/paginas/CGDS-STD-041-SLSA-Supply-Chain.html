@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGDS-STD-041</title>
+<link rel="stylesheet" href="../flow.css">
+</head>
+<body>
+<div class="layout">
+<aside><div class="brand">CGDS</div><a href="../../index.html">Visão macro</a><a class="" href="../index.html">Passo a passo</a>
+<p class="g">Partida</p>
+<a class="" href="../passos/su-01.html">01 Reunião de partida do projeto</a>
+<a class="" href="../passos/pb-01.html">02 Primeiro Project Board: autorizar a Onda 1</a>
+<p class="g">Onda 1</p>
+<a class="" href="../passos/dia-02.html">03 Dia 2 — o PM publica o calendário</a>
+<a class="" href="../passos/hl-01.html">04 Primeira revisão semanal</a>
+<a class="" href="../passos/kn-01.html">05 Primeiro quadro da Onda 1</a>
+<a class="" href="../passos/cab-01.html">06 Primeiro CAB: as três classes de mudança</a>
+<a class="" href="../passos/rec-01.html">07 Primeira recertificação de privilegiados</a>
+<a class="" href="../passos/tm-00.html">08 Threat model piloto, para aprender o ritual</a>
+<a class="" href="../passos/gate-1.html">09 Gate da Onda 1</a>
+<p class="g">Onda 2</p>
+<a class="" href="../passos/sp-01.html">10 Primeiro planejamento. O Scrum começa aqui, e só aqui.</a>
+<a class="" href="../passos/tm-01.html">11 Primeiro threat model de demanda real</a>
+<a class="" href="../passos/sr-l3.html">12 Review que aceita L3, SBOM e o restore</a>
+<a class="" href="../passos/gate-2.html">13 Gate da Onda 2</a>
+<p class="g">Onda 3</p>
+<a class="" href="../passos/aud-open.html">14 Abertura da auditoria interna</a>
+<a class="" href="../passos/pb-kpi.html">15 Project Board que recebe a primeira página de KPI</a>
+<a class="" href="../passos/aud-close.html">16 Fechamento da auditoria</a>
+<a class="" href="../passos/gate-3.html">17 Gate final e entrega para a operação</a>
+<p class="g">Texto contínuo</p><a href="../leitor.html">Lista dos documentos</a></aside>
+<main>
+
+<p class="kicker">DOCUMENTO · CGDS-STD-041</p>
+<h1>CGDS-STD-041 — Software Supply-Chain Standard (SLSA)</h1>
+<p class="note">Campos de controle. Onde o documento não declara o campo, a página diz isso em vez de inventar.</p>
+<div class="grid"><div><b>Document ID</b>CGDS-STD-041</div><div><b>International title</b>Software Supply-Chain Standard — SLSA Build Track</div><div><b>Programme</b>CGDS — Core Governance &amp; Delivery System</div><div><b>Version</b>0.9 Draft for Approval</div><div><b>Status</b>— não declarado neste documento</div><div><b>Classification</b>— não declarado neste documento</div><div><b>Owner (Accountable)</b>Head of Engineering</div><div><b>Author (Responsible)</b>— não declarado neste documento</div><div><b>Approver</b>— não declarado neste documento</div><div><b>PRINCE2 product</b>— não declarado neste documento</div></div>
+<div class="actions"><a href="../passos/sr-l3.html">← Voltar ao passo: Review que aceita L3, SBOM e o restore</a> <a href="../passos/tm-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-2.html">Próximo passo</a></div>
+<div class="card"><b>Este documento é usado em</b><ul><li><a href="../passos/sr-l3.html">Review que aceita L3, SBOM e o restore</a></li></ul></div>
+<article class="card"><h1 id="cgds-std-041-software-supply-chain-standard-slsa">CGDS-STD-041 — Software Supply-Chain Standard (SLSA)</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document ID</td>
+<td>CGDS-STD-041</td>
+</tr>
+<tr>
+<td>International title</td>
+<td>Software Supply-Chain Standard — SLSA Build Track</td>
+</tr>
+<tr>
+<td>Programme</td>
+<td>CGDS — Core Governance &amp; Delivery System</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>0.9 Draft for Approval</td>
+</tr>
+<tr>
+<td>Owner (Accountable)</td>
+<td>Head of Engineering</td>
+</tr>
+<tr>
+<td>Co-owner</td>
+<td>CISO</td>
+</tr>
+<tr>
+<td>Standards</td>
+<td>SLSA v1.0 build track; NIST SP 800-218 PS.1–PS.3; ISO/IEC 27001:2022 A.8.4, A.8.8, A.8.28, A.8.31, A.8.32; CycloneDX; Sigstore cosign where adopted</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-decision">1. Decision</h2>
+<p>A instituição adota a trilha <strong>Build</strong> do SLSA, não um selo decorativo.</p>
+<table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Level</th>
+<th>Who</th>
+<th>By when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every Tier 1 service built in the institution CI</td>
+<td>Build L2</td>
+<td>DevOps</td>
+<td>End of Stage 1 (day 45)</td>
+</tr>
+<tr>
+<td>Every Tier 1 service</td>
+<td>Build L3</td>
+<td>DevOps</td>
+<td>End of Stage 2 (day 90)</td>
+</tr>
+<tr>
+<td>Tier 2</td>
+<td>Build L2, L3 if cheap once the platform exists</td>
+<td>DevOps</td>
+<td>L2 day 45 if they share the same CI; else day 90</td>
+</tr>
+<tr>
+<td>Build L4</td>
+<td>Not a target of this programme</td>
+<td>—</td>
+<td>Do not write L4 in any report</td>
+</tr>
+</tbody>
+</table>
+<p>SLSA L4 exige build hermético e reprodutível de um jeito que quase nenhum core bancário entrega em 150 dias. Prometer L4 é não conformidade futura contra a própria política. L3 já separa o desenvolvedor do gerador da proveniência, que é o controle que o auditor e o incidente de supply chain realmente perguntam.</p>
+<p>Dependências: SCA + SBOM CycloneDX (WP-020) acompanham o L3. SBOM não é nível SLSA; é o controle ISO A.8.8 ao lado.</p>
+<h2 id="2-what-each-level-means-here-plain-language">2. What each level means here (plain language)</h2>
+<p><strong>Build L2 — hosted, provenance exists.</strong></p>
+<ul>
+<li>O build que gera o artefato promovível roda num serviço de CI, não no notebook.</li>
+<li>A proveniência diz qual repositório, qual commit, qual workflow e qual artefato saíram.</li>
+<li>O desenvolvedor ainda pode, em tese, alterar o workflow se tiver permissão de merge no repositório. Por isso L2 não basta para Tier 1 depois do dia 90.</li>
+</ul>
+<p><strong>Build L3 — isolated, provenance unforgeable by the developer.</strong></p>
+<ul>
+<li>O build roda numa plataforma isolada que o grupo de desenvolvedores de feature <strong>não administra</strong>.</li>
+<li>A proveniência é gerada pela plataforma, não por um script que o PR consegue editar e ainda assim “assinar”.</li>
+<li>Quem consegue mudar a lógica de build (maintainers de plataforma) é grupo pequeno, com review, e não é o autor da mudança de negócio.</li>
+<li>O artefato é assinado pela identidade da plataforma de build. <strong>Caminho padrão neste core:</strong> chave assimétrica no KMS ou HSM da instituição, uso via OIDC do job de CI, sem exportação da chave. <strong>Não</strong> é padrão usar Fulcio/CA pública. CA pública só com Form C (CGDS-FRM-060) do CISO, porque a identidade do builder passa a depender de um terceiro e o erro de issuer/subject é um risco de supply chain (SC-10).</li>
+</ul>
+<h2 id="3-steps-for-level-2-stage-1-apply-in-order">3. Steps for Level 2 (Stage 1, apply in order)</h2>
+<ol>
+<li>Inventariar o CI real (GitHub Actions, GitLab CI, Jenkins, Azure DevOps, outro). Escrever o nome. Não manter dois CIs promovendo o mesmo serviço.</li>
+<li>Apagar ou desautorizar o caminho “build local e sobe”. O pipeline recusa artefato sem proveniência.</li>
+<li>Pin de tudo que influencia o build: actions e imagens-base por <strong>digest</strong>, não por <code>latest</code> nem por tag móvel. Dependência de aplicação pinada no lockfile já versionado.</li>
+<li>Permissão do job: o token de CI só faz o que o build precisa. Em GitHub: <code>permissions</code> explícitas, sem <code>write-all</code> herdado. Em GitLab: job token limitado.</li>
+<li>Gerar proveniência no formato SLSA (in-toto Statement, predicate provenance). Opções aceitas, nesta ordem de preferência:
+   - gerador oficial da plataforma, se existir e for mantido;
+   - slsa-github-generator ou equivalente, pinado por digest;
+   - step próprio <strong>somente</strong> se AppSec revisar e a proveniência for assinada. Step próprio é o caminho frágil; não é o preferido.</li>
+<li>Guardar a proveniência ao lado do artefato (registro do CI ou OCI attestation).</li>
+<li>Prova: pegar um build, mostrar o arquivo, conferir que <code>repository</code>, <code>sha</code> do commit e identificador do workflow batem com o que gerou o artefato. Arquivar em <code>/evidence/CGDS/01-stage-1/supply-chain/</code>.</li>
+</ol>
+<p><strong>DoD L2:</strong> checklist da seção 6 marcado para L2, com links, para cada serviço Tier 1.</p>
+<h2 id="4-steps-for-level-3-stage-2-tier-1">4. Steps for Level 3 (Stage 2, Tier 1)</h2>
+<p>O passo a passo executável, com workflow de referência, teste negativo e proxy de dependência, está em <strong>CGDS-RUN-044</strong>. Esta seção é a regra. O runbook é o que o DevOps aplica. Se os dois divergirem, vale o runbook na versão aprovada mais alta e esta seção deve ser alinhada no mesmo dia.</p>
+<ol>
+<li>Separar papéis no CI: time de feature não é admin da plataforma de build e não edita o workflow protegido sem review de plataforma. Workflow de build fica em ruleset igual ao de código, com CODEOWNERS de plataforma.</li>
+<li>Identidade do builder: <strong>padrão = chave no KMS/HSM, chamada por OIDC do job.</strong> Chave estática no secret do CI só se o KMS não existir até o dia 60, com issue datada para migrar e sem permissão de leitura humana. Fulcio público não é o padrão (ver seção 2).</li>
+<li>A política de verificação, no deploy, checa a assinatura e o digest. Deploy sem verificação não é L3.</li>
+<li>Teste negativo conforme CGDS-RUN-044: attestation feita à mão é recusada. Arquivar a recusa.</li>
+<li>O digest promovido é o mesmo verificado em HML. L3 com rebuild na promoção não conta.</li>
+<li>Administradores da plataforma de build: grupo nomeado, MFA, recertificação, log já exigido no Stage 1.</li>
+<li>Dependência só entra pelo proxy interno (CGDS-RUN-044, parte B). SLSA do build sem controle do que o build baixa não fecha o risco SC-01.</li>
+</ol>
+<p><strong>DoD L3:</strong> campanha N1–N10 do CGDS-TST-045 arquivada no piloto, regressão N1/N5/N6 nos demais Tier 1, política de verificação ligada no deploy, SBOM assinado pelo mesmo builder e recusado quando o digest não bate, admins do CI dentro da recertificação.</p>
+<h2 id="5-dependencies-and-sbom-bound-to-slsa-stage-2">5. Dependencies and SBOM (bound to SLSA, Stage 2)</h2>
+<ol>
+<li>Lockfile obrigatório. Build que resolve versão “a mais recente” no momento do build falha, para linguagem que tenha lockfile maduro.</li>
+<li>SCA bloqueante conforme WP-020. CVE não é este controle.</li>
+<li>SBOM CycloneDX do mesmo job, com o digest em <code>metadata.component.hashes</code> e <code>serialNumber</code> próprio.</li>
+<li>O SBOM é attestation assinada pela mesma chave da proveniência. A proveniência carrega <code>sbomSerial</code> igual a esse <code>serialNumber</code>. O deploy usa <code>scripts/verify-release.sh</code>. Arquivo solto não conta. Procedimento e testes: CGDS-TST-045.</li>
+<li>Biblioteca nova em fluxo que move valor: uma linha na RFC. AppSec pode vetar por CVE ou por abandono do upstream.</li>
+</ol>
+<h2 id="6-checklist-the-team-fills-one-per-service">6. Checklist the team fills (one per service)</h2>
+<pre><code>Service / CI-ID:
+CI platform:
+Level claimed: L2 | L3
+[ ] Build only on CI
+[ ] Base images and CI actions pinned by digest
+[ ] Lockfile used; floating versions fail
+[ ] Provenance file stored, commit sha matches
+[ ] CI token is least privilege
+[ ] (L3) Feature developers are not build-platform admins
+[ ] (L3) Provenance signed by platform identity
+[ ] (L3) Deploy verifies signature and digest
+[ ] (L3) Hand-crafted attestation was rejected (N1, link)
+[ ] SBOM signed by the builder key and serial linked in provenance
+[ ] N5 and N6 refused (wrong digest, unsigned SBOM)
+Evidence folder:
+Reviewed by DevOps (name, date):
+Accepted by Head of Engineering (name, date):
+Concurred by AppSec (name, date):
+</code></pre>
+<h2 id="7-exception">7. Exception</h2>
+<p>Serviço Tier 1 que não alcançar L3 no dia 90 só continua promovendo com Exception Report: risco, compensação (por exemplo, deploy manual proibido e revisão reforçada — compensação fraca, o Board deve ver a fraqueza), data de saída. Silêncio não é exceção. Tier 3 pode ficar fora com registro de uma linha. Tier 1 não fica fora sem o Board.</p>
+<h2 id="8-what-not-to-do">8. What not to do</h2>
+<ul>
+<li>Não declarar “usamos SLSA” porque há um badge no README.</li>
+<li>Não assinar no notebook e chamar de L3.</li>
+<li>Não pinchar tag hoje e esquecer: o digest é o controle.</li>
+<li>Não colocar a chave de assinatura no repositório “temporariamente”.</li>
+<li>Não usar L4 em slide de comitê.</li>
+</ul>
+<h2 id="9-approval-block">9. Approval block</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Decision</th>
+<th>Date</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Head of Engineering (owner)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CISO</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>AppSec lead</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Project Manager (concurred: dates match the stage plan)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Executive</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+<div class="actions"><a href="../passos/sr-l3.html">← Voltar ao passo: Review que aceita L3, SBOM e o restore</a> <a href="../passos/tm-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-2.html">Próximo passo</a></div>
+
+</main>
+</div>
+</body>
+</html>

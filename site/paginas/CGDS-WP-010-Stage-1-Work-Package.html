@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGDS-WP-010</title>
+<link rel="stylesheet" href="../flow.css">
+</head>
+<body>
+<div class="layout">
+<aside><div class="brand">CGDS</div><a href="../../index.html">Visão macro</a><a class="" href="../index.html">Passo a passo</a>
+<p class="g">Partida</p>
+<a class="" href="../passos/su-01.html">01 Reunião de partida do projeto</a>
+<a class="" href="../passos/pb-01.html">02 Primeiro Project Board: autorizar a Onda 1</a>
+<p class="g">Onda 1</p>
+<a class="" href="../passos/dia-02.html">03 Dia 2 — o PM publica o calendário</a>
+<a class="" href="../passos/hl-01.html">04 Primeira revisão semanal</a>
+<a class="" href="../passos/kn-01.html">05 Primeiro quadro da Onda 1</a>
+<a class="" href="../passos/cab-01.html">06 Primeiro CAB: as três classes de mudança</a>
+<a class="" href="../passos/rec-01.html">07 Primeira recertificação de privilegiados</a>
+<a class="" href="../passos/tm-00.html">08 Threat model piloto, para aprender o ritual</a>
+<a class="" href="../passos/gate-1.html">09 Gate da Onda 1</a>
+<p class="g">Onda 2</p>
+<a class="" href="../passos/sp-01.html">10 Primeiro planejamento. O Scrum começa aqui, e só aqui.</a>
+<a class="" href="../passos/tm-01.html">11 Primeiro threat model de demanda real</a>
+<a class="" href="../passos/sr-l3.html">12 Review que aceita L3, SBOM e o restore</a>
+<a class="" href="../passos/gate-2.html">13 Gate da Onda 2</a>
+<p class="g">Onda 3</p>
+<a class="" href="../passos/aud-open.html">14 Abertura da auditoria interna</a>
+<a class="" href="../passos/pb-kpi.html">15 Project Board que recebe a primeira página de KPI</a>
+<a class="" href="../passos/aud-close.html">16 Fechamento da auditoria</a>
+<a class="" href="../passos/gate-3.html">17 Gate final e entrega para a operação</a>
+<p class="g">Texto contínuo</p><a href="../leitor.html">Lista dos documentos</a></aside>
+<main>
+
+<p class="kicker">DOCUMENTO · CGDS-WP-010</p>
+<h1>CGDS-WP-010 — Stage 1 Work Package: Regulatory Foundation</h1>
+<p class="note">Campos de controle. Onde o documento não declara o campo, a página diz isso em vez de inventar.</p>
+<div class="grid"><div><b>Document ID</b>CGDS-WP-010</div><div><b>International title</b>Stage 1 Work Package — Regulatory Foundation</div><div><b>Programme</b>CGDS — Core Governance &amp; Delivery System</div><div><b>Version</b>0.9 Draft for Approval</div><div><b>Status</b>— não declarado neste documento</div><div><b>Classification</b>— não declarado neste documento</div><div><b>Owner (Accountable)</b>Project Manager (integração). Cada task tem seu A</div><div><b>Author (Responsible)</b>— não declarado neste documento</div><div><b>Approver</b>— não declarado neste documento</div><div><b>PRINCE2 product</b>— não declarado neste documento</div></div>
+<div class="actions"><a href="../passos/dia-02.html">← Voltar ao passo: Dia 2 — o PM publica o calendário</a> <a href="../passos/pb-01.html">Passo anterior</a> <a class="primary" href="../passos/hl-01.html">Próximo passo</a></div>
+<div class="card"><b>Este documento é usado em</b><ul><li><a href="../passos/dia-02.html">Dia 2 — o PM publica o calendário</a></li><li><a href="../passos/kn-01.html">Primeiro quadro da Onda 1</a></li><li><a href="../passos/cab-01.html">Primeiro CAB: as três classes de mudança</a></li><li><a href="../passos/rec-01.html">Primeira recertificação de privilegiados</a></li><li><a href="../passos/tm-00.html">Threat model piloto, para aprender o ritual</a></li><li><a href="../passos/gate-1.html">Gate da Onda 1</a></li></ul></div>
+<article class="card"><h1 id="cgds-wp-010-stage-1-work-package-regulatory-foundation">CGDS-WP-010 — Stage 1 Work Package: Regulatory Foundation</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document ID</td>
+<td>CGDS-WP-010</td>
+</tr>
+<tr>
+<td>International title</td>
+<td>Stage 1 Work Package — Regulatory Foundation</td>
+</tr>
+<tr>
+<td>Programme</td>
+<td>CGDS — Core Governance &amp; Delivery System</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>0.9 Draft for Approval</td>
+</tr>
+<tr>
+<td>Days</td>
+<td>1–45</td>
+</tr>
+<tr>
+<td>Method</td>
+<td>PRINCE2 stage + Kanban. Scrum Master inativo</td>
+</tr>
+<tr>
+<td>Owner (Accountable)</td>
+<td>Project Manager (integração). Cada task tem seu A</td>
+</tr>
+<tr>
+<td>Exit approver</td>
+<td>Executive, no Stage Gate 1</td>
+</tr>
+</tbody>
+</table>
+<p>Como aplicar: a equipe lê só a task em que é <strong>R</strong>. Executa os passos. Grava a evidência. Para. Não antecipa task da Onda 2, exceto o piloto de threat model do dia 36–45, que é aprendizado e não torna o padrão obrigatório ainda.</p>
+<p>Controle marcado <strong>MUST</strong> reprovado impede o Gate. <strong>SHOULD</strong> pode sair em <em>Go with exception</em>.</p>
+<hr />
+<h2 id="wp-11-comite-and-raci-cobit-edm01-apo01-iso-a51-a52-a53-cmn-4893-art-7o-e-art-9o">WP-1.1 Comité and RACI — COBIT EDM01, APO01; ISO A.5.1, A.5.2, A.5.3; CMN 4.893 art. 7º e art. 9º</h2>
+<h3 id="task-1111-terms-of-reference-of-the-it-governance-committee">Task 1.1.1.1 — Terms of Reference of the IT Governance Committee</h3>
+<ul>
+<li><strong>Priority:</strong> MUST. Dias 1–5.</li>
+<li><strong>A:</strong> Executive. <strong>R:</strong> Project Manager. <strong>C:</strong> CISO, Compliance, Senior User. <strong>I:</strong> Auditoria interna.</li>
+<li><strong>Input:</strong> CGDS-CHR-002 assinado ou em assinatura paralela.</li>
+<li><strong>Steps:</strong>
+  1. PM copia o texto padrão abaixo para <code>CGDS-TOR-011</code> (pode ser seção final deste WP assinada à parte, ou arquivo irmão). Não inventa outro comitê.
+  2. Executive confirma frequência mensal, 60 minutos, quórum: Executive + (CISO ou Head of Engineering) + (Compliance ou Senior User). Sem quórum não há decisão, só informe.
+  3. Pauta mínima travada: (1) controles <em>must</em> em vermelho, (2) mudanças normais recusadas ou emergenciais do mês, (3) incidentes P1 e P2, (4) risco residual aceito, (5) decisões pedidas.
+  4. Primeira reunião ocorre até o dia 15, mesmo que curta, para aprovar o ToR. Ata no modelo CGDS-MIN-050.</li>
+<li><strong>Evidence path:</strong> <code>/evidence/CGDS/00-board/CGDS-TOR-011_signed.pdf</code> e ata.</li>
+<li><strong>DoD:</strong> ToR <code>Approved</code>; data da primeira sessão marcada no calendário dos nomeados; quórum escrito.</li>
+<li><strong>Do not:</strong> transformar este comitê no CAB ou na daily.</li>
+</ul>
+<p><strong>Default text — Terms of Reference</strong></p>
+<blockquote>
+<p>O IT Governance Committee supervisiona o core no que diz respeito a risco de tecnologia, mudança material e conformidade dos controles deste programa. Não desenha solução, não opera incidente e não substitui o Change Advisory Board.</p>
+<p>Decisões permitidas: aceitar risco residual nomeado, com prazo de revisão; autorizar exceção a controle não-<em>must</em>; mandatar o PM a abrir Exception; escalar ao conselho ou à diretoria o que a norma da instituição exigir.</p>
+<p>Decisões proibidas: aprovar deploy específico (isso é CAB ou pipeline); conceder acesso (isso é JML); reclassificar incidente para evitar PIR.</p>
+<p>Ata é evidência. Decisão sem ata não existe. Conflito de interesses: quem pede exceção não vota nela.</p>
+</blockquote>
+<h3 id="task-1112-raci-for-the-priority-cobit-objectives">Task 1.1.1.2 — RACI for the priority COBIT objectives</h3>
+<ul>
+<li><strong>Priority:</strong> MUST. Dias 1–5.</li>
+<li><strong>A:</strong> Executive. <strong>R:</strong> PM. <strong>C:</strong> todos os Team Managers.</li>
+<li><strong>Steps:</strong>
+  1. PM preenche a matriz abaixo com <strong>nomes</strong>, não cargos genéricos. Uma letra A por linha. Se dois diretores quiserem o A, o Executive escolhe um e o outro vira C.
+  2. Publicar no dia 5. Mudança de A só com versão nova e assinatura.</li>
+<li><strong>Evidence:</strong> <code>/evidence/CGDS/00-board/RACI_v1_signed.pdf</code></li>
+<li><strong>DoD:</strong> cada linha com nome em A e em R; a pessoa A confirmou por escrito (e-mail arquivado vale como rubrica intermediária; a assinatura formal fecha no Gate).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>COBIT objective</th>
+<th>A (one name)</th>
+<th>R (does the work)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EDM01 / APO01 framework</td>
+<td>Executive</td>
+<td>PM</td>
+</tr>
+<tr>
+<td>APO03 architecture</td>
+<td>Head of Architecture</td>
+<td>Arquitetos</td>
+</tr>
+<tr>
+<td>APO13 security management</td>
+<td>CISO</td>
+<td>IAM + AppSec</td>
+</tr>
+<tr>
+<td>APO14 data</td>
+<td>CISO ou DPO se houver; se não houver DPO, CISO A e Compliance C</td>
+<td>Arquitetura + Engenharia</td>
+</tr>
+<tr>
+<td>BAI02 requirements</td>
+<td>Product Owner</td>
+<td>Arquitetura</td>
+</tr>
+<tr>
+<td>BAI03 build</td>
+<td>Head of Engineering</td>
+<td>DevOps + squad</td>
+</tr>
+<tr>
+<td>BAI06 / BAI07 change</td>
+<td>CAB Chair (A da prática); Head of Engineering A da automação</td>
+<td>DevOps + CAB</td>
+</tr>
+<tr>
+<td>BAI09 / BAI10 assets &amp; configuration</td>
+<td>Head of Operations</td>
+<td>Analistas de configuração</td>
+</tr>
+<tr>
+<td>DSS02 / DSS03 incident &amp; problem</td>
+<td>Head of Operations</td>
+<td>Plantão / SRE</td>
+</tr>
+<tr>
+<td>DSS04 continuity</td>
+<td>Head of Operations</td>
+<td>SRE</td>
+</tr>
+<tr>
+<td>DSS05 security operations</td>
+<td>CISO</td>
+<td>SOC se houver; senão IAM + plantão com playbook</td>
+</tr>
+<tr>
+<td>DSS06 business process controls</td>
+<td>Senior User</td>
+<td>PO + Engenharia nas mudanças que tocam lançamento</td>
+</tr>
+<tr>
+<td>MEA01 / MEA02 measurement &amp; control</td>
+<td>PM (durante o programa); depois o comitê</td>
+<td>Compliance</td>
+</tr>
+<tr>
+<td>MEA03 external compliance</td>
+<td>Compliance Lead</td>
+<td>Compliance</td>
+</tr>
+<tr>
+<td>MEA04 assurance</td>
+<td>Auditoria interna (independente)</td>
+<td>Auditores</td>
+</tr>
+</tbody>
+</table>
+<h3 id="task-1113-name-the-accountable-per-domain">Task 1.1.1.3 — Name the Accountable per domain</h3>
+<p>Já está na tabela. Passo único adicional: PM confere que o diretor responsável pela política de segurança cibernética (CMN 4.893, art. 7º, quando a resolução se aplicar à instituição) está identificado no ToR como Executive ou como reportado pelo Executive. Se a instituição não for obrigada à 4.893, registrar a não aplicabilidade em uma linha, com o fundamento (tipo de instituição), assinada pelo Compliance. Não fingir obrigação que não existe; não ignorar se existir.</p>
+<h3 id="task-1114-monthly-reporting-ritual">Task 1.1.1.4 — Monthly reporting ritual</h3>
+<ul>
+<li><strong>Priority:</strong> MUST. Primeira execução até o dia 15; depois mensal.</li>
+<li><strong>R:</strong> PM prepara o pacote em 5 páginas no máximo: RAG, <em>must</em> com/sem evidência, incidentes, exceções, decisões pedidas.</li>
+<li><strong>A:</strong> Executive conduz a sessão.</li>
+<li><strong>DoD:</strong> ata com decisões numeradas <code>DEC-001</code> em diante. Modelo em CGDS-MIN-050.</li>
+</ul>
+<hr />
+<h2 id="wp-12-pipeline-minimum-and-segregation-of-duties-cobit-bai03-bai06-iso-a84-a825-a828-a831-a832-a53-nist-ssdf-pw-slsa-l2">WP-1.2 Pipeline minimum and segregation of duties — COBIT BAI03, BAI06; ISO A.8.4, A.8.25, A.8.28, A.8.31, A.8.32, A.5.3; NIST SSDF PW; SLSA L2</h2>
+<p>Equipe: <strong>Head of Engineering (A)</strong>, DevOps (R), AppSec (C), PM (I). Repositórios no escopo: todos os que geram artefato de serviço Tier 1, mais o repositório de plataforma/CI. Lista fechada no dia 5 com o PO.</p>
+<h3 id="task-2211-branch-protection-must-dias-612">Task 2.2.1.1 — Branch protection (MUST, dias 6–12)</h3>
+<p><strong>Steps (aplicar em cada repositório da lista):</strong></p>
+<ol>
+<li>Identificar o ramo que dispara produção (<code>main</code> ou o que for equivalente). Escrever o nome num inventário de 1 página.</li>
+<li>Ligar proteção: proibir push direto; proibir force-push; exigir pull request; exigir no mínimo <strong>2</strong> aprovações de pessoas com papel de reviewer; exigir que as aprovações caiam se houver push novo; exigir status checks verdes antes do merge; incluir administradores na regra (sem “admin bypass” permanente).</li>
+<li>Se a plataforma for GitHub: <code>Branch protection rule</code> ou <code>Ruleset</code> com <code>Require a pull request before merging</code>, <code>Required approvals = 2</code>, <code>Require status checks</code>, <code>Do not allow bypasses</code> para o grupo de desenvolvedores. Bypass de emergência fica num grupo de 2 pessoas de plataforma, com log, e cada uso vira mudança emergencial.</li>
+<li>Se for GitLab: <code>Protected branch</code>, <code>Allowed to push = No one</code>, <code>Allowed to merge = Maintainers</code>, <code>Approvals required = 2</code>, pipeline <code>must succeed</code>.</li>
+<li>Teste negativo no mesmo dia: um desenvolvedor tenta push direto e arquiva o erro. Um PR de uma linha (comentário ou changelog inócuo) só mergeia com 2 aprovações e check verde.</li>
+<li>Arquivar print ou JSON da regra exportada.</li>
+</ol>
+<p><strong>Evidence:</strong> <code>/evidence/CGDS/01-stage-1/git/branch-protection/</code>
+<strong>DoD:</strong> 100% dos repositórios Tier 1 com a regra; teste negativo arquivado; bypass residual nomeado e ligado a GMUD emergencial.
+<strong>Do not:</strong> “proteger” um ramo que não é o que gera produção.</p>
+<h3 id="task-2212-sast-as-a-blocking-gate-must-dias-1220">Task 2.2.1.2 — SAST as a blocking gate (MUST, dias 12–20)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>No dia 12, escolher a ferramenta <strong>já disponível</strong>. Se não houver licença, usar motor OSS no CI (Semgrep com regras de segurança da linguagem do core, ou equivalente já aprovado pela engenharia). Comprar plataforma enterprise é <em>should</em>, não precondição.</li>
+<li>Pipeline no pull request, não só na main depois do merge.</li>
+<li>Regra de bloqueio: severidade <strong>crítica e alta</strong> do próprio motor falha o check. Média e baixa não bloqueiam nesta onda; viram débito visível.</li>
+<li>Exceção: só AppSec, no ticket, com prazo máximo de 30 dias, nunca para um achado explorável em fluxo de autenticação ou de movimentação sem compensação. Exceção sem prazo é proibida.</li>
+<li>Rodar em um PR real e arquivar o check vermelho (proposital, num fork ou num PR de teste que não mergeia) e um check verde.</li>
+</ol>
+<p><strong>Evidence:</strong> <code>/evidence/CGDS/01-stage-1/pipeline/sast/</code>
+<strong>DoD:</strong> check obrigatório no ruleset; política de exceção de 1 página assinada pelo CISO; zero crítico/alto conhecido na default branch dos Tier 1, ou exceção vigente dentro do prazo.
+<strong>Reference:</strong> ISO A.8.28, A.8.29; NIST SSDF PW.7 / PW.8; COBIT BAI03.</p>
+<h3 id="task-2214-secret-scanning-must-dias-1018">Task 2.2.1.4 — Secret scanning (MUST, dias 10–18)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Scanner no PR (bloqueante se achar segredo de alta confiança) <strong>e</strong> hook de pre-commit documentado para quem desenvolve (instalação obrigatória no README do repositório Tier 1).</li>
+<li>Ferramenta: a nativa da plataforma (GitHub secret scanning + push protection, GitLab secret detection) ou <code>gitleaks</code> no CI se a nativa não existir.</li>
+<li>Rotacionar qualquer segredo que o scanner achar no histórico. Achar e não rotacionar = task aberta, não descoberta “informativa”.</li>
+<li>Proibir, por escrito, segredo em variável de repositório que desenvolvedor consiga ler. Segredo de CI fica em cofre ou em secret do CI com acesso restrito ao pipeline.</li>
+</ol>
+<p><strong>Evidence:</strong> config + 1 achado de teste (canary que o scanner pega e o PR bloqueia) + lista de rotações feitas ou “nenhum segredo real encontrado”, assinada pelo AppSec.
+<strong>DoD:</strong> push protection ou equivalente ligado; canary bloqueado; rotações concluídas.</p>
+<h3 id="task-2217-segregation-of-duties-on-production-must-dias-1625">Task 2.2.1.7 — Segregation of duties on production (MUST, dias 16–25)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Listar, com IAM, todo principal (humano e não humano) que consegue alterar produção: console de nuvem, kubectl, SSH, usuário de banco DDL/DML, botão de deploy, painel do core.</li>
+<li>Remover de desenvolvedores: escrita nesses caminhos. Leitura de log pode permanecer se for trilha só de leitura e sem dado de cliente desnecessário (minimização LGPD: log de depuração com dado pessoal não fica aberto ao time inteiro).</li>
+<li>Deploy de aplicação passa a ser identidade do pipeline (OIDC para a nuvem, sem chave estática de longa duração no CI, sempre que a plataforma permitir). Se OIDC não for possível até o dia 25, chave estática com dono de plataforma, rotação documentada e nenhuma cópia na estação — e issue aberta para OIDC no Stage 2.</li>
+<li>Teste: conta de desenvolvedor tenta deploy ou <code>kubectl apply</code> / equivalente e falha. Arquivar.</li>
+<li>Conta break-glass: duas pessoas, senha/chave em cofre com retirada registrada, uso = mudança emergencial, revisão em 1 dia útil pelo CISO.</li>
+</ol>
+<p><strong>Evidence:</strong> <code>/evidence/CGDS/01-stage-1/sod/</code> (lista antes/depois, teste negativo, procedimento break-glass).
+<strong>A:</strong> Head of Engineering da remoção técnica; CISO da decisão de quem permanece. Os dois assinam.
+<strong>DoD:</strong> nenhum desenvolvedor de feature com write em produção; pipeline é o caminho normal; break-glass testado em ambiente não produtivo (ensaio de retirada, sem derrubar produção).</p>
+<h3 id="task-2218-gmud-three-classes-must-dias-1630">Task 2.2.1.8 — GMUD three classes (MUST, dias 16–30)</h3>
+<p>ITIL 4 Change Enablement. CAB Chair (A), PM (R do texto), Head of Engineering (R do encaixe técnico), Operations (C).</p>
+<p><strong>Default classification (publicar assim):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>International name</th>
+<th>Quando</th>
+<th>Aprovação</th>
+<th>Janela</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard</td>
+<td>Standard change</td>
+<td>Já foi normal com sucesso, repetível, rollback conhecido, sem mudança de esquema de saldo nem de permissão. Pré-autorizada pelo CAB uma vez.</td>
+<td>Pipeline + checklist. Não volta ao CAB a cada vez.</td>
+<td>Qualquer, se o serviço aguenta. Pagamento 24x7: preferir baixo tráfego, mas não inventar janela que o PIX não tem.</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td>Normal change</td>
+<td>Todo o resto que não é emergência: schema, regra de negócio financeira, permissão, integração, infra Tier 1.</td>
+<td>CAB. Plano de teste e rollback escritos <strong>antes</strong>.</td>
+<td>Definida no pedido.</td>
+</tr>
+<tr>
+<td>Emergency</td>
+<td>Emergency change</td>
+<td>Incidente P1 ou P2 em curso, ou vulnerabilidade explorada.</td>
+<td>Um aprovador executivo nomeado (não o autor) + registro. Regularização completa no CAB em <strong>≤ 48 h</strong>.</td>
+<td>Imediata.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Publicar a política de 3 páginas com a tabela, o formulário mínimo e a regra “mudança sem registro não aconteceu — se aconteceu, é não conformidade”.</li>
+<li>Formulário mínimo (normal): o que muda, por quê, serviço Tier, plano de teste, plano de rollback, impacto em dado pessoal (sim/não), impacto em saldo (sim/não), janela, solicitante, implementador (tem de ser diferente do aprovador).</li>
+<li>Pilotar <strong>uma</strong> mudança normal real até o dia 35, do pedido à evidência, sem atalho.</li>
+<li>Standard change: o CAB pré-aprova no máximo 5 tipos no Stage 1 (ex.: bump de dependência sem CVE alto, alteração de texto estático, escala horizontal já ensaiada). Lista fechada. Fora da lista é normal.</li>
+</ol>
+<p><strong>Evidence:</strong> política assinada + 1 pacote de mudança normal completo.
+<strong>DoD:</strong> as três classes existem em procedimento; o piloto tem solicitante ≠ implementador ≠ aprovador quando forem pessoas; emergencial tem relógio de 48 h escrito.</p>
+<h3 id="task-22110-evidence-on-the-ticket-should-no-stage-1-must-a-partir-do-piloto">Task 2.2.1.10 — Evidence on the ticket (SHOULD no Stage 1, MUST a partir do piloto)</h3>
+<p>No piloto da mudança normal, o ticket recebe: ID do commit, URL do PR, nomes dos aprovadores, resultado do SAST, resultado do secret scan, quem o pipeline registrou como executor, data e hora. Pode ser colado pelo DevOps nesta onda. Automação completa é Stage 2. Sem esses campos o CAB não aprova o piloto.</p>
+<h3 id="task-slsa-l2-build-level-2-on-the-main-ci-must-dias-2640">Task SLSA-L2 — Build Level 2 on the main CI (MUST, dias 26–40)</h3>
+<p>Aplicar CGDS-STD-041 seções “Level 2”. Resumo do que esta work package cobra:</p>
+<ol>
+<li>Build de Tier 1 roda só no CI. Build na estação não é artefato promovível.</li>
+<li>Proveniência gerada (SLSA provenance, in-toto) e guardada junto do artefato.</li>
+<li>Actions/templates de CI pinados por digest, não por tag móvel.</li>
+<li>Permissões do job de build mínimas.</li>
+<li>Um artefato de teste tem arquivo de proveniência que aponta para o repositório, o commit e o workflow.</li>
+</ol>
+<p><strong>A:</strong> Head of Engineering. <strong>R:</strong> DevOps. <strong>C:</strong> AppSec.
+<strong>DoD:</strong> STD-041 checklist L2 marcada com links. L3 <strong>não</strong> é critério deste Gate.</p>
+<hr />
+<h2 id="wp-13-access-cobit-apo13-dss05-iso-a515a518-a82-a85-cmn-4893-controles-de-autenticacao-acesso-e-rastreabilidade">WP-1.3 Access — COBIT APO13, DSS05; ISO A.5.15–A.5.18, A.8.2, A.8.5; CMN 4.893 controles de autenticação, acesso e rastreabilidade</h2>
+<p><strong>A:</strong> CISO. <strong>R:</strong> IAM. <strong>C:</strong> RH, gestores, Head of Engineering, Head of Operations.</p>
+<h3 id="task-3111-rbac-profiles-must-dias-620">Task 3.1.1.1 — RBAC profiles (MUST, dias 6–20)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Não começar por ferramenta. Começar pela lista de <strong>ações perigosas</strong>: aprovar pagamento, alterar saldo, ver dado cadastral completo, alterar tarifa, DDL em produção, merge em main, operar break-glass, ler segredo, aprovar GMUD.</li>
+<li>Para cada ação, um papel. Papel não é “time de engenharia”. Papel é verbo. Exemplos de nome internacional, para usar no IdP: <code>CORE_READ_LEDGER</code>, <code>CORE_ADJUST_LEDGER</code> (maker), <code>CORE_APPROVE_ADJUSTMENT</code> (checker), <code>GIT_REVIEWER</code>, <code>GIT_MAINTAINER</code>, <code>PROD_DEPLOY_PIPELINE</code> (não humano), <code>PROD_BREAK_GLASS</code>, <code>DB_PROD_READ</code>, <code>DB_PROD_ADMIN</code>.</li>
+<li>Maker ≠ checker no ajuste de lançamento (DSS06 já nesta lista, mesmo com o processo fino só na Onda 2).</li>
+<li>Conta humana nominal. Conta compartilhada de produção: inventariar e eliminar, ou aceitar por escrito como risco do Board com prazo de morte. Não deixar “provisório” sem data.</li>
+<li>Conta de serviço: dono humano, propósito, onde a credencial vive, rotação. Sem dono = desligada ou risco vermelho.</li>
+<li>Publicar a matriz papel × sistema × ação. Gestores recebem a matriz, não um convite para “pedir admin”.</li>
+</ol>
+<p><strong>Evidence:</strong> <code>/evidence/CGDS/01-stage-1/iam/rbac-matrix.xlsx</code> (ou csv) + decisão sobre contas compartilhadas.
+<strong>DoD:</strong> toda ação perigosa da lista tem papel; todo admin de produção atual está mapeado a um papel ou removido.</p>
+<h3 id="task-3112-mfa-must-dias-618">Task 3.1.1.2 — MFA (MUST, dias 6–18)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>MFA resistente a phishing onde já houver (chave de hardware ou equivalente) para: break-glass, admin de nuvem, admin de IdP, admin de Git. Se não houver chave, TOTP é o mínimo desta onda, com issue para hardware no Stage 2 para esse grupo pequeno.</li>
+<li>MFA obrigatório, sem exceção de “usuário antigo”, para: VPN, Git, console de nuvem, acesso administrativo a banco, painel administrativo do core, e qualquer acesso administrativo a ambiente de PIX/STR se a instituição participa e a norma exigir.</li>
+<li>Desligar MFA “opcional”. Reportar no dia 18: total de contas no escopo, quantas com MFA, quantas bloqueadas por não ter.</li>
+<li>Serviço de emergência sem MFA não existe. Break-glass também usa MFA ou cofre com controle dual.</li>
+</ol>
+<p><strong>Evidence:</strong> política de 1 página + export do IdP (números, não dump de usuário com dado desnecessário) + print da regra condicional.
+<strong>DoD:</strong> 100% das contas administrativas do escopo com MFA ou desativadas. Percentual menor não passa no Gate; vai a Exception e o recomendado ao Board é não aceitar.</p>
+<h3 id="task-3113-joiner-mover-leaver-must-dias-1628">Task 3.1.1.3 — Joiner, mover, leaver (MUST, dias 16–28)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Procedimento único, não um por sistema. Gatilho de entrada: RH ou gestor abre ticket <code>JML-IN</code> com papel da matriz, não com “acesso igual ao fulano” sem revisão. IAM concede o papel. Gestor confirma em 2 dias úteis.</li>
+<li>Gatilho de movimento: mudança de área zera acessos privilegiados e refaz o pedido. Não herda admin.</li>
+<li>Gatilho de saída: RH notifica no mesmo dia. IAM revoga IdP (o que derruba SSO) em até 4 horas úteis após o aviso, e no mesmo dia confere acessos locais que SSO não cobre (banco, chave de nuvem antiga, VPN separada).</li>
+<li>Ensaio: escolher um acesso de teste ou um desligamento real do período e arquivar horário do aviso × horário da revogação.</li>
+<li>Terceiro com acesso segue o mesmo trilho. Fim de contrato = leaver.</li>
+</ol>
+<p><strong>Evidence:</strong> procedimento assinado CISO + RH; 1 caso com timestamps.
+<strong>DoD:</strong> relógio de 4 horas escrito e um caso dentro do relógio, ou não conformidade aberta com causa e correção datada — o Gate aceita um caso falho <strong>somente</strong> se a correção já estiver feita e um segundo caso tiver passado.</p>
+<h3 id="task-3114-recertification-must-desenho-dias-2025-execucao-dias-2640">Task 3.1.1.4 — Recertification (MUST, desenho dias 20–25, execução dias 26–40)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Escopo da primeira campanha: somente privilegiados de produção e maintainers de Git. Não a empresa inteira. Campanha grande demais não termina e não serve de evidência.</li>
+<li>Cada gestor recebe a lista dos seus e responde <code>maintain</code> ou <code>revoke</code> por pessoa, com data. Silêncio no dia 35 = IAM revoga o privilegiado (não o acesso básico, se houver separação) e registra.</li>
+<li>IAM executa as revogações em 5 dias úteis e arquiva o antes/depois.</li>
+<li>Campanha seguinte: trimestral. Colocar no calendário do CISO as quatro datas do ano.</li>
+</ol>
+<p><strong>Evidence:</strong> <code>/evidence/CGDS/01-stage-1/iam/recert-YYYYMM/</code>
+<strong>DoD:</strong> 100% dos privilegiados de produção com decisão de gestor ou revogados por silêncio; nenhuma decisão dada pelo próprio titular.</p>
+<h3 id="task-3115-privileged-access-log-should-completar-must-ligar-a-fonte">Task 3.1.1.5 — Privileged access log (SHOULD completar, MUST ligar a fonte)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Garantir que admin de nuvem, IdP, Git e banco privilegiado geram log de quem fez o quê, com relógio sincronizado.</li>
+<li>Destino: o SIEM, se existir. Se não existir, bucket ou índice com retenção, acesso só de leitura para segurança, e imutabilidade (retenção travada / WORM) pelo prazo definido pelo Compliance. Não deixar só no disco do servidor.</li>
+<li>Detecção de anomalia fina (horário, impossível travel) é Stage 2 se não houver SOC. No Stage 1 o MUST é o log existir e não ser apagável pelo administrado.</li>
+</ol>
+<p><strong>DoD:</strong> uma consulta demonstrando as ações do teste de SoD e do ensaio de break-glass aparecem na trilha.</p>
+<hr />
+<h2 id="wp-14-evidence-starter-and-crosswalk-v01-cobit-mea03">WP-1.4 Evidence starter and crosswalk v0.1 — COBIT MEA03</h2>
+<p><strong>A:</strong> Compliance Lead. <strong>R:</strong> Compliance, com PM. <strong>C:</strong> todas as equipes que produzem evidência.</p>
+<h3 id="task-dias-220-must">Task (dias 2–20) — MUST</h3>
+<ol>
+<li>Criar a árvore <code>/evidence/CGDS/</code> da CGDS-IDX-000.</li>
+<li>Abrir CGDS-REG-042 e preencher a coluna “Stage 1 status” só das linhas que esta onda toca. Onde o controle ainda não existe, escrever <code>not in place</code>, não deixar em branco e não escrever <code>compliant</code>.</li>
+<li>Uma página “como achar evidência”: ID do controle → pasta. Isso é o que o auditor pede. Não é o dashboard.</li>
+</ol>
+<p><strong>DoD:</strong> árvore criada; crosswalk v0.1 com status honesto; dono da pasta definido (Compliance).</p>
+<hr />
+<h2 id="wp-15-threat-model-pilot-should-dias-3645">WP-1.5 Threat-model pilot (SHOULD, dias 36–45)</h2>
+<p>Não é o padrão ainda (o padrão é CGDS-STD-040, vigente no dia 46).</p>
+<p><strong>A:</strong> Head of Architecture. <strong>R:</strong> um arquiteto + um AppSec. <strong>C:</strong> PO.</p>
+<p><strong>Steps:</strong> escolher um fluxo <strong>não</strong> crítico (evitar estrear em PIX em produção na última sexta do stage). Aplicar o template do STD-040 inteiro. Medir quanto tempo levou. Ajustar o template com uma lista de “o que travou”. Levar o número ao Gate como fato, não como desculpa para adiar a obrigatoriedade.</p>
+<p><strong>DoD:</strong> 1 threat model completo arquivado em <code>/evidence/CGDS/threat-models/PILOT-001/</code>.</p>
+<hr />
+<h2 id="exit-criteria-stage-gate-1">Exit criteria — Stage Gate 1</h2>
+<p>O PM apresenta, e o Board só marca Go se <strong>todos</strong> os MUST abaixo tiverem caminho de evidência aberto na sessão (não “vai ficar pronto amanhã”):</p>
+<ol>
+<li>Brief, ToR, RACI e nomeações assinados.</li>
+<li>Branch protection com teste negativo nos Tier 1.</li>
+<li>SAST bloqueante e secret scanning com canary.</li>
+<li>SoD: desenvolvedor sem write em produção, teste negativo.</li>
+<li>GMUD de três classes e um piloto normal completo.</li>
+<li>RBAC das ações perigosas, MFA admin em 100%, JML com um caso, recertificação de privilegiados executada.</li>
+<li>Log privilegiado retido fora do alcance de quem é logado.</li>
+<li>SLSA Build L2 no CI principal dos Tier 1.</li>
+<li>Crosswalk v0.1 honesto e árvore de evidências.</li>
+<li>Nenhuma exceção de controle <em>must</em> vencida e abandonada.</li>
+</ol>
+<p>Ata do Gate: modelo em CGDS-MIN-050, decisão <code>Go</code> / <code>Go with exception</code> / <code>Stop</code>.</p>
+<h2 id="approval-block">Approval block</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Decision</th>
+<th>Date</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project Manager (prepared)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Head of Engineering</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CISO</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Compliance Lead</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CAB Chair</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Executive (approved)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+<div class="actions"><a href="../passos/dia-02.html">← Voltar ao passo: Dia 2 — o PM publica o calendário</a> <a href="../passos/pb-01.html">Passo anterior</a> <a class="primary" href="../passos/hl-01.html">Próximo passo</a></div>
+
+</main>
+</div>
+</body>
+</html>

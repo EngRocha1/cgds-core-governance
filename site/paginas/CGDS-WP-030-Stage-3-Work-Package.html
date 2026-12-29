@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGDS-WP-030</title>
+<link rel="stylesheet" href="../flow.css">
+</head>
+<body>
+<div class="layout">
+<aside><div class="brand">CGDS</div><a href="../../index.html">Visão macro</a><a class="" href="../index.html">Passo a passo</a>
+<p class="g">Partida</p>
+<a class="" href="../passos/su-01.html">01 Reunião de partida do projeto</a>
+<a class="" href="../passos/pb-01.html">02 Primeiro Project Board: autorizar a Onda 1</a>
+<p class="g">Onda 1</p>
+<a class="" href="../passos/dia-02.html">03 Dia 2 — o PM publica o calendário</a>
+<a class="" href="../passos/hl-01.html">04 Primeira revisão semanal</a>
+<a class="" href="../passos/kn-01.html">05 Primeiro quadro da Onda 1</a>
+<a class="" href="../passos/cab-01.html">06 Primeiro CAB: as três classes de mudança</a>
+<a class="" href="../passos/rec-01.html">07 Primeira recertificação de privilegiados</a>
+<a class="" href="../passos/tm-00.html">08 Threat model piloto, para aprender o ritual</a>
+<a class="" href="../passos/gate-1.html">09 Gate da Onda 1</a>
+<p class="g">Onda 2</p>
+<a class="" href="../passos/sp-01.html">10 Primeiro planejamento. O Scrum começa aqui, e só aqui.</a>
+<a class="" href="../passos/tm-01.html">11 Primeiro threat model de demanda real</a>
+<a class="" href="../passos/sr-l3.html">12 Review que aceita L3, SBOM e o restore</a>
+<a class="" href="../passos/gate-2.html">13 Gate da Onda 2</a>
+<p class="g">Onda 3</p>
+<a class="" href="../passos/aud-open.html">14 Abertura da auditoria interna</a>
+<a class="" href="../passos/pb-kpi.html">15 Project Board que recebe a primeira página de KPI</a>
+<a class="" href="../passos/aud-close.html">16 Fechamento da auditoria</a>
+<a class="" href="../passos/gate-3.html">17 Gate final e entrega para a operação</a>
+<p class="g">Texto contínuo</p><a href="../leitor.html">Lista dos documentos</a></aside>
+<main>
+
+<p class="kicker">DOCUMENTO · CGDS-WP-030</p>
+<h1>CGDS-WP-030 — Stage 3 Work Package: Assurance and Handover to BAU</h1>
+<p class="note">Campos de controle. Onde o documento não declara o campo, a página diz isso em vez de inventar.</p>
+<div class="grid"><div><b>Document ID</b>CGDS-WP-030</div><div><b>International title</b>Stage 3 Work Package — Assurance and Handover to BAU</div><div><b>Programme</b>— não declarado neste documento</div><div><b>Version</b>— não declarado neste documento</div><div><b>Status</b>— não declarado neste documento</div><div><b>Classification</b>— não declarado neste documento</div><div><b>Owner (Accountable)</b>Project Manager até o encerramento; depois os A da RACI de BAU</div><div><b>Author (Responsible)</b>— não declarado neste documento</div><div><b>Approver</b>— não declarado neste documento</div><div><b>PRINCE2 product</b>— não declarado neste documento</div></div>
+<div class="actions"><a href="../passos/aud-open.html">← Voltar ao passo: Abertura da auditoria interna</a> <a href="../passos/gate-2.html">Passo anterior</a> <a class="primary" href="../passos/pb-kpi.html">Próximo passo</a></div>
+<div class="card"><b>Este documento é usado em</b><ul><li><a href="../passos/aud-open.html">Abertura da auditoria interna</a></li><li><a href="../passos/pb-kpi.html">Project Board que recebe a primeira página de KPI</a></li><li><a href="../passos/aud-close.html">Fechamento da auditoria</a></li><li><a href="../passos/gate-3.html">Gate final e entrega para a operação</a></li></ul></div>
+<article class="card"><h1 id="cgds-wp-030-stage-3-work-package-assurance-and-handover-to-bau">CGDS-WP-030 — Stage 3 Work Package: Assurance and Handover to BAU</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document ID</td>
+<td>CGDS-WP-030</td>
+</tr>
+<tr>
+<td>International title</td>
+<td>Stage 3 Work Package — Assurance and Handover to BAU</td>
+</tr>
+<tr>
+<td>Days</td>
+<td>91–150</td>
+</tr>
+<tr>
+<td>Method</td>
+<td>PRINCE2 + internal audit (ISO 19011 style). Scrum só se o PO abrir sprint de correção</td>
+</tr>
+<tr>
+<td>Entry</td>
+<td>Stage Gate 2 Go, ou exceção sem <em>must</em> aberto</td>
+</tr>
+<tr>
+<td>Owner (Accountable)</td>
+<td>Project Manager até o encerramento; depois os A da RACI de BAU</td>
+</tr>
+</tbody>
+</table>
+<p>Regra desta onda: não abrir frente nova de “amadurecer cultura”. Fechar inventário, medição e verificação independente. Auditor não implementa. Implementador não conclui a própria auditoria.</p>
+<hr />
+<h2 id="wp-31-configuration-and-assets-cobit-bai09-bai10-iso-a59-a89-cis-controls-v8-controles-1-e-2">WP-3.1 Configuration and assets — COBIT BAI09, BAI10; ISO A.5.9, A.8.9; CIS Controls v8, controles 1 e 2</h2>
+<p><strong>A:</strong> Head of Operations. <strong>R:</strong> analista de configuração + SRE. <strong>C:</strong> Arquitetura, Engenharia, CISO. <strong>I:</strong> Compliance.</p>
+<h3 id="task-2311-cmdb-structure-dias-91100-must">Task 2.3.1.1 — CMDB structure (dias 91–100, MUST)</h3>
+<p>Não comprar uma suíte de CMDB se isso atrasar a carga. Uma base estruturada (a ITSM que já existe, ou tabela controlada) vale mais que um projeto de ferramenta.</p>
+<p><strong>Campos obrigatórios de cada CI (configuration item):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CI-ID</td>
+<td><code>CI-CORE-####</code></td>
+</tr>
+<tr>
+<td>Name</td>
+<td>nome do serviço, banco, fila, repo, cluster ou certificado</td>
+</tr>
+<tr>
+<td>Type</td>
+<td><code>service</code> <code>repository</code> <code>database</code> <code>queue</code> <code>api</code> <code>cluster</code> <code>certificate</code> <code>pipeline</code></td>
+</tr>
+<tr>
+<td>Tier</td>
+<td>1, 2 ou 3</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>prod / hml / dev. Um CI por ambiente quando o objeto for distinto</td>
+</tr>
+<tr>
+<td>Technical owner</td>
+<td>uma pessoa</td>
+</tr>
+<tr>
+<td>Business owner</td>
+<td>uma pessoa (Senior User designa)</td>
+</tr>
+<tr>
+<td>Data class</td>
+<td>igual à RFC: pessoal, financeiro, etc.</td>
+</tr>
+<tr>
+<td>Dependencies</td>
+<td>CI-IDs, não texto solto</td>
+</tr>
+<tr>
+<td>Runbook URL</td>
+<td>vazio só com prazo</td>
+</tr>
+<tr>
+<td>Repo URL</td>
+<td>se houver código</td>
+</tr>
+<tr>
+<td>Deploy identity</td>
+<td>pipeline, não “o time”</td>
+</tr>
+<tr>
+<td>Certificate expiry</td>
+<td>se type = certificate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Steps:</strong> publicar o esquema; carregar <strong>todos</strong> os Tier 1 antes dos outros; recusar CI sem dono técnico.</p>
+<p><strong>DoD:</strong> esquema versionado + 100% dos Tier 1 com CI-ID.</p>
+<h3 id="task-2312-criticality-must-junto-da-carga">Task 2.3.1.2 — Criticality (MUST, junto da carga)</h3>
+<p>Usar a definição já fechada no Stage 1 com o PO. Se um serviço de “apoio” derruba liquidação, ele é Tier 1. A classificação é pelo efeito no negócio, não pelo orgulho do time. PO e Head of Operations assinam a lista.</p>
+<h3 id="task-2313-owners-dependencies-runbooks-must-nos-tier-1">Task 2.3.1.3 — Owners, dependencies, runbooks (MUST nos Tier 1)</h3>
+<p>Dependência “chama o PIX” não serve. Dependência é outro CI-ID ou um externo nomeado (<code>EXT-ARRANJO-PIX</code>, por exemplo) com dono do contrato. Runbook mínimo: como ver se está no ar, como escalar, o que não reiniciar sem CAB. Linkar, não colar o texto no CMDB.</p>
+<h3 id="task-2314-iac-and-secrets-must-onde-ainda-houver-segredo-em-arquivo-should-iac-completo">Task 2.3.1.4 — IaC and secrets (MUST onde ainda houver segredo em arquivo; SHOULD IaC completo)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Busca no Git por padrões de segredo e por arquivos de config de produção com senha. O que aparecer: migrar para o cofre (o que a instituição já tiver; se não tiver, adotar um cofre e tirar o segredo do repositório na mesma tarefa — não “estudar vault” sem mover nada).</li>
+<li>Rotacionar o que vazou para o Git, mesmo que o repositório seja privado.</li>
+<li>Infra nova do core entra por código (Terraform, Helm, ou o que já for padrão). Mudança manual em Tier 1 vira dívida registrada no CI, com data para virar código. Não bloquear o Gate inteiro se um legado não virar IaC em 20 dias; bloquear se <strong>segredo em texto</strong> continuar.</li>
+</ol>
+<p><strong>A:</strong> Head of Engineering no cofre e no IaC. <strong>C:</strong> CISO.
+<strong>DoD:</strong> zero segredo conhecido em arquivo de repositório Tier 1; lista de legado manual com data.</p>
+<h3 id="task-2315-reconciliation-of-what-runs-vs-inventory-must-um-ciclo-dias-105120">Task 2.3.1.5 — Reconciliation of what runs vs inventory (MUST um ciclo, dias 105–120)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Fonte da verdade de “o que roda”: API da nuvem, inventário do cluster, lista de bancos. Não um questionário.</li>
+<li>Job mensal que compara essa fonte com o CMDB e abre diferença: existe na nuvem e não no CMDB; existe no CMDB e não roda há 30 dias; dono vazio.</li>
+<li>Executar uma vez, corrigir as diferenças de Tier 1, arquivar o relatório antes/depois.</li>
+<li>Agendar a recorrência. Dono do job: SRE. Dono do dado: Head of Operations.</li>
+</ol>
+<p><strong>DoD:</strong> um relatório de conciliação e as diferenças Tier 1 zeradas ou com exceção datada do Board.</p>
+<h3 id="task-2316-secure-baselines-and-drift-must-nos-tier-1-dias-111125">Task 2.3.1.6 — Secure baselines and drift (MUST nos Tier 1, dias 111–125)</h3>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Escolher o benchmark CIS correspondente à plataforma real (sistema, Kubernetes, banco — o que de fato roda). Não escrever baseline “no feeling”.</li>
+<li>Documentar o perfil: quais recomendações estão <em>on</em>, quais estão em exceção e por quê (a exceção é A.8.9: desvio justificado, não falha escondida).</li>
+<li>Medir uma vez. Drift novo em Tier 1 entra como mudança ou como incidente de configuração, conforme a política do CAB. Configuração à mão que brigue com o IaC é defeito.</li>
+<li>Certificados: o CMDB mostra expiração; alarme 30 dias antes. Isso atende o tema de certificados da política de segurança cibernética sem um projeto paralelo.</li>
+</ol>
+<p><strong>DoD:</strong> perfil aplicado ou exceção assinada pelo CISO; um relatório de drift; alarme de certificado existente para os Tier 1.</p>
+<hr />
+<h2 id="wp-32-measurement-cobit-mea01-mea02">WP-3.2 Measurement — COBIT MEA01, MEA02</h2>
+<p><strong>A:</strong> PM durante o programa; o IT Governance Committee assume no handover. <strong>R:</strong> analista indicado pelo PM (pode ser de engenharia de dados ou o próprio DevOps). <strong>C:</strong> todos os donos de fonte.</p>
+<h3 id="task-4111-official-kpi-list-dias-111118-must">Task 4.1.1.1 — Official KPI list (dias 111–118, MUST)</h3>
+<p>Publicar só indicadores que têm fonte automática ou contagem objetiva. Meta default:</p>
+<table>
+<thead>
+<tr>
+<th>KPI-ID</th>
+<th>Name</th>
+<th>Formula</th>
+<th>Target</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KPI-CHG-01</td>
+<td>Change success rate</td>
+<td>mudanças normais sem rollback / mudanças normais no mês</td>
+<td>≥ 95%</td>
+<td>ITSM</td>
+</tr>
+<tr>
+<td>KPI-CHG-02</td>
+<td>Emergency regularization ≤ 48 h</td>
+<td>emergenciais regularizadas no prazo / emergenciais</td>
+<td>100%</td>
+<td>CAB</td>
+</tr>
+<tr>
+<td>KPI-INC-01</td>
+<td>P1 MTTR</td>
+<td>média do tempo P1 do mês</td>
+<td>tendência; teto inicial = RTO Tier 1</td>
+<td>ITSM</td>
+</tr>
+<tr>
+<td>KPI-AVL-01</td>
+<td>Tier 1 availability</td>
+<td>minutos no ar / minutos do mês, fora janela aprovada</td>
+<td>≥ 99,95%</td>
+<td>monitor</td>
+</tr>
+<tr>
+<td>KPI-SEC-01</td>
+<td>Repos with blocking SAST</td>
+<td>repos no escopo com o check / repos no escopo</td>
+<td>100%</td>
+<td>Git</td>
+</tr>
+<tr>
+<td>KPI-SEC-02</td>
+<td>Privileged recertification on time</td>
+<td>campanhas fechadas no prazo / campanhas devidas</td>
+<td>100%</td>
+<td>IAM</td>
+</tr>
+<tr>
+<td>KPI-SEC-03</td>
+<td>Critical SCA exceptions overdue</td>
+<td>contagem</td>
+<td>0</td>
+<td>SCA</td>
+</tr>
+<tr>
+<td>KPI-REC-01</td>
+<td>Reconciliation breaks open &gt; 1 business day</td>
+<td>contagem</td>
+<td>0</td>
+<td>operação</td>
+</tr>
+<tr>
+<td>KPI-AUD-01</td>
+<td>Open audit actions overdue</td>
+<td>contagem</td>
+<td>0</td>
+<td>Compliance</td>
+</tr>
+</tbody>
+</table>
+<p>Indicador sem fonte não entra. Não criar índice composto “nota de governança” que esconda um <em>must</em> vermelho.</p>
+<h3 id="task-4112-extraction-dias-118130-must-a-primeira-carga">Task 4.1.1.2 — Extraction (dias 118–130, MUST a primeira carga)</h3>
+<p>Extrair de Git, CI, ITSM e monitor. Planilha com atualização manual só é aceitável na primeira apresentação, com data de automação ≤ 60 dias após o encerramento. Cada número do pacote do comitê aponta para a extração arquivada. Número que não reproduz não é KPI.</p>
+<h3 id="task-4113-executive-dashboard-dias-126140-must-uma-visao">Task 4.1.1.3 — Executive dashboard (dias 126–140, MUST uma visão)</h3>
+<p>Uma página para o comitê: RAG por KPI contra a meta, não 40 gráficos. O PM apresenta na sessão do comitê. Alerta = KPI <em>must</em> fora da meta, e isso entra na pauta como decisão, não como decoração.</p>
+<h3 id="task-4114-iso-and-resolution-indicators-incluidos-na-tabela">Task 4.1.1.4 — ISO and resolution indicators (incluídos na tabela)</h3>
+<p>KPI-SEC-* e KPI-AUD-01 cobrem o pedido. Não criar outro conjunto “de conformidade” paralelo com nome diferente para o mesmo fato.</p>
+<hr />
+<h2 id="wp-33-audit-readiness-cobit-mea03-mea04-isoiec-27001-clausula-92-cmn-4893-art-8o-quando-aplicavel">WP-3.3 Audit readiness — COBIT MEA03, MEA04; ISO/IEC 27001 cláusula 9.2; CMN 4.893 art. 8º quando aplicável</h2>
+<p><strong>A:</strong> Compliance Lead para o crosswalk e para o pacote regulatório. <strong>A:</strong> Auditoria interna para o parecer de auditoria (independente do Compliance). <strong>R:</strong> auditores e analistas de compliance, em papéis que não se misturam.</p>
+<h3 id="task-4211-crosswalk-v10-dias-126135-must">Task 4.2.1.1 — Crosswalk v1.0 (dias 126–135, MUST)</h3>
+<p>Congelar CGDS-REG-042 v1.0. Cada linha em escopo tem status <code>in place</code>, <code>partial</code> ou <code>not in place</code>, link de evidência, dono e gap. A palavra <code>certified</code> não é usada. A palavra <code>compliant</code> só pode ser usada pelo auditor interno <strong>depois</strong> do teste, e ainda assim limitada ao escopo testado.</p>
+<h3 id="task-4212-evidence-repository-must-ja-nasceu-na-onda-1-aqui-se-confere">Task 4.2.1.2 — Evidence repository (MUST já nasceu na Onda 1; aqui se confere)</h3>
+<p>Compliance percorre a árvore e marca o que está <code>Approved</code> versus o que ainda é draft. Draft não entra no pacote de auditoria como se estivesse vigente. Lista de lacunas vai ao PM uma semana antes da abertura da auditoria.</p>
+<h3 id="task-4213-internal-audit-dias-130145-must">Task 4.2.1.3 — Internal audit (dias 130–145, MUST)</h3>
+<p><strong>Independência:</strong> quem testa não é o DevOps que configurou o pipeline nem o IAM que concedeu o acesso. Se a auditoria interna não tiver gente, o Executive nomeia dois avaliadores de área que não operam o controle, e registra a limitação. Não contratar o mesmo squad para “se auditar”.</p>
+<p><strong>Steps (ISO 19011, reduzido ao escopo):</strong></p>
+<ol>
+<li><strong>Opening meeting</strong> (modelo CGDS-MIN-050): escopo, critérios (esta work package + STD-040 + STD-041 + controles ISO listados no crosswalk), agenda, o que é achado.</li>
+<li>Testes mínimos, com amostra:
+   - um PR Tier 1: 2 aprovações, SAST, SCA, sem push direto;
+   - uma promoção: mesmo digest, SBOM presente;
+   - uma conta de desenvolvedor sem write em produção;
+   - uma recertificação com revogação executada;
+   - uma mudança normal com solicitante ≠ aprovador;
+   - uma emergência, se houve, regularizada em 48 h; se não houve, o procedimento e o relógio;
+   - um PIR;
+   - o restore e a ata;
+   - um CI Tier 1 com dono e a conciliação;
+   - um threat model anterior a código, se houve demanda no escopo.</li>
+<li>Achado = fato + critério + evidência + causa, classificado <code>major</code> (controle <em>must</em> ausente ou quebrado) ou <code>minor</code>.</li>
+<li><strong>Closing meeting:</strong> achados lidos, sem surpresa. Plano de ação não precisa estar pronto na hora; precisa em 10 dias úteis, com dono e data.</li>
+<li>Auditoria não altera classificação de incidente antigo nem reescreve ata.</li>
+</ol>
+<p><strong>DoD:</strong> relatório assinado pelo líder do time de auditoria; plano de ação no board; nenhum <code>major</code> sem dono.</p>
+<h3 id="task-4214-annual-pack-for-the-board-must-se-a-cmn-4893-se-aplicar-senao-registrar-nao-aplicabilidade">Task 4.2.1.4 — Annual pack for the board (MUST se a CMN 4.893 se aplicar; senão registrar não aplicabilidade)</h3>
+<p>Se a instituição deve relatório anual da política de segurança cibernética: o Compliance monta o índice do que este programa contribui (controles implementados, incidentes do período, testes de continuidade, plano de ação). Não redige o relatório inteiro da instituição se ele cobre mais que o core — entrega o capítulo de escopo, com evidência, para o diretor responsável assinar no rito dele. Data legal (quando vigente, apresentação até 31 de março relativa à data-base de 31 de dezembro) fica no calendário do Compliance, não “no fim do projeto”.</p>
+<p>Se a norma não se aplica: uma página assinada pelo Compliance dizendo por quê. Isso evita o programa produzir relatório teatral para o supervisor errado.</p>
+<hr />
+<h2 id="wp-34-handover-and-closing-prince2-closing-a-project">WP-3.4 Handover and closing — PRINCE2 Closing a Project</h2>
+<p><strong>R:</strong> PM. <strong>A:</strong> Executive.</p>
+<p><strong>Steps (dias 141–150):</strong></p>
+<ol>
+<li>Cada Team Manager assina o termo de BAU: “assumo o controle X na frequência Y, evidência em Z” (texto em CGDS-FRM-060).</li>
+<li>Project Board realiza a última sessão e se dissolve. O IT Governance Committee continua mensal, agora com pauta de BAU (KPI, P1, exceção, risco aceito).</li>
+<li>PM emite End Project Report de no máximo 6 páginas: o que ficou <code>in place</code>, exceções ainda abertas, benefícios do Brief (os 5) com evidência ou com falha honesta, riscos transferidos ao comitê.</li>
+<li>Lição: o que não repetir. Uma página. Sem lição, o closing está incompleto.</li>
+<li>Scrum Master encerra. Novas demandas de produto seguem o DoR, facilitadas pelo SM do time de produto se existir, não por um programa zumbi.</li>
+</ol>
+<p><strong>DoD:</strong> End Project Report <code>Approved</code>; termos de BAU assinados; comitê seguinte já agendado; RAID residual transferido.</p>
+<h2 id="exit-criteria-stage-gate-3">Exit criteria — Stage Gate 3</h2>
+<ol>
+<li>CMDB com 100% Tier 1 e uma conciliação feita.</li>
+<li>Segredo conhecido fora do código.</li>
+<li>Baseline CIS (ou exceção) nos Tier 1.</li>
+<li>KPI com primeira extração reproduzível apresentada ao comitê.</li>
+<li>Crosswalk v1.0.</li>
+<li>Relatório de auditoria interna e plano de ação com dono.</li>
+<li>Handover assinado e End Project Report aprovado.</li>
+<li>Nenhuma ação corretiva de PIR ou de auditoria <code>major</code> sem data.</li>
+</ol>
+<h2 id="approval-block">Approval block</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Decision</th>
+<th>Date</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project Manager</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Head of Operations</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Head of Engineering</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CISO</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Compliance Lead</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Internal Audit lead</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Executive</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+<div class="actions"><a href="../passos/aud-open.html">← Voltar ao passo: Abertura da auditoria interna</a> <a href="../passos/gate-2.html">Passo anterior</a> <a class="primary" href="../passos/pb-kpi.html">Próximo passo</a></div>
+
+</main>
+</div>
+</body>
+</html>

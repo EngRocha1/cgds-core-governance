@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGDS-RUN-044</title>
+<link rel="stylesheet" href="../flow.css">
+</head>
+<body>
+<div class="layout">
+<aside><div class="brand">CGDS</div><a href="../../index.html">Visão macro</a><a class="" href="../index.html">Passo a passo</a>
+<p class="g">Partida</p>
+<a class="" href="../passos/su-01.html">01 Reunião de partida do projeto</a>
+<a class="" href="../passos/pb-01.html">02 Primeiro Project Board: autorizar a Onda 1</a>
+<p class="g">Onda 1</p>
+<a class="" href="../passos/dia-02.html">03 Dia 2 — o PM publica o calendário</a>
+<a class="" href="../passos/hl-01.html">04 Primeira revisão semanal</a>
+<a class="" href="../passos/kn-01.html">05 Primeiro quadro da Onda 1</a>
+<a class="" href="../passos/cab-01.html">06 Primeiro CAB: as três classes de mudança</a>
+<a class="" href="../passos/rec-01.html">07 Primeira recertificação de privilegiados</a>
+<a class="" href="../passos/tm-00.html">08 Threat model piloto, para aprender o ritual</a>
+<a class="" href="../passos/gate-1.html">09 Gate da Onda 1</a>
+<p class="g">Onda 2</p>
+<a class="" href="../passos/sp-01.html">10 Primeiro planejamento. O Scrum começa aqui, e só aqui.</a>
+<a class="" href="../passos/tm-01.html">11 Primeiro threat model de demanda real</a>
+<a class="" href="../passos/sr-l3.html">12 Review que aceita L3, SBOM e o restore</a>
+<a class="" href="../passos/gate-2.html">13 Gate da Onda 2</a>
+<p class="g">Onda 3</p>
+<a class="" href="../passos/aud-open.html">14 Abertura da auditoria interna</a>
+<a class="" href="../passos/pb-kpi.html">15 Project Board que recebe a primeira página de KPI</a>
+<a class="" href="../passos/aud-close.html">16 Fechamento da auditoria</a>
+<a class="" href="../passos/gate-3.html">17 Gate final e entrega para a operação</a>
+<p class="g">Texto contínuo</p><a href="../leitor.html">Lista dos documentos</a></aside>
+<main>
+
+<p class="kicker">DOCUMENTO · CGDS-RUN-044</p>
+<h1>CGDS-RUN-044 — SLSA Build L3 Runbook and Dependency Proxy</h1>
+<p class="note">Campos de controle. Onde o documento não declara o campo, a página diz isso em vez de inventar.</p>
+<div class="grid"><div><b>Document ID</b>CGDS-RUN-044</div><div><b>International title</b>SLSA Build Level 3 Runbook and Dependency Proxy</div><div><b>Programme</b>CGDS — Core Governance &amp; Delivery System</div><div><b>Version</b>1.0 Draft for Approval</div><div><b>Status</b>— não declarado neste documento</div><div><b>Classification</b>— não declarado neste documento</div><div><b>Owner (Accountable)</b>Head of Engineering</div><div><b>Author (Responsible)</b>DevOps</div><div><b>Approver</b>— não declarado neste documento</div><div><b>PRINCE2 product</b>— não declarado neste documento</div></div>
+<div class="actions"><a href="../passos/sr-l3.html">← Voltar ao passo: Review que aceita L3, SBOM e o restore</a> <a href="../passos/tm-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-2.html">Próximo passo</a></div>
+<div class="card"><b>Este documento é usado em</b><ul><li><a href="../passos/sr-l3.html">Review que aceita L3, SBOM e o restore</a></li></ul></div>
+<article class="card"><h1 id="cgds-run-044-slsa-build-l3-runbook-and-dependency-proxy">CGDS-RUN-044 — SLSA Build L3 Runbook and Dependency Proxy</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document ID</td>
+<td>CGDS-RUN-044</td>
+</tr>
+<tr>
+<td>International title</td>
+<td>SLSA Build Level 3 Runbook and Dependency Proxy</td>
+</tr>
+<tr>
+<td>Programme</td>
+<td>CGDS — Core Governance &amp; Delivery System</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>1.0 Draft for Approval</td>
+</tr>
+<tr>
+<td>Owner (Accountable)</td>
+<td>Head of Engineering</td>
+</tr>
+<tr>
+<td>Author (Responsible)</td>
+<td>DevOps</td>
+</tr>
+<tr>
+<td>Tester of the negative case</td>
+<td>AppSec (não é o mesmo que escreveu o workflow)</td>
+</tr>
+<tr>
+<td>Applies</td>
+<td>Tier 1, dias 60–90, depois do L2 do STD-041 estar evidenciado</td>
+</tr>
+<tr>
+<td>Parent rule</td>
+<td>CGDS-STD-041. Risks: CGDS-RSK-043</td>
+</tr>
+</tbody>
+</table>
+<p>Quem aplica é DevOps, na plataforma que o Stage 1 já escolheu. Não se instala uma segunda. Os blocos abaixo são esqueleto: substituir <code>REPLACE_*</code> no dia da adoção e arquivar o digest usado. <strong>Não inventar um hash.</strong> Um digest falso que alguém copie para produção é pior do que não ter pin.</p>
+<p>Pré-condição para começar a parte A: lista Tier 1 fechada, build só no CI, secret scanning e SoD do Stage 1 verdes. Se não estiverem, este runbook não começa; o PM devolve para o WP-010.</p>
+<hr />
+<h2 id="part-a-isolate-the-builder-dias-6070">Part A — Isolate the builder (dias 60–70)</h2>
+<h3 id="a1-one-platform-admin-group">A1. One platform admin group</h3>
+<ol>
+<li>Criar o grupo <code>CICD_PLATFORM_ADMIN</code>. Pessoas: no máximo as que já operam o CI. Nominal, MFA, entra na recertificação de privilegiados.</li>
+<li>Desenvolvedor de feature não entra nesse grupo. Se a instituição for pequena e a mesma pessoa desenvolve e opera o CI, registrar acúmulo no termo do ROL-003 e tirar essa pessoa da aprovação do próprio PR de workflow (outro admin, ou o Head of Engineering, aprova).</li>
+<li>Prova: export do grupo + tentativa de um feature dev alterar secret do CI, falhando. Arquivar em <code>/evidence/CGDS/02-stage-2/supply-chain/admin-separation/</code>.</li>
+</ol>
+<h3 id="a2-protect-the-workflow">A2. Protect the workflow</h3>
+<p>No repositório de cada Tier 1 e no repositório de templates de CI:</p>
+<ol>
+<li><code>CODEOWNERS</code> (ou equivalente) exigindo o grupo de plataforma em:
+   - <code>.github/workflows/**</code>
+   - <code>.gitlab-ci.yml</code> e <code>ci/**</code>
+   - <code>Dockerfile</code>, arquivos de base image, <code>pom.xml</code>/<code>package-lock</code> não precisam de plataforma para mudar dependência de aplicação — isso é review normal + SCA. O que é da plataforma é o <strong>como o build assina e promove</strong>.</li>
+<li>Ruleset sem bypass de admin para esses caminhos, igual à branch protection do Stage 1.</li>
+<li>Prova: PR de feature que só mexe em workflow não mergeia sem aprovação de plataforma.</li>
+</ol>
+<h3 id="a3-least-privilege-of-the-job-token">A3. Least privilege of the job token</h3>
+<p>GitHub: todo workflow de build começa com <code>permissions</code> explícitas. O default da organização deve ser restricted, não read/write amplo.</p>
+<p>O bloco é referência. Os uses com digest <strong>não estão preenchidos de propósito</strong>.</p>
+<pre><code class="language-yaml"># REFERENCE — not a drop-in. Pin every action before the first real run.
+# How to pin: open the action release, copy the commit SHA, then
+# git ls-remote or the UI &quot;copy SHA&quot;. Record the SHA in the evidence folder.
+# Do not paste a SHA from memory or from this document.
+name: core-build
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  id-token: write
+  packages: write
+jobs:
+  build:
+    runs-on: REPLACE_RUNNER_LABEL
+    steps:
+      - name: checkout
+        uses: actions/checkout@REPLACE_WITH_PINNED_DIGEST
+      - name: build artifact
+        run: REPLACE_BUILD_COMMAND
+      - name: attach provenance and sign with KMS
+        run: REPLACE_SEE_PART_C
+</code></pre>
+<p>GitLab: o job de build usa <code>id_tokens</code> para OIDC e não recebe <code>CI_JOB_TOKEN</code> com permissão de escrever em outro projeto. Runners de Tier 1 são runners dedicados, não shared runners públicos da internet se a instituição tem runner próprio. Se só existir SaaS compartilhado, isso é fato do SC-16, não um defeito escondido: escrever no aceite de plataforma.</p>
+<pre><code class="language-yaml"># REFERENCE — GitLab CI
+build_tier1:
+  stage: build
+  id_tokens:
+    SIG_ID_TOKEN:
+      aud: REPLACE_KMS_OR_VERIFY_AUDIENCE
+  script:
+    - REPLACE_BUILD_COMMAND
+    - REPLACE_SIGN_AND_ATTEST
+  rules:
+    - if: $CI_COMMIT_BRANCH == &quot;main&quot; || $CI_PIPELINE_SOURCE == &quot;merge_request_event&quot;
+</code></pre>
+<p><strong>DoD da parte A:</strong> grupo separado, CODEOWNERS ativo, token sem write-all, um PR de teste barrado.</p>
+<hr />
+<h2 id="part-b-dependency-proxy-dias-6074-paralelo-a-parte-a">Part B — Dependency proxy (dias 60–74, paralelo à parte A)</h2>
+<p>Sem esta parte o L3 não fecha SC-01. Dono: DevOps. AppSec define o que pode ser espelhado.</p>
+<h3 id="b1-stand-up-one-proxy">B1. Stand up one proxy</h3>
+<p>Usar o que já existir (Nexus, Artifactory, GitHub Packages, GitLab Package Registry). Se não existir nenhum, subir <strong>um</strong> repositório proxy para as linguagens que o Tier 1 realmente usa, não para todas as linguagens do mercado. Registrar o produto e a URL interna.</p>
+<p>Regras:</p>
+<ol>
+<li>O proxy é a única URL de resolução no CI.</li>
+<li>O runner de build não tem rota de egresso para <code>registry.npmjs.org</code>, <code>pypi.org</code>, <code>repo.maven.apache.org</code>, <code>proxy.golang.org</code>, <code>rubygems.org</code>, Docker Hub, ou o que a linguagem usar. A prova é um comando de resolução direta falhando dentro do job.</li>
+<li>Dev na estação pode usar o mesmo proxy. Se a estação ainda acessa o público, isso não fura o L3, porque artefato de estação não promove. Não gastar o stage inteiro fechando o notebook.</li>
+<li>Cache: o que já passou pelo proxy permanece disponível se o upstream cair (SC-15).</li>
+</ol>
+<h3 id="b2-point-the-build-at-the-proxy">B2. Point the build at the proxy</h3>
+<p>Aplicar só os arquivos da linguagem do serviço. Exemplos de configuração, não de versão de pacote:</p>
+<pre><code># npm — .npmrc inside the repo used by CI
+registry=https://REPLACE_PROXY/npm/
+</code></pre>
+<pre><code># pip
+index-url = https://REPLACE_PROXY/pypi/simple
+</code></pre>
+<pre><code># Maven — settings.xml used only by CI
+&lt;mirrors&gt;
+  &lt;mirror&gt;
+    &lt;id&gt;internal&lt;/id&gt;
+    &lt;url&gt;https://REPLACE_PROXY/maven&lt;/url&gt;
+    &lt;mirrorOf&gt;*&lt;/mirrorOf&gt;
+  &lt;/mirror&gt;
+&lt;/mirrors&gt;
+</code></pre>
+<pre><code># Go
+GOPROXY=https://REPLACE_PROXY/go,off
+GOSUMDB=sum.golang.org
+</code></pre>
+<p><code>GOSUMDB</code> permanece ligado. Desligar o sumdb para “facilitar” reabre adulteração. Se o proxy exigir sumdb interno, o CISO registra a troca; não se usa <code>GOSUMDB=off</code>.</p>
+<p>Docker: <code>FROM</code> usa o espelho interno por digest.</p>
+<pre><code>FROM REPLACE_PROXY/library/REPLACE_BASE@sha256:REPLACE_WITH_PINNED_DIGEST
+</code></pre>
+<h3 id="b3-proof">B3. Proof</h3>
+<ol>
+<li>Job com a URL pública forçada: falha de rede. Arquivar o log.</li>
+<li>Job normal: resolve pelo proxy e gera lockfile. Arquivar.</li>
+<li>Pacote novo em serviço que move valor: a RFC cita o nome. Não é um comitê extra.</li>
+</ol>
+<p><strong>DoD da parte B:</strong> egresso público de registro bloqueado no runner Tier 1; um log de falha; um build bom via proxy.</p>
+<hr />
+<h2 id="part-c-sign-attest-verify-dias-7588">Part C — Sign, attest, verify (dias 75–88)</h2>
+<h3 id="c1-key">C1. Key</h3>
+<ol>
+<li>Criar chave assimétrica no KMS ou HSM. Alias sugerido: <code>cgds-build-signer</code>.</li>
+<li>Política da chave: <code>Sign</code> apenas para o principal OIDC do job de build do repositório Tier 1 (subject amarrado a org/repo/workflow/ref, não à organização inteira).</li>
+<li>Ninguém tem <code>GetPublicKey</code> + export da privada. A privada não sai.</li>
+<li>Se o KMS não chegar até o dia 60: secret de chave no cofre do CI, leitura só pelo job, issue aberta com data de migração para KMS <strong>antes do Stage Gate 3</strong>. Isso é L3 degradado, registrado no checklist como <code>L3-interim</code>, e o Board vê a palavra interim. Não chamar de final.</li>
+</ol>
+<p>Fulcio público não é passo deste runbook.</p>
+<h3 id="c2-what-the-build-must-emit">C2. What the build must emit</h3>
+<p>No mesmo job que compilou:</p>
+<ol>
+<li>O artefato (imagem OCI ou pacote) identificado por digest.</li>
+<li>Um attestation SLSA provenance (in-toto, predicate provenance) cujo <code>subject</code> é esse digest e cujo material inclui o SHA do commit e o id do workflow.</li>
+<li>Assinatura dessa attestation pela chave C1.</li>
+<li>SBOM CycloneDX do mesmo job, ligado à proveniência pelo <code>serialNumber</code>, e verificado no deploy junto com ela. O procedimento é o CGDS-TST-045. Não basta nomear o arquivo com o digest.</li>
+</ol>
+<p>Gerador: o oficial da plataforma, pinado por digest no dia da adoção, ou o gerador SLSA mantido upstream igualmente pinado. Script caseiro só com review de AppSec arquivada. O script caseiro não é o recomendado.</p>
+<p>Comandos de verificação (o deploy e o teste usam a mesma política):</p>
+<pre><code class="language-bash"># Verify attestation. REPLACE_CERT_IDENTITY is the expected OIDC subject
+# or the KMS key id written in the evidence file — not a guess.
+cosign verify-attestation \
+  --key REPLACE_PUBLIC_KEY_OR_KMS_URI \
+  --type slsaprovenance \
+  --certificate-identity REPLACE_EXPECTED_SUBJECT \
+  --certificate-oidc-issuer REPLACE_ISSUER_OR_OMIT_IF_KMS_KEY \
+  REPLACE_IMAGE@sha256:REPLACE_DIGEST
+</code></pre>
+<p>Se a instalação não usa cosign, o verificador pode ser outro, desde que recuse assinatura de outra chave e grave o motivo da recusa. O nome da ferramenta entra na evidência.</p>
+<h3 id="c3-deploy-gate">C3. Deploy gate</h3>
+<p>O job de deploy, que já é o único caminho para produção desde o Stage 1:</p>
+<ol>
+<li>Recebe digest, não tag.</li>
+<li>Roda a verificação da C2.</li>
+<li>Se a verificação falha, o job para com código diferente de zero <strong>antes</strong> de aplicar qualquer mudança.</li>
+<li>Grava no log o digest e o resultado. O log vai para a trilha que o desenvolvedor não apaga.</li>
+<li>HML e Prod recebem o mesmo digest. O job de Prod recusa se o digest não for o que HML registrou no ticket da mudança normal (ou o registro do pipeline, se a mudança for standard).</li>
+</ol>
+<h3 id="c4-negative-test-appsec-executa-devops-testemunha">C4. Negative test (AppSec executa, DevOps testemunha)</h3>
+<p>Os dez testes, o que conta como pass e o que é desculpa estão em <strong>CGDS-TST-045</strong>. Resumo do que o Gate exige no piloto:</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Recusa exigida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1</td>
+<td>Assinatura de chave de laptop</td>
+</tr>
+<tr>
+<td>N2</td>
+<td>Provenance de outro digest</td>
+</tr>
+<tr>
+<td>N3a / N3b</td>
+<td>KMS nega outro repo; o deploy nega outra identidade</td>
+</tr>
+<tr>
+<td>N4</td>
+<td>Não existe build no job de produção</td>
+</tr>
+<tr>
+<td>N5</td>
+<td>SBOM de outro digest</td>
+</tr>
+<tr>
+<td>N6</td>
+<td>SBOM sem assinatura, mesmo com JSON no bucket</td>
+</tr>
+<tr>
+<td>N7</td>
+<td>SBOM assinado pela chave de laptop</td>
+</tr>
+<tr>
+<td>N8</td>
+<td>Payload do SBOM alterado depois da assinatura</td>
+</tr>
+<tr>
+<td>N9</td>
+<td><code>sbomSerial</code> da provenance diferente do <code>serialNumber</code></td>
+</tr>
+<tr>
+<td>N10</td>
+<td>SBOM assinado sem hash do artefato</td>
+</tr>
+</tbody>
+</table>
+<p>Nos demais Tier 1, antes do Gate 2, repetir só N1, N5 e N6. Campanha em homologação. O script é <code>scripts/verify-release.sh</code>, o mesmo do deploy.</p>
+<p><strong>DoD da parte C:</strong> folha do TST-045 completa no piloto; N1/N5/N6 nos outros Tier 1; um deploy real com o mesmo digest em HML e Prod; checklist do STD-041 marcado <code>L3</code> ou <code>L3-interim</code>.</p>
+<hr />
+<h2 id="part-d-what-devops-does-on-monday-of-each-week-stage-2-supply-chain-only">Part D — What DevOps does on Monday of each week (Stage 2, supply chain only)</h2>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Days</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>60–64</td>
+<td>Grupo admin, CODEOWNERS, um PR de workflow barrado</td>
+</tr>
+<tr>
+<td>2</td>
+<td>65–74</td>
+<td>Proxy no ar, runner sem egresso público, um build bom e um ruim arquivados. Riscos SC-01, SC-03, SC-11, SC-13 marcados no RSK-043</td>
+</tr>
+<tr>
+<td>3</td>
+<td>75–81</td>
+<td>Chave no KMS (ou interim registrado), um attestation verificado à mão</td>
+</tr>
+<tr>
+<td>4</td>
+<td>82–88</td>
+<td>Deploy gate = <code>scripts/verify-release.sh</code>. Campanha N1–N10 no piloto (CGDS-TST-045)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>89–90</td>
+<td>Checklist por serviço Tier 1. O que não chegou vira Exception antes do Gate, não na véspera à noite</td>
+</tr>
+</tbody>
+</table>
+<h2 id="approval-block">Approval block</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Decision</th>
+<th>Date</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DevOps lead (prepared)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>AppSec (negative tests witnessed)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CISO</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Head of Engineering (approved)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+<div class="actions"><a href="../passos/sr-l3.html">← Voltar ao passo: Review que aceita L3, SBOM e o restore</a> <a href="../passos/tm-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-2.html">Próximo passo</a></div>
+
+</main>
+</div>
+</body>
+</html>

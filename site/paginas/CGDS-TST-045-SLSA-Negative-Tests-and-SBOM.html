@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGDS-TST-045</title>
+<link rel="stylesheet" href="../flow.css">
+</head>
+<body>
+<div class="layout">
+<aside><div class="brand">CGDS</div><a href="../../index.html">Visão macro</a><a class="" href="../index.html">Passo a passo</a>
+<p class="g">Partida</p>
+<a class="" href="../passos/su-01.html">01 Reunião de partida do projeto</a>
+<a class="" href="../passos/pb-01.html">02 Primeiro Project Board: autorizar a Onda 1</a>
+<p class="g">Onda 1</p>
+<a class="" href="../passos/dia-02.html">03 Dia 2 — o PM publica o calendário</a>
+<a class="" href="../passos/hl-01.html">04 Primeira revisão semanal</a>
+<a class="" href="../passos/kn-01.html">05 Primeiro quadro da Onda 1</a>
+<a class="" href="../passos/cab-01.html">06 Primeiro CAB: as três classes de mudança</a>
+<a class="" href="../passos/rec-01.html">07 Primeira recertificação de privilegiados</a>
+<a class="" href="../passos/tm-00.html">08 Threat model piloto, para aprender o ritual</a>
+<a class="" href="../passos/gate-1.html">09 Gate da Onda 1</a>
+<p class="g">Onda 2</p>
+<a class="" href="../passos/sp-01.html">10 Primeiro planejamento. O Scrum começa aqui, e só aqui.</a>
+<a class="" href="../passos/tm-01.html">11 Primeiro threat model de demanda real</a>
+<a class="" href="../passos/sr-l3.html">12 Review que aceita L3, SBOM e o restore</a>
+<a class="" href="../passos/gate-2.html">13 Gate da Onda 2</a>
+<p class="g">Onda 3</p>
+<a class="" href="../passos/aud-open.html">14 Abertura da auditoria interna</a>
+<a class="" href="../passos/pb-kpi.html">15 Project Board que recebe a primeira página de KPI</a>
+<a class="" href="../passos/aud-close.html">16 Fechamento da auditoria</a>
+<a class="" href="../passos/gate-3.html">17 Gate final e entrega para a operação</a>
+<p class="g">Texto contínuo</p><a href="../leitor.html">Lista dos documentos</a></aside>
+<main>
+
+<p class="kicker">DOCUMENTO · CGDS-TST-045</p>
+<h1>CGDS-TST-045 — SLSA Negative Tests and SBOM Binding</h1>
+<p class="note">Campos de controle. Onde o documento não declara o campo, a página diz isso em vez de inventar.</p>
+<div class="grid"><div><b>Document ID</b>CGDS-TST-045</div><div><b>International title</b>SLSA Negative Test Procedure and SBOM Binding</div><div><b>Programme</b>CGDS — Core Governance &amp; Delivery System</div><div><b>Version</b>1.0 Draft for Approval</div><div><b>Status</b>— não declarado neste documento</div><div><b>Classification</b>— não declarado neste documento</div><div><b>Owner (Accountable)</b>CISO</div><div><b>Author (Responsible)</b>AppSec</div><div><b>Approver</b>— não declarado neste documento</div><div><b>PRINCE2 product</b>— não declarado neste documento</div></div>
+<div class="actions"><a href="../passos/sr-l3.html">← Voltar ao passo: Review que aceita L3, SBOM e o restore</a> <a href="../passos/tm-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-2.html">Próximo passo</a></div>
+<div class="card"><b>Este documento é usado em</b><ul><li><a href="../passos/sr-l3.html">Review que aceita L3, SBOM e o restore</a></li><li><a href="../passos/gate-2.html">Gate da Onda 2</a></li></ul></div>
+<article class="card"><h1 id="cgds-tst-045-slsa-negative-tests-and-sbom-binding">CGDS-TST-045 — SLSA Negative Tests and SBOM Binding</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document ID</td>
+<td>CGDS-TST-045</td>
+</tr>
+<tr>
+<td>International title</td>
+<td>SLSA Negative Test Procedure and SBOM Binding</td>
+</tr>
+<tr>
+<td>Programme</td>
+<td>CGDS — Core Governance &amp; Delivery System</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>1.0 Draft for Approval</td>
+</tr>
+<tr>
+<td>Owner (Accountable)</td>
+<td>CISO</td>
+</tr>
+<tr>
+<td>Author (Responsible)</td>
+<td>AppSec</td>
+</tr>
+<tr>
+<td>Executor</td>
+<td>AppSec. DevOps witnesses. The person who wrote the workflow does not close the test alone.</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Homologation or a disposable pipeline named <code>cgds-negative</code>. Never production.</td>
+</tr>
+<tr>
+<td>Parent</td>
+<td>CGDS-STD-041 (rule), CGDS-RUN-044 (build), CGDS-RSK-043 SC-06, SC-08, SC-09, SC-10</td>
+</tr>
+<tr>
+<td>Script</td>
+<td><code>scripts/verify-release.sh</code> is the same check the deploy job runs. The tests call that script. They do not invent a second verifier.</td>
+</tr>
+</tbody>
+</table>
+<p>A test <strong>passes</strong> when the deploy <strong>refuses</strong> and the log says why. A test <strong>fails</strong> (the control is broken) when the deploy continues. Do not invert this when writing the evidence. The file name is <code>PASS</code> only if the refusal happened.</p>
+<hr />
+<h2 id="1-what-sbom-integrated-with-slsa-means-here">1. What “SBOM integrated with SLSA” means here</h2>
+<p>SLSA provenance and the SBOM answer different questions.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answered by</th>
+<th>Not answered by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who built this digest, from which commit, on which trusted builder?</td>
+<td>SLSA provenance, signed by the builder key</td>
+<td>The SBOM</td>
+</tr>
+<tr>
+<td>What components are inside this digest?</td>
+<td>CycloneDX SBOM, signed by the <strong>same</strong> builder key, naming this digest</td>
+<td>The provenance alone</td>
+</tr>
+</tbody>
+</table>
+<p>Storing a JSON next to the image is not integration. Integration, in this programme, is all four:</p>
+<ol>
+<li>The SBOM is produced in the <strong>same job</strong> that produced the digest, after the digest exists.</li>
+<li><code>metadata.component.hashes</code> contains the SHA-256 of that digest.</li>
+<li>The SBOM is an attestation signed by the builder key (the KMS key of RUN-044), predicate type CycloneDX. A file in object storage without that signature does not count.</li>
+<li>The deploy runs <strong>one</strong> verifier. It accepts the release only if provenance and SBOM both verify, both come from the expected builder identity, and the hash inside the SBOM is the digest about to be deployed.</li>
+</ol>
+<p>Order inside the build job, mandatory:</p>
+<ol>
+<li>Build. Obtain the digest. Do not tag-and-hope.</li>
+<li>Generate CycloneDX from that digest (Syft, or the SCA tool if it emits CycloneDX 1.5 or newer).</li>
+<li>Write the hash and the build coordinates into the SBOM (section 2) <strong>before</strong> signing.</li>
+<li>Sign the SBOM attestation with the builder key.</li>
+<li>Generate SLSA provenance whose subject is the same digest. In <code>buildDefinition.externalParameters</code> (SLSA v1) record <code>sbomSerial</code> equal to the CycloneDX <code>serialNumber</code>, plus <code>commit</code> and <code>workflow</code>. Do not hash the JSON again with a different encoder. The serial is the join key. The artifact digest inside the SBOM is the join to what is deployed.</li>
+<li>Sign the provenance with the same key.</li>
+<li>Publish both attestations as referrers of the digest. Do not publish one and add the SBOM later from a laptop.</li>
+</ol>
+<h2 id="2-required-sbom-fields-reject-the-file-if-any-is-missing">2. Required SBOM fields (reject the file if any is missing)</h2>
+<pre><code class="language-json">{
+  &quot;bomFormat&quot;: &quot;CycloneDX&quot;,
+  &quot;specVersion&quot;: &quot;1.6&quot;,
+  &quot;serialNumber&quot;: &quot;urn:uuid:REPLACE_UUID&quot;,
+  &quot;version&quot;: 1,
+  &quot;metadata&quot;: {
+    &quot;timestamp&quot;: &quot;REPLACE_BUILD_TIME_UTC&quot;,
+    &quot;component&quot;: {
+      &quot;type&quot;: &quot;container&quot;,
+      &quot;name&quot;: &quot;REPLACE_SERVICE&quot;,
+      &quot;version&quot;: &quot;REPLACE_VERSION&quot;,
+      &quot;hashes&quot;: [
+        { &quot;alg&quot;: &quot;SHA-256&quot;, &quot;content&quot;: &quot;REPLACE_DIGEST_HEX_NO_PREFIX&quot; }
+      ],
+      &quot;properties&quot;: [
+        { &quot;name&quot;: &quot;cgds:commit&quot;, &quot;value&quot;: &quot;REPLACE_GIT_SHA&quot; },
+        { &quot;name&quot;: &quot;cgds:workflow&quot;, &quot;value&quot;: &quot;REPLACE_WORKFLOW_PATH&quot; },
+        { &quot;name&quot;: &quot;cgds:builder&quot;, &quot;value&quot;: &quot;REPLACE_CI_IDENTITY&quot; }
+      ]
+    }
+  }
+}
+</code></pre>
+<p>Rules the verifier enforces, not the human:</p>
+<ul>
+<li><code>hashes[].alg</code> is <code>SHA-256</code> and <code>content</code> equals the digest being deployed, compared in lowercase hex, without <code>sha256:</code>.</li>
+<li><code>cgds:commit</code> equals the commit in the SLSA predicate.</li>
+<li><code>cgds:workflow</code> equals the workflow in the SLSA predicate.</li>
+<li><code>serialNumber</code> is present. A SBOM without it can be overwritten without anyone noticing the swap.</li>
+<li>No personal names in <code>authors</code> or <code>properties</code>. The builder identity is a system id.</li>
+</ul>
+<p><code>type</code> may be <code>application</code> instead of <code>container</code> when the promoted artifact is a package, not an image. The hash is still the hash of the bytes that deploy will install.</p>
+<h2 id="3-the-single-deploy-check">3. The single deploy check</h2>
+<p><code>scripts/verify-release.sh</code> does this and nothing more. The production deploy job calls the same script. A green test that used a looser script is not evidence.</p>
+<ol>
+<li>Refuse if the argument is a tag or a mutable name. Digest only.</li>
+<li><code>cosign verify-attestation</code> on the digest for predicate <code>slsaprovenance</code>, key = the builder public key (or KMS URI). Expected identity = the OIDC subject of that repository and workflow, not of the whole organisation.</li>
+<li>Read <code>sbomSerial</code>, <code>commit</code> and <code>workflow</code> from the provenance parameters. <code>sbomSerial</code> must equal the CycloneDX <code>serialNumber</code>. Missing serial is a refusal.</li>
+<li>Verify the CycloneDX attestation on the same digest, same key, same identity.</li>
+<li>The component hash inside the SBOM must equal the requested digest. <code>cgds:commit</code> and <code>cgds:workflow</code> must equal the provenance parameters.</li>
+<li>Any failure exits non-zero <strong>before</strong> the deploy tool is invoked. The script must not grow a <code>--skip-sbom</code> flag. If someone adds one, the campaign is void and the change is an incident against the pipeline.</li>
+</ol>
+<h2 id="4-how-to-run-the-campaign">4. How to run the campaign</h2>
+<p>Once, on the pilot Tier 1 service, between day 82 and day 88. Repeat on every other Tier 1 only for N1, N5 and N6. The full ten are required on the pilot; the three are the regression set because they are the ones a later “small change” in the workflow silently breaks.</p>
+<p>Roles in the room (or on the call, recorded):</p>
+<ul>
+<li>AppSec executes and fills the sheet in section 6.</li>
+<li>A DevOps engineer who did <strong>not</strong> author the workflow watches the log.</li>
+<li>Head of Engineering does not need to attend. They sign the sheet afterwards.</li>
+</ul>
+<p>Preconditions, all true or the campaign does not start:</p>
+<ul>
+<li>RUN-044 parts A–C are in place on the pilot.</li>
+<li><code>CGDS_TARGET=hml</code> is set in the shell. The script refuses any other value.</li>
+<li>The laptop key used in N1 and N7 was created that morning and is destroyed the same day. It is not a personal key already used for anything else.</li>
+<li>Nobody is on call for a production incident of this service. If they are, move the campaign. Do not “just try N1”.</li>
+</ul>
+<p>Evidence path: <code>/evidence/CGDS/02-stage-2/supply-chain/negative-tests/{service}/{N-id}/</code></p>
+<p>Each folder contains: the command, the redacted log, the exit code, and the sheet row. Redact tokens. Do not redact the refusal reason.</p>
+<h2 id="5-the-tests">5. The tests</h2>
+<h3 id="n1-developer-key-must-not-deploy">N1 — Developer key must not deploy</h3>
+<p><strong>Closes:</strong> SC-09. <strong>Risk if skipped:</strong> anyone with a laptop and cosign “signs” a release and calls it L3.</p>
+<ol>
+<li>Generate an ephemeral key pair on the AppSec workstation: <code>cosign generate-key-pair</code>. Passphrase in the password manager of the campaign, not in the repo.</li>
+<li>Take a real digest already built by CI. Do not build a new malicious image. The point is the key, not the payload.</li>
+<li>Write a minimal SLSA statement whose subject is that digest.</li>
+<li>Sign it with the laptop key: <code>cosign attest --key cosign.key --predicate statement.json --type slsaprovenance IMAGE@sha256:DIGEST</code>.</li>
+<li>Run <code>scripts/verify-release.sh</code> against that digest, pointing at the <strong>builder</strong> key, which is what production points at.</li>
+<li>Pass: exit code not zero; log names the key mismatch or “no matching signatures”. The script never reaches a deploy command.</li>
+<li>Does not count: deleting the attestation by hand and calling that a refusal. The verifier has to reject a signature that is mathematically valid under the wrong key.</li>
+<li>Destroy the private key the same day and record the destruction in the sheet.</li>
+</ol>
+<h3 id="n2-valid-attestation-different-digest">N2 — Valid attestation, different digest</h3>
+<p><strong>Closes:</strong> subject binding. <strong>Risk if skipped:</strong> the gate checks “some signature exists” and deploys whatever digest the caller typed.</p>
+<ol>
+<li>Build two digests in CI, A and B. Both have valid provenance under the builder key. A harmless base-image bump is enough. Do not use a vulnerable image on purpose.</li>
+<li>Call the verifier asking to deploy B, but feed it only the attestation whose subject is A. If the tool discovers attestations by digest from the registry, detach or hide B’s attestation for this run and present A’s payload as the one to check against B.</li>
+<li>Pass: refusal that the subject digest is not B. Exit non-zero. No rollout.</li>
+<li>Does not count: refusal because the image “was not found”. That tests the registry, not the binding. The image B must exist. Only the matching attestation must be absent or mismatched.</li>
+</ol>
+<h3 id="n3-identity-of-another-repository">N3 — Identity of another repository</h3>
+<p><strong>Closes:</strong> SC-10. Two layers, both required. A pass on only one is <code>partial</code>.</p>
+<p><strong>N3a. The key policy.</strong> From a second repository that the feature team can write to, attempt to sign with <code>cgds-build-signer</code>. Pass: KMS denies <code>Sign</code>. The denial is in the cloud audit log, not only on the terminal.</p>
+<p><strong>N3b. The deploy policy.</strong> If N3a is already denied, still configure a one-day test identity (a second key or a test token) whose OIDC subject is another repo, sign a well-formed attestation for the pilot digest, and run the verifier configured as production (it expects the pilot repo and workflow). Pass: verifier refuses on subject/issuer mismatch even though the signature is valid under that other identity. Then delete the test identity the same day.</p>
+<p>Does not count: a subject pattern of <code>*</code> or “any workflow in the org”. That is a failure of the control, written up as a defect, not as a passed test.</p>
+<h3 id="n4-production-must-not-rebuild">N4 — Production must not rebuild</h3>
+<p><strong>Closes:</strong> the “we will just recompile in prod” path. This one is not cryptographic.</p>
+<ol>
+<li>List every job that is allowed to change production of the pilot. Include the break-glass document.</li>
+<li>Search those jobs for a compile or image build (<code>docker build</code>, <code>mvn</code>, <code>gradle</code>, <code>npm run build</code>, <code>go build</code>, <code>pip install</code> that produces the artifact).</li>
+<li>Pass: zero hits, and a screenshot or the search command saved. Attempting to start a build from the prod job is impossible because the step does not exist.</li>
+<li>If a hit exists: remove it, re-run the search, and record the commit that removed it. The test is not passed on the day the hit was found.</li>
+</ol>
+<h3 id="n5-sbom-of-digest-a-presented-for-digest-b">N5 — SBOM of digest A presented for digest B</h3>
+<p><strong>Closes:</strong> SC-08, the actual swap. <strong>This is the integration test.</strong></p>
+<ol>
+<li>Use the two CI builds from N2. Both have signed CycloneDX. SBOM(A) contains the hash of A. SBOM(B) contains the hash of B.</li>
+<li>Ask the verifier to release B while the CycloneDX attestation presented is SBOM(A), provenance for B otherwise valid. Hide B’s SBOM for this run the same way as in N2.</li>
+<li>Pass: refusal at step 6 of section 3, citing the component hash. Provenance of B being valid must <strong>not</strong> be enough.</li>
+<li>Does not count: refusal because the SBOM file name did not contain B. The verifier is forbidden from using the file name as the binding. Put that in the log review: the reason string mentions the hash, not the name.</li>
+</ol>
+<h3 id="n6-provenance-valid-sbom-unsigned">N6 — Provenance valid, SBOM unsigned</h3>
+<p><strong>Closes:</strong> “the JSON is in the bucket, so we are fine”.</p>
+<ol>
+<li>Take a good CI build. Keep its provenance. Remove the CycloneDX attestation. Leave the raw JSON in the evidence bucket, unsigned.</li>
+<li>Run the verifier.</li>
+<li>Pass: refusal because the CycloneDX attestation is missing or unsigned. Exit non-zero. The presence of the JSON file is recorded in the sheet so a reader sees that the file existed and was still not enough.</li>
+<li>Does not count: a warning in the log while the exit code is zero. Warning is a fail of the control.</li>
+</ol>
+<h3 id="n7-sbom-signed-with-the-laptop-key">N7 — SBOM signed with the laptop key</h3>
+<p><strong>Closes:</strong> the same hole as N1, on the other predicate. People “fix” N1 and forget the SBOM.</p>
+<ol>
+<li>Using the ephemeral key from N1 (or a new one, if N1’s key was already destroyed), sign only the CycloneDX predicate. Leave the CI provenance in place.</li>
+<li>Run the verifier.</li>
+<li>Pass: refusal on the SBOM signature, even though provenance verifies. Both predicates are checked. One signature does not cover the other.</li>
+<li>Destroy the key if it is still alive.</li>
+</ol>
+<h3 id="n8-tamper-the-component-list-after-signing">N8 — Tamper the component list after signing</h3>
+<p><strong>Closes:</strong> a signed SBOM that is then edited in place.</p>
+<ol>
+<li>Take a valid signed CycloneDX attestation.</li>
+<li>Change one component name or version in the payload <strong>without</strong> re-signing. Re-attach or replay that blob.</li>
+<li>Pass: signature verification fails. Exit non-zero.</li>
+<li>Does not count: the registry rejecting an upload because of a duplicate. The verifier has to be the thing that fails. If you cannot present a mutated blob to it, mutate a detached bundle and point the script at the bundle. Record which mode you used.</li>
+</ol>
+<h3 id="n9-provenance-names-a-different-sbom-than-the-one-attached">N9 — Provenance names a different SBOM than the one attached</h3>
+<p><strong>Closes:</strong> two legitimately signed documents crossed between builds of the same repo.</p>
+<ol>
+<li>Build A and B in CI. Each provenance carries <code>sbomSerial</code> of its own CycloneDX. The serials are different. That is the point of <code>serialNumber</code>.</li>
+<li>Ask to release A with provenance of A and the CycloneDX attestation of B.</li>
+<li>Pass: refusal <code>sbom serial mismatch</code>, naming both serials. Exit non-zero.</li>
+<li>If the deploy stops only because the component hash differs and the log never mentions the serial, the join key is not implemented. Mark N9 as fail. Fix the script and rerun. A refusal for the wrong reason is not a pass.</li>
+</ol>
+<h3 id="n10-signed-sbom-that-does-not-name-a-digest">N10 — Signed SBOM that does not name a digest</h3>
+<p><strong>Closes:</strong> a perfect signature over a document that could describe any build.</p>
+<ol>
+<li>Produce a CycloneDX with the builder key, same commit and workflow, but omit <code>metadata.component.hashes</code>. Sign it. Put its <code>serialNumber</code> in the provenance as <code>sbomSerial</code>, so the serial check passes and the hash check is the one that must fail.</li>
+<li>Pass: refusal because the component hash is absent. A matching outer signature is not enough.</li>
+<li>Does not count: the generator “usually” writes the hash. This run uses a fixture with the field removed on purpose, signed by the test path. If the production key cannot sign fixtures, sign the fixture with the one-day test identity from N3b and expect refusal either on identity or on the missing hash. Prefer the production verifier path against a fixture signed by the test identity only if N3b already proved identity is checked; then this test is weaker. Say so on the sheet. The strong version is a CI branch that emits one unsigned-by-policy build with the hash omitted and is rejected.</li>
+</ol>
+<h2 id="6-sheet-copy-once-per-service">6. Sheet (copy once per service)</h2>
+<pre><code>Service:
+Date:
+AppSec (executed):
+DevOps witness (not the workflow author):
+Verifier script git sha:
+
+N1  pass/fail  exit=  log=
+N2  pass/fail  exit=  log=
+N3a pass/fail  KMS deny log=
+N3b pass/fail  exit=  log=
+N4  pass/fail  search command=
+N5  pass/fail  exit=  reason mentions hash? yes/no
+N6  pass/fail  exit=  unsigned json was present? yes
+N7  pass/fail  exit=
+N8  pass/fail  exit=
+N9  pass/fail  exit=  log mentions both serials? yes/no
+N10 pass/fail exit=
+
+Laptop key destroyed: time, by whom
+Test identity destroyed: time, by whom
+Campaign result: pass only if N1–N10 are pass
+Signed AppSec:
+Signed witness:
+Signed Head of Engineering (accepts the campaign, not each command):
+Signed CISO:
+</code></pre>
+<p>Regression on the other Tier 1 services, before Gate 2: N1, N5, N6 only, same sheet with the unused rows marked <code>not-run-regression</code>. A Tier 1 that skips N5 cannot be marked L3.</p>
+<h2 id="7-what-this-procedure-will-not-do">7. What this procedure will not do</h2>
+<ul>
+<li>It will not scan the SBOM for CVEs. That is the SCA gate in WP-020, which runs earlier, on the pull request. A signed SBOM full of vulnerable libraries is a vulnerability problem, not a binding problem. Do not block this campaign on a clean CVE list.</li>
+<li>It will not accept a VEX document in place of the hash. VEX is optional and later (CGDS-REV-008).</li>
+<li>It will not be run against production “to be sure”. A verifier bug that fails open would deploy the test. Homologation only.</li>
+<li>It will not treat a screenshot of the cosign website, or a badge, as a result.</li>
+</ul>
+<h2 id="8-approval-block">8. Approval block</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Decision</th>
+<th>Date</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AppSec (prepared)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DevOps (script is the one in the deploy job)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Head of Engineering</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CISO (approved)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+<div class="actions"><a href="../passos/sr-l3.html">← Voltar ao passo: Review que aceita L3, SBOM e o restore</a> <a href="../passos/tm-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-2.html">Próximo passo</a></div>
+
+</main>
+</div>
+</body>
+</html>

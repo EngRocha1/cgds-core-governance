@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGDS-STD-040</title>
+<link rel="stylesheet" href="../flow.css">
+</head>
+<body>
+<div class="layout">
+<aside><div class="brand">CGDS</div><a href="../../index.html">Visão macro</a><a class="" href="../index.html">Passo a passo</a>
+<p class="g">Partida</p>
+<a class="" href="../passos/su-01.html">01 Reunião de partida do projeto</a>
+<a class="" href="../passos/pb-01.html">02 Primeiro Project Board: autorizar a Onda 1</a>
+<p class="g">Onda 1</p>
+<a class="" href="../passos/dia-02.html">03 Dia 2 — o PM publica o calendário</a>
+<a class="" href="../passos/hl-01.html">04 Primeira revisão semanal</a>
+<a class="" href="../passos/kn-01.html">05 Primeiro quadro da Onda 1</a>
+<a class="" href="../passos/cab-01.html">06 Primeiro CAB: as três classes de mudança</a>
+<a class="" href="../passos/rec-01.html">07 Primeira recertificação de privilegiados</a>
+<a class="" href="../passos/tm-00.html">08 Threat model piloto, para aprender o ritual</a>
+<a class="" href="../passos/gate-1.html">09 Gate da Onda 1</a>
+<p class="g">Onda 2</p>
+<a class="" href="../passos/sp-01.html">10 Primeiro planejamento. O Scrum começa aqui, e só aqui.</a>
+<a class="" href="../passos/tm-01.html">11 Primeiro threat model de demanda real</a>
+<a class="" href="../passos/sr-l3.html">12 Review que aceita L3, SBOM e o restore</a>
+<a class="" href="../passos/gate-2.html">13 Gate da Onda 2</a>
+<p class="g">Onda 3</p>
+<a class="" href="../passos/aud-open.html">14 Abertura da auditoria interna</a>
+<a class="" href="../passos/pb-kpi.html">15 Project Board que recebe a primeira página de KPI</a>
+<a class="" href="../passos/aud-close.html">16 Fechamento da auditoria</a>
+<a class="" href="../passos/gate-3.html">17 Gate final e entrega para a operação</a>
+<p class="g">Texto contínuo</p><a href="../leitor.html">Lista dos documentos</a></aside>
+<main>
+
+<p class="kicker">DOCUMENTO · CGDS-STD-040</p>
+<h1>CGDS-STD-040 — Threat Modelling Procedure (STRIDE for the Core)</h1>
+<p class="note">Campos de controle. Onde o documento não declara o campo, a página diz isso em vez de inventar.</p>
+<div class="grid"><div><b>Document ID</b>CGDS-STD-040</div><div><b>International title</b>Threat Modelling Procedure — STRIDE for Core Banking Flows</div><div><b>Programme</b>CGDS — Core Governance &amp; Delivery System</div><div><b>Version</b>0.9 Draft for Approval</div><div><b>Status</b>Draft for Approval until Stage Gate 1; mandatory from day 46</div><div><b>Classification</b>— não declarado neste documento</div><div><b>Owner (Accountable)</b>Head of Architecture</div><div><b>Author (Responsible)</b>— não declarado neste documento</div><div><b>Approver</b>— não declarado neste documento</div><div><b>PRINCE2 product</b>— não declarado neste documento</div></div>
+<div class="actions"><a href="../passos/tm-00.html">← Voltar ao passo: Threat model piloto, para aprender o ritual</a> <a href="../passos/rec-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-1.html">Próximo passo</a></div>
+<div class="card"><b>Este documento é usado em</b><ul><li><a href="../passos/tm-00.html">Threat model piloto, para aprender o ritual</a></li><li><a href="../passos/sp-01.html">Primeiro planejamento. O Scrum começa aqui, e só aqui.</a></li><li><a href="../passos/tm-01.html">Primeiro threat model de demanda real</a></li></ul></div>
+<article class="card"><h1 id="cgds-std-040-threat-modelling-procedure-stride-for-the-core">CGDS-STD-040 — Threat Modelling Procedure (STRIDE for the Core)</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document ID</td>
+<td>CGDS-STD-040</td>
+</tr>
+<tr>
+<td>International title</td>
+<td>Threat Modelling Procedure — STRIDE for Core Banking Flows</td>
+</tr>
+<tr>
+<td>Programme</td>
+<td>CGDS — Core Governance &amp; Delivery System</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>0.9 Draft for Approval</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Draft for Approval until Stage Gate 1; mandatory from day 46</td>
+</tr>
+<tr>
+<td>Owner (Accountable)</td>
+<td>Head of Architecture</td>
+</tr>
+<tr>
+<td>Co-owner</td>
+<td>CISO (acceptance of residual risk above the team)</td>
+</tr>
+<tr>
+<td>Author</td>
+<td>AppSec + Architecture</td>
+</tr>
+<tr>
+<td>Standards</td>
+<td>OWASP ASVS Level 3; NIST SP 800-218 (PO, PS); ISO/IEC 27001:2022 A.8.26, A.8.27; COBIT BAI02, APO13</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-decision">1. Decision</h2>
+<p>O método é <strong>STRIDE sobre data-flow diagram</strong>, mais uma lista fechada de <strong>abuse cases financeiros</strong>. Não é PASTA, não é ISO 27005 inteiro, não é pentest.</p>
+<p>ISO 27005 (ou a análise de risco da instituição) continua valendo para risco empresarial. Este padrão é o que a demanda faz <strong>antes de codar</strong>. Pentest e DAST verificam depois; não substituem esta conversa.</p>
+<p>Ferramenta obrigatória: o template deste documento, versionado em <code>docs/threat-models/TM-YYYY-NNN.md</code> no repositório de arquitetura. OWASP Threat Dragon é permitido como desenho, desde que o markdown espelhe as ameaças e os tratamentos. Comprar suíte não é precondição.</p>
+<h2 id="2-when-it-is-mandatory">2. When it is mandatory</h2>
+<p>Obrigatório se a mudança cria ou altera fluxo que:</p>
+<ul>
+<li>move, reserva, liquida, estorna ou ajusta valor;</li>
+<li>envia ou recebe mensagem de arranjo de pagamento (PIX ou o arranjo real da instituição);</li>
+<li>emite ou baixa boleto, ou instrução equivalente;</li>
+<li>lê ou grava dado cadastral de cliente, credencial, chave de assinatura ou dado pessoal.</li>
+</ul>
+<p>Não é obrigatório para: texto de tela sem dado, pipeline interna que não toca esses fluxos, teste que não promove, standard change da lista fechada do CAB que explicitamente não altera o fluxo.</p>
+<p>Na dúvida, faz. A dúvida não é atalho.</p>
+<h2 id="3-who-does-it-and-how-long">3. Who does it, and how long</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product Owner</td>
+<td>Diz o que o fluxo pode fazer em negócio e o que seria um prejuízo. Não desenha ameaça técnica sozinho.</td>
+</tr>
+<tr>
+<td>Author (architect of the demand)</td>
+<td>Desenha o DFD e escreve o rascunho. <strong>R</strong></td>
+</tr>
+<tr>
+<td>AppSec</td>
+<td>Completa ameaças, desafia confiança, não deixa tratamento vago. <strong>R</strong></td>
+</tr>
+<tr>
+<td>Head of Architecture</td>
+<td>Aceita o modelo como completo. <strong>A</strong> da técnica</td>
+</tr>
+<tr>
+<td>CISO</td>
+<td>Aceita risco residual alto que não será mitigado agora. Sem essa assinatura, risco alto não segue</td>
+</tr>
+<tr>
+<td>Engineering</td>
+<td>Não participa para “defender o desenho”. Pode esclarecer fato. Implementa o tratamento</td>
+</tr>
+</tbody>
+</table>
+<p>Time-box: <strong>90 minutos</strong> de sessão + o texto fechado em 2 dias úteis. Se não cabe em 90 minutos, o fluxo está grande demais: quebrar a demanda.</p>
+<h2 id="4-steps-aplicar-nesta-ordem-sem-pular">4. Steps (aplicar nesta ordem, sem pular)</h2>
+<ol>
+<li><strong>Nomear o fluxo</strong> em uma frase: quem inicia, o que atravessa, onde o valor ou o dado para.</li>
+<li><strong>DFD de uma página.</strong> Elementos permitidos: entidade externa, processo, depósito de dado, fluxo de dado, fronteira de confiança. Numerar cada fluxo <code>F1</code>, <code>F2</code>. Se não há fronteira de confiança desenhada, o modelo está inválido.</li>
+<li><strong>Marcar ativos:</strong> saldo, mensagem de pagamento, credencial, trilha, dado pessoal, chave.</li>
+<li><strong>Aplicar STRIDE em cada elemento</strong>, não no sistema inteiro. Usar as perguntas da seção 5. Resposta “não se aplica” exige uma linha de porquê.</li>
+<li><strong>Aplicar os abuse cases financeiros</strong> da seção 6. São obrigatórios mesmo que o STRIDE “já tenha coberto”, porque o time esquece integridade de negócio e lembra só de hacker externo.</li>
+<li><strong>Classificar</strong> cada ameaça: alto / médio / baixo, pelo efeito (integridade de saldo e não-repúdio pesam mais que confidencialidade de dado já público).</li>
+<li><strong>Tratar:</strong> mitigar (controle na RFC, com teste), transferir (não é opção para saldo próprio), evitar (tirar a função), ou aceitar (só médio/baixo pelo Head of Architecture; alto só pelo CISO e, se o impacto for de perda material relevante, o Executive).</li>
+<li><strong>Ligar</strong> cada mitigação a um item verificável: teste, regra de pipeline, controle DSS06, ou log. Mitigação “o desenvolvedor vai ter cuidado” é inválida.</li>
+<li><strong>Aceite.</strong> Status <code>accepted</code> antes do primeiro commit que implementa o fluxo. O ID entra no DoR.</li>
+</ol>
+<h2 id="5-stride-questions-usar-estas-nao-uma-lista-generica-de-internet">5. STRIDE questions (usar estas, não uma lista genérica de internet)</h2>
+<table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>International name</th>
+<th>Ask this on a core flow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S</td>
+<td>Spoofing</td>
+<td>Quem garante que a ponta é o serviço, o usuário ou o arranjo, e não um replay de identidade? Token roubado de desenvolvedor chega neste fluxo?</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Tampering</td>
+<td>Onde um campo de valor, conta destino, idempotency key ou status pode ser alterado em trânsito, na fila ou no banco, por alguém que não deveria?</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Repudiation</td>
+<td>Se amanhã disputarem, a trilha mostra quem autorizou, com qual correlação, e essa trilha é apagável por quem operou?</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Information disclosure</td>
+<td>O log, o erro de API, a fila ou o HML com cópia de produção mostram dado pessoal ou saldo além de quem tem papel?</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Denial of service</td>
+<td>Uma rajada ou uma dependência lenta duplica débito, trava saldo ou só degrada? Os dois primeiros são o problema; lentidão sozinha é playbook de incidente.</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Elevation of privilege</td>
+<td>O papel de leitura consegue lançar? O maker consegue aprovar? O pipeline de HML consegue promover? A conta de serviço tem ação de cliente?</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-financial-abuse-cases-obrigatorios">6. Financial abuse cases (obrigatórios)</h2>
+<p>Para cada um: <code>applies</code> / <code>does not apply</code> + uma linha.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Abuse case</th>
+<th>Typical mitigation (adapt, do not copy blindly)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AB-01</td>
+<td>Replay do mesmo pedido de débito</td>
+<td>Chave de idempotência persistida; segundo pedido devolve o mesmo resultado e não lança de novo</td>
+</tr>
+<tr>
+<td>AB-02</td>
+<td>Corrida de dois débitos acima do saldo</td>
+<td>Trava ou condição atômica no saldo; teste concorrente</td>
+</tr>
+<tr>
+<td>AB-03</td>
+<td>Troca do destino depois da autorização</td>
+<td>Destino faz parte do que foi assinado ou autorizado; mudança gera nova autorização</td>
+</tr>
+<tr>
+<td>AB-04</td>
+<td>Estorno em duplicidade</td>
+<td>Estorno idempotente e ligado ao lançamento original</td>
+</tr>
+<tr>
+<td>AB-05</td>
+<td>Ajuste manual sem segundo pessoa</td>
+<td>Maker-checker (DSS06)</td>
+</tr>
+<tr>
+<td>AB-06</td>
+<td>Operador apaga o log do próprio ajuste</td>
+<td>Trilha em armazenamento que o papel operacional não apaga</td>
+</tr>
+<tr>
+<td>AB-07</td>
+<td>Mensagem de pagamento reprocessada pela fila</td>
+<td>Consumidor idempotente; poison message não reentra em loop infinito</td>
+</tr>
+<tr>
+<td>AB-08</td>
+<td>HML com dado real de cliente</td>
+<td>Mascaramento ou proibição; ISO A.8.33 e LGPD, minimização</td>
+</tr>
+<tr>
+<td>AB-09</td>
+<td>Credencial de CI usada como se fosse cliente</td>
+<td>Identidade do pipeline sem papel de negócio</td>
+</tr>
+<tr>
+<td>AB-10</td>
+<td>Falha no meio deixa um lado liquidado e o outro não, sem alarme</td>
+<td>Estado explícito + conciliação que quebra visível no mesmo dia útil</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-template-copiar-para-cada-tm">7. Template (copiar para cada TM)</h2>
+<pre><code># TM-YYYY-NNN — {flow name}
+Status: draft | accepted | superseded
+RFC: RFC-____
+Services / CI-IDs:
+Author:
+AppSec:
+Date of session:
+
+## 1. Flow in one sentence
+
+## 2. Data-flow (trust boundaries)
+F1: ...
+Assets: ...
+
+## 3. STRIDE
+| Element | S | T | R | I | D | E | Notes |
+
+## 4. Abuse cases
+| ID | Applies? | How | Treatment | Test or control |
+
+## 5. Threats retained
+| ID | Threat | Level | Treatment | Owner | Evidence that it exists |
+
+## 6. Residual risk accepted
+None. / {text, approver, review date}
+
+## 7. Acceptance
+Architecture: accepted / returned — name, date
+AppSec: accepted / returned — name, date
+CISO (only if high residual): name, date
+</code></pre>
+<h2 id="8-worked-example-example-not-an-approved-model-of-any-real-system">8. Worked example (EXAMPLE — not an approved model of any real system)</h2>
+<p><strong>TM-EXAMPLE-PIX-OUT</strong> — débito interno seguido de mensagem de pagamento para fora.</p>
+<p>Fluxo: canal autenticado chama o core; o core reserva saldo; um conector envia a mensagem; o retorno liquida ou desfaz a reserva.</p>
+<p>Confianças: canal ↛ core; core ↛ banco; core ↛ conector; conector ↛ arranjo. Quatro fronteiras. Se o desenho tiver uma caixa só, está errado.</p>
+<p>Ameaças que este exemplo <strong>não deixa passar</strong>:</p>
+<ul>
+<li>AB-01 no <code>F</code> de débito e de novo no conector (os dois lados idempotentes; senão o retry do conector paga duas vezes).</li>
+<li>AB-02 na reserva, não “na tela”.</li>
+<li>R no log de liquidação, com correlação igual à da mensagem.</li>
+<li>E: papel de suporte enxerga status, não reenvia mensagem.</li>
+<li>Segredo de assinatura da mensagem não está no repositório e não está no log.</li>
+</ul>
+<p>Tratamento de exemplo para AB-01: coluna de idempotência única no comando de débito; teste automatizado de reenvio; o conector persiste o ID da mensagem externa antes de retry. Isso entra na RFC como critério de teste, não como desejo.</p>
+<p>Este exemplo não se assina. Ele existe para o piloto não partir do zero.</p>
+<h2 id="9-definition-of-done">9. Definition of Done</h2>
+<ul>
+<li>DFD com fronteira.</li>
+<li>STRIDE por elemento.</li>
+<li>Dez abuse cases respondidos.</li>
+<li>Toda ameaça alta mitigada ou aceita por quem este padrão manda.</li>
+<li>ID no card e na RFC.</li>
+<li>Status <code>accepted</code> datado antes do código de implementação.</li>
+</ul>
+<h2 id="10-what-auditors-should-be-able-to-sample">10. What auditors should be able to sample</h2>
+<p>Uma demanda Tier 1 do trimestre: data do <code>accepted</code> anterior à data do primeiro commit de implementação (o spike descartável não conta). Se a data for posterior, o DoR falhou, e o achado é de processo, não “documentação incompleta”.</p>
+<h2 id="11-approval-block">11. Approval block</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Decision</th>
+<th>Date</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Head of Architecture (owner)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CISO</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Product Owner (concurred: DoR will require the ID)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Head of Engineering (concurred: team will not start without it)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Executive</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></article>
+<div class="actions"><a href="../passos/tm-00.html">← Voltar ao passo: Threat model piloto, para aprender o ritual</a> <a href="../passos/rec-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-1.html">Próximo passo</a></div>
+
+</main>
+</div>
+</body>
+</html>
