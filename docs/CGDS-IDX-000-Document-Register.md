@@ -49,6 +49,7 @@ Isto **não** é tese, TCC nem relatório ABNT. São *management products* (PRIN
 | CGDS-TST-045 | SLSA Negative Tests and SBOM Binding | AppSec executa; DevOps testemunha | Piloto nos dias 82–88. Regressão N1/N5/N6 nos outros Tier 1 antes do Gate 2 |
 | CGDS-EXE-070 | Team Execution Cards | Cada equipe, só a sua seção | Do dia 1 ao dia 150. É o “o que eu faço na segunda”. |
 | CGDS-REV-008 | Critical Revision — what entered and what was rejected | Project Board, uma leitura | Junto com o Brief. Não é work package. |
+| CGDS-GLS-080 | Acronym Dictionary | Qualquer leitor do pacote, antes de aplicar | Consulta. Não é evidência de controle. |
 | CGDS-REG-042 | Crosswalk COBIT 2019 × ISO/IEC 27001:2022 × CMN 4.893 | Compliance (dono), todos consultados | v0.1 no dia 20; v1.0 no Stage Gate 3 |
 | CGDS-MIN-050 | Meeting System — Agendas and Minutes | PM (cadência de projeto), SM (Scrum), CAB Chair, Incident Manager | Conforme calendário |
 | CGDS-FRM-060 | Approval and Signature Pack | Todos os aprovadores | Cada artefato controlado |
