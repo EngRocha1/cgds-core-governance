@@ -56,10 +56,15 @@
 <section class="card"><h2>Próximos passos, já com o documento</h2><ol><li>A regra SLSA — <a href="../paginas/CGDS-STD-041-SLSA-Supply-Chain.html">CGDS-STD-041</a></li><li>O que o DevOps executa — <a href="../paginas/CGDS-RUN-044-SLSA-L3-Runbook.html">CGDS-RUN-044</a></li><li>Os dez testes e o vínculo do SBOM — <a href="../paginas/CGDS-TST-045-SLSA-Negative-Tests-and-SBOM.html">CGDS-TST-045</a></li><li>Os riscos que tinham de estar tratados no dia 74 — <a href="../paginas/CGDS-RSK-043-Supply-Chain-Risks.html">CGDS-RSK-043</a></li><li>O pedaço de continuidade do work package — <a href="../paginas/CGDS-WP-020-Stage-2-Work-Package.html">CGDS-WP-020</a></li></ol>
 <p class="note">Próxima parada: Project Board — Stage Gate 2</p></section>
 <section class="card"><h2>Documentos deste passo</h2><a class="docrow" href="../paginas/CGDS-STD-041-SLSA-Supply-Chain.html"><span class="badge">v</span><span><b class="id">CGDS-STD-041</b><br><span class="meta">CGDS-STD-041 — Software Supply-Chain Standard (SLSA)</span></span><span class="chev">0.9 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-RUN-044-SLSA-L3-Runbook.html"><span class="badge">v</span><span><b class="id">CGDS-RUN-044</b><br><span class="meta">CGDS-RUN-044 — SLSA Build L3 Runbook and Dependency Proxy</span></span><span class="chev">1.0 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-TST-045-SLSA-Negative-Tests-and-SBOM.html"><span class="badge">v</span><span><b class="id">CGDS-TST-045</b><br><span class="meta">CGDS-TST-045 — SLSA Negative Tests and SBOM Binding</span></span><span class="chev">1.0 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-RSK-043-Supply-Chain-Risks.html"><span class="badge">v</span><span><b class="id">CGDS-RSK-043</b><br><span class="meta">CGDS-RSK-043 — Supply-Chain Risk Analysis</span></span><span class="chev">1.0 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-WP-020-Stage-2-Work-Package.html"><span class="badge">v</span><span><b class="id">CGDS-WP-020</b><br><span class="meta">CGDS-WP-020 — Stage 2 Work Package: Controlled Build and Resilience</span></span><span class="chev">— →</span></a><a class="docrow" href="../paginas/CGDS-MIN-050-Meeting-System.html"><span class="badge">v</span><span><b class="id">CGDS-MIN-050</b><br><span class="meta">CGDS-MIN-050 — Meeting System: Agendas and Minutes</span></span><span class="chev">0.9 Draft for Approval →</span></a></section>
+<section class="card"><h2>Nota desta reunião</h2>
+<p class="note">Sala, nomes e o que ficou combinado. Fica neste navegador. A ata assinada continua sendo o registro.</p>
+<textarea class="inst" id="localnote" rows="4" placeholder="Presentes com nome, sala, decisão em uma frase."></textarea>
+</section>
 <div class="actions">
   <a href="tm-01.html">← Primeiro threat model de demanda real</a>
   <button type="button" id="done" onclick="mark()">Marcar passo como feito</button>
   <a class="primary" href="../paginas/CGDS-MIN-050-Meeting-System.html#6-scrum-events-what-the-minute-must-contain">Abrir a ata padrão</a>
+  <button type="button" onclick="window.print()">Imprimir / PDF</button>
   <a class="primary" href="gate-2.html">Gate da Onda 2 →</a>
 </div>
 <p class="done" id="state"></p>
@@ -75,6 +80,12 @@ function paint() {
   document.getElementById("state").textContent = on ? "Guardado neste navegador. Não substitui a ata assinada." : "";
 }
 paint();
+const note = document.getElementById("localnote");
+const NKEY = "cgds-step-" + ID;
+if (note) {
+  note.value = localStorage.getItem(NKEY) || "";
+  note.addEventListener("input", () => localStorage.setItem(NKEY, note.value));
+}
 </script>
 
 </main>

@@ -56,10 +56,15 @@
 <section class="card"><h2>Próximos passos, já com o documento</h2><ol><li>Conferir o plano que o PM vai executar — <a href="../paginas/CGDS-PLN-005-Stage-Roadmap.html">CGDS-PLN-005</a></li><li>Abrir o registro de documentos e a pasta de evidência no dia 2 — <a href="../paginas/CGDS-IDX-000-Document-Register.html">CGDS-IDX-000</a></li><li>Cada pessoa lê só o próprio cartão — <a href="../paginas/CGDS-EXE-070-Team-Execution-Cards.html">CGDS-EXE-070</a></li><li>Publicar no calendário as reuniões que se repetem — <a href="../paginas/CGDS-MIN-050-Meeting-System.html">CGDS-MIN-050</a></li></ol>
 <p class="note">Próxima parada: Publish the meeting calendar</p></section>
 <section class="card"><h2>Documentos deste passo</h2><a class="docrow" href="../paginas/CGDS-CHR-002-Programme-Brief.html"><span class="badge">v</span><span><b class="id">CGDS-CHR-002</b><br><span class="meta">CGDS-CHR-002 — Programme Brief</span></span><span class="chev">0.9 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-PLN-005-Stage-Roadmap.html"><span class="badge">v</span><span><b class="id">CGDS-PLN-005</b><br><span class="meta">CGDS-PLN-005 — Stage Roadmap, Tolerances and Team Swimlanes</span></span><span class="chev">0.9 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-IDX-000-Document-Register.html"><span class="badge">v</span><span><b class="id">CGDS-IDX-000</b><br><span class="meta">CGDS-IDX-000 — Document Register and How to Apply</span></span><span class="chev">0.9 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-EXE-070-Team-Execution-Cards.html"><span class="badge">v</span><span><b class="id">CGDS-EXE-070</b><br><span class="meta">CGDS-EXE-070 — Team Execution Cards</span></span><span class="chev">1.0 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-MIN-050-Meeting-System.html"><span class="badge">v</span><span><b class="id">CGDS-MIN-050</b><br><span class="meta">CGDS-MIN-050 — Meeting System: Agendas and Minutes</span></span><span class="chev">0.9 Draft for Approval →</span></a></section>
+<section class="card"><h2>Nota desta reunião</h2>
+<p class="note">Sala, nomes e o que ficou combinado. Fica neste navegador. A ata assinada continua sendo o registro.</p>
+<textarea class="inst" id="localnote" rows="4" placeholder="Presentes com nome, sala, decisão em uma frase."></textarea>
+</section>
 <div class="actions">
   <a href="su-01.html">← Reunião de partida do projeto</a>
   <button type="button" id="done" onclick="mark()">Marcar passo como feito</button>
   <a class="primary" href="../paginas/CGDS-MIN-050-Meeting-System.html#4-project-board-agenda-and-default-minute">Abrir a ata padrão</a>
+  <button type="button" onclick="window.print()">Imprimir / PDF</button>
   <a class="primary" href="dia-02.html">Dia 2 — o PM publica o calendário →</a>
 </div>
 <p class="done" id="state"></p>
@@ -75,6 +80,12 @@ function paint() {
   document.getElementById("state").textContent = on ? "Guardado neste navegador. Não substitui a ata assinada." : "";
 }
 paint();
+const note = document.getElementById("localnote");
+const NKEY = "cgds-step-" + ID;
+if (note) {
+  note.value = localStorage.getItem(NKEY) || "";
+  note.addEventListener("input", () => localStorage.setItem(NKEY, note.value));
+}
 </script>
 
 </main>

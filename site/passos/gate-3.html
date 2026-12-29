@@ -56,10 +56,15 @@
 <section class="card"><h2>Próximos passos, já com o documento</h2><ol><li>Os critérios do encerramento — <a href="../paginas/CGDS-WP-030-Stage-3-Work-Package.html">CGDS-WP-030</a></li><li>O Form B da última vez — <a href="../paginas/CGDS-FRM-060-Signature-Pack.html">CGDS-FRM-060</a></li><li>O calendário que continua sem o programa — <a href="../paginas/CGDS-MIN-050-Meeting-System.html">CGDS-MIN-050</a></li></ol>
 <p class="note">Próxima parada: nenhuma. O programa encerra e o comitê permanece.</p></section>
 <section class="card"><h2>Documentos deste passo</h2><a class="docrow" href="../paginas/CGDS-WP-030-Stage-3-Work-Package.html"><span class="badge">v</span><span><b class="id">CGDS-WP-030</b><br><span class="meta">CGDS-WP-030 — Stage 3 Work Package: Assurance and Handover to BAU</span></span><span class="chev">— →</span></a><a class="docrow" href="../paginas/CGDS-FRM-060-Signature-Pack.html"><span class="badge">v</span><span><b class="id">CGDS-FRM-060</b><br><span class="meta">CGDS-FRM-060 — Approval and Signature Pack</span></span><span class="chev">0.9 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-MIN-050-Meeting-System.html"><span class="badge">v</span><span><b class="id">CGDS-MIN-050</b><br><span class="meta">CGDS-MIN-050 — Meeting System: Agendas and Minutes</span></span><span class="chev">0.9 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-REG-042-Crosswalk.html"><span class="badge">v</span><span><b class="id">CGDS-REG-042</b><br><span class="meta">CGDS-REG-042 — Crosswalk: COBIT 2019 × ISO/IEC 27001:2022 × CMN 4.893</span></span><span class="chev">0.1 Draft (seed in Stage 1); freeze as 1.0 in Stage 3 →</span></a><a class="docrow" href="../paginas/CGDS-IDX-000-Document-Register.html"><span class="badge">v</span><span><b class="id">CGDS-IDX-000</b><br><span class="meta">CGDS-IDX-000 — Document Register and How to Apply</span></span><span class="chev">0.9 Draft for Approval →</span></a></section>
+<section class="card"><h2>Nota desta reunião</h2>
+<p class="note">Sala, nomes e o que ficou combinado. Fica neste navegador. A ata assinada continua sendo o registro.</p>
+<textarea class="inst" id="localnote" rows="4" placeholder="Presentes com nome, sala, decisão em uma frase."></textarea>
+</section>
 <div class="actions">
   <a href="aud-close.html">← Fechamento da auditoria</a>
   <button type="button" id="done" onclick="mark()">Marcar passo como feito</button>
   <a class="primary" href="../paginas/CGDS-MIN-050-Meeting-System.html#4-project-board-agenda-and-default-minute">Abrir a ata padrão</a>
+  <button type="button" onclick="window.print()">Imprimir / PDF</button>
   <a class="primary" href="../index.html">Fim do fluxo</a>
 </div>
 <p class="done" id="state"></p>
@@ -75,6 +80,12 @@ function paint() {
   document.getElementById("state").textContent = on ? "Guardado neste navegador. Não substitui a ata assinada." : "";
 }
 paint();
+const note = document.getElementById("localnote");
+const NKEY = "cgds-step-" + ID;
+if (note) {
+  note.value = localStorage.getItem(NKEY) || "";
+  note.addEventListener("input", () => localStorage.setItem(NKEY, note.value));
+}
 </script>
 
 </main>

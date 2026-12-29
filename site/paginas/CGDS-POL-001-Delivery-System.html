@@ -38,9 +38,14 @@
 <h1>CGDS-POL-001 — Delivery System and Tailoring Decision</h1>
 <p class="note">Ficha de controle no padrão PRINCE2. Campo não declarado no original aparece como lacuna, não como dado inventado.</p>
 <section class="sheet"><div class="grid"><div><b>Document ID</b>CGDS-POL-001</div><div><b>International title</b>Delivery System and Tailoring Decision</div><div><b>Programme</b>CGDS — Core Governance &amp; Delivery System</div><div><b>Version</b>0.9 Draft for Approval</div><div><b>Status</b>Draft for Approval</div><div><b>Classification</b>Internal — Controlled</div><div><b>Owner (Accountable)</b>Executive (Project Board)</div><div><b>Author (Responsible)</b>Project Manager</div><div><b>Approver</b>— não declarado neste documento</div><div><b>PRINCE2 product</b>— não declarado neste documento</div></div></section>
-<div class="actions"><a href="../passos/su-01.html">← Voltar ao passo: Reunião de partida do projeto</a> <a class="primary" href="../passos/pb-01.html">Próximo passo</a></div>
+<div class="actions no-print"><a href="../passos/su-01.html">← Voltar ao passo: Reunião de partida do projeto</a> <a class="primary" href="../passos/pb-01.html">Próximo passo</a>
+  <button type="button" id="edit">Editar cópia de trabalho</button>
+  <button type="button" id="restore">Restaurar texto</button>
+  <button type="button" class="primary" onclick="window.print()">Imprimir / PDF</button>
+</div>
+<p class="banner" id="banner" hidden>Cópia de trabalho neste navegador. O arquivo do repositório não muda. Isto não é assinatura.</p>
 <section class="card"><h2>Usado nestes passos</h2><ul><li><a href="../passos/su-01.html">Reunião de partida do projeto</a></li></ul></section>
-<article class="card"><h1 id="cgds-pol-001-delivery-system-and-tailoring-decision">CGDS-POL-001 — Delivery System and Tailoring Decision</h1>
+<article class="card" id="docbody"><h1 id="cgds-pol-001-delivery-system-and-tailoring-decision">CGDS-POL-001 — Delivery System and Tailoring Decision</h1>
 <table>
 <thead>
 <tr>
@@ -422,7 +427,22 @@
 </tr>
 </tbody>
 </table></article>
-<div class="actions"><a href="../passos/su-01.html">← Voltar ao passo: Reunião de partida do projeto</a> <a class="primary" href="../passos/pb-01.html">Próximo passo</a></div>
+<div class="actions no-print"><a href="../passos/su-01.html">← Voltar ao passo: Reunião de partida do projeto</a> <a class="primary" href="../passos/pb-01.html">Próximo passo</a>
+  <button type="button" onclick="window.print()">Imprimir / PDF</button>
+</div>
+<script>
+const KEY = "cgds-doc-CGDS-POL-001";
+const art = document.getElementById("docbody");
+const saved = localStorage.getItem(KEY);
+if (saved) { art.innerHTML = saved; document.getElementById("banner").hidden = false; }
+document.getElementById("edit").onclick = () => {
+  const on = art.contentEditable !== "true";
+  art.contentEditable = on ? "true" : "false";
+  document.getElementById("edit").textContent = on ? "Concluir edição" : "Editar cópia de trabalho";
+  if (!on) { localStorage.setItem(KEY, art.innerHTML); document.getElementById("banner").hidden = false; }
+};
+document.getElementById("restore").onclick = () => { localStorage.removeItem(KEY); location.reload(); };
+</script>
 
 </main>
 </div>

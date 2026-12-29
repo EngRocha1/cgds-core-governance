@@ -38,9 +38,14 @@
 <h1>CGDS-WP-020 — Stage 2 Work Package: Controlled Build and Resilience</h1>
 <p class="note">Ficha de controle no padrão PRINCE2. Campo não declarado no original aparece como lacuna, não como dado inventado.</p>
 <section class="sheet"><div class="grid"><div><b>Document ID</b>CGDS-WP-020</div><div><b>International title</b>Stage 2 Work Package — Controlled Build and Resilience</div><div><b>Programme</b>— não declarado neste documento</div><div><b>Version</b>— não declarado neste documento</div><div><b>Status</b>— não declarado neste documento</div><div><b>Classification</b>— não declarado neste documento</div><div><b>Owner (Accountable)</b>— não declarado neste documento</div><div><b>Author (Responsible)</b>— não declarado neste documento</div><div><b>Approver</b>— não declarado neste documento</div><div><b>PRINCE2 product</b>— não declarado neste documento</div></div></section>
-<div class="actions"><a href="../passos/sp-01.html">← Voltar ao passo: Primeiro planejamento. O Scrum começa aqui, e só aqui.</a> <a href="../passos/gate-1.html">Passo anterior</a> <a class="primary" href="../passos/tm-01.html">Próximo passo</a></div>
+<div class="actions no-print"><a href="../passos/sp-01.html">← Voltar ao passo: Primeiro planejamento. O Scrum começa aqui, e só aqui.</a> <a href="../passos/gate-1.html">Passo anterior</a> <a class="primary" href="../passos/tm-01.html">Próximo passo</a>
+  <button type="button" id="edit">Editar cópia de trabalho</button>
+  <button type="button" id="restore">Restaurar texto</button>
+  <button type="button" class="primary" onclick="window.print()">Imprimir / PDF</button>
+</div>
+<p class="banner" id="banner" hidden>Cópia de trabalho neste navegador. O arquivo do repositório não muda. Isto não é assinatura.</p>
 <section class="card"><h2>Usado nestes passos</h2><ul><li><a href="../passos/sp-01.html">Primeiro planejamento. O Scrum começa aqui, e só aqui.</a></li><li><a href="../passos/tm-01.html">Primeiro threat model de demanda real</a></li><li><a href="../passos/sr-l3.html">Review que aceita L3, SBOM e o restore</a></li><li><a href="../passos/gate-2.html">Gate da Onda 2</a></li></ul></section>
-<article class="card"><h1 id="cgds-wp-020-stage-2-work-package-controlled-build-and-resilience">CGDS-WP-020 — Stage 2 Work Package: Controlled Build and Resilience</h1>
+<article class="card" id="docbody"><h1 id="cgds-wp-020-stage-2-work-package-controlled-build-and-resilience">CGDS-WP-020 — Stage 2 Work Package: Controlled Build and Resilience</h1>
 <table>
 <thead>
 <tr>
@@ -475,7 +480,22 @@ Modelo de ata: CGDS-MIN-050.</p>
 </tr>
 </tbody>
 </table></article>
-<div class="actions"><a href="../passos/sp-01.html">← Voltar ao passo: Primeiro planejamento. O Scrum começa aqui, e só aqui.</a> <a href="../passos/gate-1.html">Passo anterior</a> <a class="primary" href="../passos/tm-01.html">Próximo passo</a></div>
+<div class="actions no-print"><a href="../passos/sp-01.html">← Voltar ao passo: Primeiro planejamento. O Scrum começa aqui, e só aqui.</a> <a href="../passos/gate-1.html">Passo anterior</a> <a class="primary" href="../passos/tm-01.html">Próximo passo</a>
+  <button type="button" onclick="window.print()">Imprimir / PDF</button>
+</div>
+<script>
+const KEY = "cgds-doc-CGDS-WP-020";
+const art = document.getElementById("docbody");
+const saved = localStorage.getItem(KEY);
+if (saved) { art.innerHTML = saved; document.getElementById("banner").hidden = false; }
+document.getElementById("edit").onclick = () => {
+  const on = art.contentEditable !== "true";
+  art.contentEditable = on ? "true" : "false";
+  document.getElementById("edit").textContent = on ? "Concluir edição" : "Editar cópia de trabalho";
+  if (!on) { localStorage.setItem(KEY, art.innerHTML); document.getElementById("banner").hidden = false; }
+};
+document.getElementById("restore").onclick = () => { localStorage.removeItem(KEY); location.reload(); };
+</script>
 
 </main>
 </div>

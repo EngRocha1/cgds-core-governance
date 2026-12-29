@@ -38,9 +38,14 @@
 <h1>CGDS-STD-040 — Threat Modelling Procedure (STRIDE for the Core)</h1>
 <p class="note">Ficha de controle no padrão PRINCE2. Campo não declarado no original aparece como lacuna, não como dado inventado.</p>
 <section class="sheet"><div class="grid"><div><b>Document ID</b>CGDS-STD-040</div><div><b>International title</b>Threat Modelling Procedure — STRIDE for Core Banking Flows</div><div><b>Programme</b>CGDS — Core Governance &amp; Delivery System</div><div><b>Version</b>0.9 Draft for Approval</div><div><b>Status</b>Draft for Approval until Stage Gate 1; mandatory from day 46</div><div><b>Classification</b>— não declarado neste documento</div><div><b>Owner (Accountable)</b>Head of Architecture</div><div><b>Author (Responsible)</b>— não declarado neste documento</div><div><b>Approver</b>— não declarado neste documento</div><div><b>PRINCE2 product</b>— não declarado neste documento</div></div></section>
-<div class="actions"><a href="../passos/tm-00.html">← Voltar ao passo: Threat model piloto, para aprender o ritual</a> <a href="../passos/rec-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-1.html">Próximo passo</a></div>
+<div class="actions no-print"><a href="../passos/tm-00.html">← Voltar ao passo: Threat model piloto, para aprender o ritual</a> <a href="../passos/rec-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-1.html">Próximo passo</a>
+  <button type="button" id="edit">Editar cópia de trabalho</button>
+  <button type="button" id="restore">Restaurar texto</button>
+  <button type="button" class="primary" onclick="window.print()">Imprimir / PDF</button>
+</div>
+<p class="banner" id="banner" hidden>Cópia de trabalho neste navegador. O arquivo do repositório não muda. Isto não é assinatura.</p>
 <section class="card"><h2>Usado nestes passos</h2><ul><li><a href="../passos/tm-00.html">Threat model piloto, para aprender o ritual</a></li><li><a href="../passos/sp-01.html">Primeiro planejamento. O Scrum começa aqui, e só aqui.</a></li><li><a href="../passos/tm-01.html">Primeiro threat model de demanda real</a></li></ul></section>
-<article class="card"><h1 id="cgds-std-040-threat-modelling-procedure-stride-for-the-core">CGDS-STD-040 — Threat Modelling Procedure (STRIDE for the Core)</h1>
+<article class="card" id="docbody"><h1 id="cgds-std-040-threat-modelling-procedure-stride-for-the-core">CGDS-STD-040 — Threat Modelling Procedure (STRIDE for the Core)</h1>
 <table>
 <thead>
 <tr>
@@ -360,7 +365,22 @@ CISO (only if high residual): name, date
 </tr>
 </tbody>
 </table></article>
-<div class="actions"><a href="../passos/tm-00.html">← Voltar ao passo: Threat model piloto, para aprender o ritual</a> <a href="../passos/rec-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-1.html">Próximo passo</a></div>
+<div class="actions no-print"><a href="../passos/tm-00.html">← Voltar ao passo: Threat model piloto, para aprender o ritual</a> <a href="../passos/rec-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-1.html">Próximo passo</a>
+  <button type="button" onclick="window.print()">Imprimir / PDF</button>
+</div>
+<script>
+const KEY = "cgds-doc-CGDS-STD-040";
+const art = document.getElementById("docbody");
+const saved = localStorage.getItem(KEY);
+if (saved) { art.innerHTML = saved; document.getElementById("banner").hidden = false; }
+document.getElementById("edit").onclick = () => {
+  const on = art.contentEditable !== "true";
+  art.contentEditable = on ? "true" : "false";
+  document.getElementById("edit").textContent = on ? "Concluir edição" : "Editar cópia de trabalho";
+  if (!on) { localStorage.setItem(KEY, art.innerHTML); document.getElementById("banner").hidden = false; }
+};
+document.getElementById("restore").onclick = () => { localStorage.removeItem(KEY); location.reload(); };
+</script>
 
 </main>
 </div>

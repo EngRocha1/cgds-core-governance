@@ -56,10 +56,15 @@
 <section class="card"><h2>Próximos passos, já com o documento</h2><ol><li>Assinar o método — <a href="../paginas/CGDS-POL-001-Delivery-System.html">CGDS-POL-001</a></li><li>Ler o que ficou de fora — <a href="../paginas/CGDS-REV-008-Critical-Revision.html">CGDS-REV-008</a></li><li>Assinar o brief, que é o documento que autoriza o projeto — <a href="../paginas/CGDS-CHR-002-Programme-Brief.html">CGDS-CHR-002</a></li><li>Assinar as nomeações — <a href="../paginas/CGDS-ROL-003-Role-Charters.html">CGDS-ROL-003</a></li><li>Usar o Form A. Não inventar frase de aprovação — <a href="../paginas/CGDS-FRM-060-Signature-Pack.html">CGDS-FRM-060</a></li><li>Se uma sigla travar a sala, abrir o dicionário e voltar — <a href="../paginas/CGDS-GLS-080-Acronym-Dictionary.html">CGDS-GLS-080</a></li></ol>
 <p class="note">Próxima parada: Project Board 1 — Authorize Stage 1</p></section>
 <section class="card"><h2>Documentos deste passo</h2><a class="docrow" href="../paginas/CGDS-POL-001-Delivery-System.html"><span class="badge">v</span><span><b class="id">CGDS-POL-001</b><br><span class="meta">CGDS-POL-001 — Delivery System and Tailoring Decision</span></span><span class="chev">0.9 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-REV-008-Critical-Revision.html"><span class="badge">v</span><span><b class="id">CGDS-REV-008</b><br><span class="meta">CGDS-REV-008 — Critical Revision: What Entered, What Left, What Is Next</span></span><span class="chev">1.0 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-CHR-002-Programme-Brief.html"><span class="badge">v</span><span><b class="id">CGDS-CHR-002</b><br><span class="meta">CGDS-CHR-002 — Programme Brief</span></span><span class="chev">0.9 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-ROL-003-Role-Charters.html"><span class="badge">v</span><span><b class="id">CGDS-ROL-003</b><br><span class="meta">CGDS-ROL-003 — Role Charters: Project Manager, Product Owner, Scrum Master</span></span><span class="chev">0.9 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-FRM-060-Signature-Pack.html"><span class="badge">v</span><span><b class="id">CGDS-FRM-060</b><br><span class="meta">CGDS-FRM-060 — Approval and Signature Pack</span></span><span class="chev">0.9 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-MIN-050-Meeting-System.html"><span class="badge">v</span><span><b class="id">CGDS-MIN-050</b><br><span class="meta">CGDS-MIN-050 — Meeting System: Agendas and Minutes</span></span><span class="chev">0.9 Draft for Approval →</span></a></section>
+<section class="card"><h2>Nota desta reunião</h2>
+<p class="note">Sala, nomes e o que ficou combinado. Fica neste navegador. A ata assinada continua sendo o registro.</p>
+<textarea class="inst" id="localnote" rows="4" placeholder="Presentes com nome, sala, decisão em uma frase."></textarea>
+</section>
 <div class="actions">
   <a href="../index.html">← Fluxo</a>
   <button type="button" id="done" onclick="mark()">Marcar passo como feito</button>
   <a class="primary" href="../paginas/CGDS-MIN-050-Meeting-System.html#3-starting-up-meeting-the-project-is-born-here">Abrir a ata padrão</a>
+  <button type="button" onclick="window.print()">Imprimir / PDF</button>
   <a class="primary" href="pb-01.html">Primeiro Project Board: autorizar a Onda 1 →</a>
 </div>
 <p class="done" id="state"></p>
@@ -75,6 +80,12 @@ function paint() {
   document.getElementById("state").textContent = on ? "Guardado neste navegador. Não substitui a ata assinada." : "";
 }
 paint();
+const note = document.getElementById("localnote");
+const NKEY = "cgds-step-" + ID;
+if (note) {
+  note.value = localStorage.getItem(NKEY) || "";
+  note.addEventListener("input", () => localStorage.setItem(NKEY, note.value));
+}
 </script>
 
 </main>

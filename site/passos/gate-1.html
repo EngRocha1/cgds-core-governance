@@ -56,10 +56,15 @@
 <section class="card"><h2>Próximos passos, já com o documento</h2><ol><li>Os critérios que serão lidos na sala — <a href="../paginas/CGDS-WP-010-Stage-1-Work-Package.html">CGDS-WP-010</a></li><li>O Form B, que é a frase da decisão — <a href="../paginas/CGDS-FRM-060-Signature-Pack.html">CGDS-FRM-060</a></li><li>O crosswalk v0.1, com not in place onde não houver arquivo — <a href="../paginas/CGDS-REG-042-Crosswalk.html">CGDS-REG-042</a></li></ol>
 <p class="note">Próxima parada: Sprint Planning 1</p></section>
 <section class="card"><h2>Documentos deste passo</h2><a class="docrow" href="../paginas/CGDS-WP-010-Stage-1-Work-Package.html"><span class="badge">v</span><span><b class="id">CGDS-WP-010</b><br><span class="meta">CGDS-WP-010 — Stage 1 Work Package: Regulatory Foundation</span></span><span class="chev">0.9 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-FRM-060-Signature-Pack.html"><span class="badge">v</span><span><b class="id">CGDS-FRM-060</b><br><span class="meta">CGDS-FRM-060 — Approval and Signature Pack</span></span><span class="chev">0.9 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-REG-042-Crosswalk.html"><span class="badge">v</span><span><b class="id">CGDS-REG-042</b><br><span class="meta">CGDS-REG-042 — Crosswalk: COBIT 2019 × ISO/IEC 27001:2022 × CMN 4.893</span></span><span class="chev">0.1 Draft (seed in Stage 1); freeze as 1.0 in Stage 3 →</span></a><a class="docrow" href="../paginas/CGDS-MIN-050-Meeting-System.html"><span class="badge">v</span><span><b class="id">CGDS-MIN-050</b><br><span class="meta">CGDS-MIN-050 — Meeting System: Agendas and Minutes</span></span><span class="chev">0.9 Draft for Approval →</span></a></section>
+<section class="card"><h2>Nota desta reunião</h2>
+<p class="note">Sala, nomes e o que ficou combinado. Fica neste navegador. A ata assinada continua sendo o registro.</p>
+<textarea class="inst" id="localnote" rows="4" placeholder="Presentes com nome, sala, decisão em uma frase."></textarea>
+</section>
 <div class="actions">
   <a href="tm-00.html">← Threat model piloto, para aprender o ritual</a>
   <button type="button" id="done" onclick="mark()">Marcar passo como feito</button>
   <a class="primary" href="../paginas/CGDS-MIN-050-Meeting-System.html#4-project-board-agenda-and-default-minute">Abrir a ata padrão</a>
+  <button type="button" onclick="window.print()">Imprimir / PDF</button>
   <a class="primary" href="sp-01.html">Primeiro planejamento. O Scrum começa aqui, e só aqui. →</a>
 </div>
 <p class="done" id="state"></p>
@@ -75,6 +80,12 @@ function paint() {
   document.getElementById("state").textContent = on ? "Guardado neste navegador. Não substitui a ata assinada." : "";
 }
 paint();
+const note = document.getElementById("localnote");
+const NKEY = "cgds-step-" + ID;
+if (note) {
+  note.value = localStorage.getItem(NKEY) || "";
+  note.addEventListener("input", () => localStorage.setItem(NKEY, note.value));
+}
 </script>
 
 </main>

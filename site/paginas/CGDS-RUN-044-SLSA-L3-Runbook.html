@@ -38,9 +38,14 @@
 <h1>CGDS-RUN-044 — SLSA Build L3 Runbook and Dependency Proxy</h1>
 <p class="note">Ficha de controle no padrão PRINCE2. Campo não declarado no original aparece como lacuna, não como dado inventado.</p>
 <section class="sheet"><div class="grid"><div><b>Document ID</b>CGDS-RUN-044</div><div><b>International title</b>SLSA Build Level 3 Runbook and Dependency Proxy</div><div><b>Programme</b>CGDS — Core Governance &amp; Delivery System</div><div><b>Version</b>1.0 Draft for Approval</div><div><b>Status</b>— não declarado neste documento</div><div><b>Classification</b>— não declarado neste documento</div><div><b>Owner (Accountable)</b>Head of Engineering</div><div><b>Author (Responsible)</b>DevOps</div><div><b>Approver</b>— não declarado neste documento</div><div><b>PRINCE2 product</b>— não declarado neste documento</div></div></section>
-<div class="actions"><a href="../passos/sr-l3.html">← Voltar ao passo: Review que aceita L3, SBOM e o restore</a> <a href="../passos/tm-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-2.html">Próximo passo</a></div>
+<div class="actions no-print"><a href="../passos/sr-l3.html">← Voltar ao passo: Review que aceita L3, SBOM e o restore</a> <a href="../passos/tm-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-2.html">Próximo passo</a>
+  <button type="button" id="edit">Editar cópia de trabalho</button>
+  <button type="button" id="restore">Restaurar texto</button>
+  <button type="button" class="primary" onclick="window.print()">Imprimir / PDF</button>
+</div>
+<p class="banner" id="banner" hidden>Cópia de trabalho neste navegador. O arquivo do repositório não muda. Isto não é assinatura.</p>
 <section class="card"><h2>Usado nestes passos</h2><ul><li><a href="../passos/sr-l3.html">Review que aceita L3, SBOM e o restore</a></li></ul></section>
-<article class="card"><h1 id="cgds-run-044-slsa-build-l3-runbook-and-dependency-proxy">CGDS-RUN-044 — SLSA Build L3 Runbook and Dependency Proxy</h1>
+<article class="card" id="docbody"><h1 id="cgds-run-044-slsa-build-l3-runbook-and-dependency-proxy">CGDS-RUN-044 — SLSA Build L3 Runbook and Dependency Proxy</h1>
 <table>
 <thead>
 <tr>
@@ -365,7 +370,22 @@ cosign verify-attestation \
 </tr>
 </tbody>
 </table></article>
-<div class="actions"><a href="../passos/sr-l3.html">← Voltar ao passo: Review que aceita L3, SBOM e o restore</a> <a href="../passos/tm-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-2.html">Próximo passo</a></div>
+<div class="actions no-print"><a href="../passos/sr-l3.html">← Voltar ao passo: Review que aceita L3, SBOM e o restore</a> <a href="../passos/tm-01.html">Passo anterior</a> <a class="primary" href="../passos/gate-2.html">Próximo passo</a>
+  <button type="button" onclick="window.print()">Imprimir / PDF</button>
+</div>
+<script>
+const KEY = "cgds-doc-CGDS-RUN-044";
+const art = document.getElementById("docbody");
+const saved = localStorage.getItem(KEY);
+if (saved) { art.innerHTML = saved; document.getElementById("banner").hidden = false; }
+document.getElementById("edit").onclick = () => {
+  const on = art.contentEditable !== "true";
+  art.contentEditable = on ? "true" : "false";
+  document.getElementById("edit").textContent = on ? "Concluir edição" : "Editar cópia de trabalho";
+  if (!on) { localStorage.setItem(KEY, art.innerHTML); document.getElementById("banner").hidden = false; }
+};
+document.getElementById("restore").onclick = () => { localStorage.removeItem(KEY); location.reload(); };
+</script>
 
 </main>
 </div>

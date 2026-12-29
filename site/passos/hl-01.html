@@ -56,10 +56,15 @@
 <section class="card"><h2>Próximos passos, já com o documento</h2><ol><li>Tolerâncias que esta reunião vigia — <a href="../paginas/CGDS-PLN-005-Stage-Roadmap.html">CGDS-PLN-005</a></li><li>Cartão do PM, com o texto do Highlight — <a href="../paginas/CGDS-EXE-070-Team-Execution-Cards.html">CGDS-EXE-070</a></li><li>Formulário de Exception, se um must escorregar — <a href="../paginas/CGDS-FRM-060-Signature-Pack.html">CGDS-FRM-060</a></li></ol>
 <p class="note">Próxima parada: Kanban 1</p></section>
 <section class="card"><h2>Documentos deste passo</h2><a class="docrow" href="../paginas/CGDS-PLN-005-Stage-Roadmap.html"><span class="badge">v</span><span><b class="id">CGDS-PLN-005</b><br><span class="meta">CGDS-PLN-005 — Stage Roadmap, Tolerances and Team Swimlanes</span></span><span class="chev">0.9 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-EXE-070-Team-Execution-Cards.html"><span class="badge">v</span><span><b class="id">CGDS-EXE-070</b><br><span class="meta">CGDS-EXE-070 — Team Execution Cards</span></span><span class="chev">1.0 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-FRM-060-Signature-Pack.html"><span class="badge">v</span><span><b class="id">CGDS-FRM-060</b><br><span class="meta">CGDS-FRM-060 — Approval and Signature Pack</span></span><span class="chev">0.9 Draft for Approval →</span></a><a class="docrow" href="../paginas/CGDS-MIN-050-Meeting-System.html"><span class="badge">v</span><span><b class="id">CGDS-MIN-050</b><br><span class="meta">CGDS-MIN-050 — Meeting System: Agendas and Minutes</span></span><span class="chev">0.9 Draft for Approval →</span></a></section>
+<section class="card"><h2>Nota desta reunião</h2>
+<p class="note">Sala, nomes e o que ficou combinado. Fica neste navegador. A ata assinada continua sendo o registro.</p>
+<textarea class="inst" id="localnote" rows="4" placeholder="Presentes com nome, sala, decisão em uma frase."></textarea>
+</section>
 <div class="actions">
   <a href="dia-02.html">← Dia 2 — o PM publica o calendário</a>
   <button type="button" id="done" onclick="mark()">Marcar passo como feito</button>
   <a class="primary" href="../paginas/CGDS-MIN-050-Meeting-System.html#5-highlight-review-agenda-30-min">Abrir a ata padrão</a>
+  <button type="button" onclick="window.print()">Imprimir / PDF</button>
   <a class="primary" href="kn-01.html">Primeiro quadro da Onda 1 →</a>
 </div>
 <p class="done" id="state"></p>
@@ -75,6 +80,12 @@ function paint() {
   document.getElementById("state").textContent = on ? "Guardado neste navegador. Não substitui a ata assinada." : "";
 }
 paint();
+const note = document.getElementById("localnote");
+const NKEY = "cgds-step-" + ID;
+if (note) {
+  note.value = localStorage.getItem(NKEY) || "";
+  note.addEventListener("input", () => localStorage.setItem(NKEY, note.value));
+}
 </script>
 
 </main>
