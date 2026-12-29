@@ -96,7 +96,11 @@ article p, article li { font-size: 17.5px; line-height: 1.55; }
 }
 .banner { font-family: Outfit, sans-serif; font-size: 13px; background: #f8efd8; border: 1px solid #e4d3a4; border-radius: 10px; padding: 8px 12px; }
 textarea.inst { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-family: Outfit, sans-serif; font-size: 14px; }
+.beats { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0; }
+.beats li { background: #fbf9f5; border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 12px; padding: 8px 10px; font-size: 15px; }
+.beats b { display: block; font-family: Outfit, sans-serif; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
 @media (max-width: 900px) {
+  .beats { grid-template-columns: 1fr 1fr; }
   .layout { grid-template-columns: 1fr; }
   aside { position: relative; height: auto; }
   .grid { grid-template-columns: 1fr; }

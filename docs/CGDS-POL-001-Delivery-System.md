@@ -19,7 +19,7 @@ Decisão de trabalho, anterior ao método. O setor que conduz o CGDS **facilita*
 
 Quem fiscaliza é a auditoria interna e, quando couber, o supervisor. Este setor existe para o processo andar e o valor chegar ao cliente. O trabalho dele é tirar travamento: template pronto, caminho padrão mais curto que a exceção, e o que já foi construído visível para ser reusado em vez de refeito.
 
-Um controle para quando a mudança machuca o cliente: integridade de saldo, dado pessoal, ou produção sem dono e sem volta atrás. Parar é a exceção, escrita, com o caminho de volta na mesma página. O setor não cria gate extra para parecer rigoroso.
+Um controle para quando a mudança machuca o cliente: integridade de saldo, dado pessoal, ou produção sem dono e sem volta atrás. Parar é a exceção, escrita, com o caminho de volta na mesma página. O setor não cria gate extra para parecer rigoroso. Como cada sala anda, sem travar, está no CGDS-FAC-081.
 
 ## 1. Decision (ler isto e parar de debater método)
 
