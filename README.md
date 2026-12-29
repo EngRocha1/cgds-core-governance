@@ -4,15 +4,7 @@ Management products for a core-banking delivery system. COBIT 2019, ISO/IEC 2700
 
 ## Browse
 
-Open [index.html](index.html) in a browser (the file is self-contained). On GitHub, the HTML is not executed; download the file or clone and open it locally:
-
-```bash
-git clone git@github.com:EngRocha1/cgds-core-governance.git
-cd cgds-core-governance
-python3 -m http.server 8080
-```
-
-Then open `http://127.0.0.1:8080/`.
+Public page: [https://engrocha1.github.io/cgds-core-governance/](https://engrocha1.github.io/cgds-core-governance/)
 
 The same text is in [docs/](docs/) as Markdown, which GitHub renders directly. Start at [docs/CGDS-IDX-000-Document-Register.md](docs/CGDS-IDX-000-Document-Register.md).
 
