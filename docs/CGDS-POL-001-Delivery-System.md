@@ -13,6 +13,14 @@
 | Effective date | ____ / ____ / ________ |
 | Related | PRINCE2 7, PMBOK 7, Scrum Guide 2020, ITIL 4, COBIT 2019, ISO/IEC 27001:2022 |
 
+## 0. Stance — facilitator, not an internal inspector
+
+Decisão de trabalho, anterior ao método. O setor que conduz o CGDS **facilita**. Não é fiscal interno.
+
+Quem fiscaliza é a auditoria interna e, quando couber, o supervisor. Este setor existe para o processo andar e o valor chegar ao cliente. O trabalho dele é tirar travamento: template pronto, caminho padrão mais curto que a exceção, e o que já foi construído visível para ser reusado em vez de refeito.
+
+Um controle para quando a mudança machuca o cliente: integridade de saldo, dado pessoal, ou produção sem dono e sem volta atrás. Parar é a exceção, escrita, com o caminho de volta na mesma página. O setor não cria gate extra para parecer rigoroso.
+
 ## 1. Decision (ler isto e parar de debater método)
 
 O programa **não** adota PRINCE2 puro, PMBOK puro nem Scrum puro.
