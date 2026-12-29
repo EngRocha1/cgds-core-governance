@@ -4,9 +4,17 @@ Management products for a core-banking delivery system. COBIT 2019, ISO/IEC 2700
 
 ## Browse
 
-Public page: [https://engrocha1.github.io/cgds-core-governance/](https://engrocha1.github.io/cgds-core-governance/)
+The repository is public: [https://github.com/EngRocha1/cgds-core-governance](https://github.com/EngRocha1/cgds-core-governance)
 
-The same text is in [docs/](docs/) as Markdown, which GitHub renders directly. Start at [docs/CGDS-IDX-000-Document-Register.md](docs/CGDS-IDX-000-Document-Register.md).
+GitHub's connected permission can push this repository but cannot turn Pages on. The site file is [index.html](index.html) at the root. To publish it:
+
+1. Open [Settings → Pages](https://github.com/EngRocha1/cgds-core-governance/settings/pages).
+2. Build and deployment → Source: **Deploy from a branch**.
+3. Branch: **main**, folder: **/ (root)**. Save.
+
+The public page is then [https://engrocha1.github.io/cgds-core-governance/](https://engrocha1.github.io/cgds-core-governance/).
+
+Markdown of the same text is in [docs/](docs/). Start at [docs/CGDS-IDX-000-Document-Register.md](docs/CGDS-IDX-000-Document-Register.md).
 
 ## What to read for the supply chain
 
